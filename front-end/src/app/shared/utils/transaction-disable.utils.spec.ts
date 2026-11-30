@@ -40,11 +40,11 @@ describe('transaction disable utils', () => {
   });
 
   it('does not disable PARTY_AC_TRANSFER_MEMO and PAC_AC_TRANSFER_MEMO for Form 3', () => {
-    expect(
-      isTransactionTypeDisabledForReport(ReportTypes.F3, ScheduleATransactionTypes.PARTY_AC_TRANSFER_MEMO),
-    ).toBe(false);
-    expect(
-      isTransactionTypeDisabledForReport(ReportTypes.F3, ScheduleATransactionTypes.PAC_AC_TRANSFER_MEMO),
-    ).toBe(false);
+    expect(isTransactionTypeDisabledForReport(ReportTypes.F3, ScheduleATransactionTypes.PARTY_AC_TRANSFER_MEMO)).toBe(
+      false,
+    );
+    expect(isTransactionTypeDisabledForReport(ReportTypes.F3, ScheduleATransactionTypes.PAC_AC_TRANSFER_MEMO)).toBe(
+      false,
+    );
   });
 });
