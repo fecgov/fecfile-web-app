@@ -73,7 +73,7 @@
     "@typescript-eslint/parser": "8.57.2",
     "@vitest/coverage-v8": "^4.1.1",
     "axe-core": "^4.11.1",
-    "cypress": "~15.18.0",
+    "cypress": "~15.21.2",
     "cypress-axe": "^1.7.0",
     "cypress-mochawesome-reporter": "~4.0.2",
     "cypress-network-idle": "~2.0.1",
