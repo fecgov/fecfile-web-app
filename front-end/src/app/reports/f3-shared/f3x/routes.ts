@@ -58,6 +58,7 @@ export const F3X_ROUTES: Route[] = [
     component: ReportSummaryComponent,
     resolve: { report: ReportResolver },
     data: { sidebarSection: ReportSidebarSection.REVIEW },
+    providers: [{ provide: FORM_3_SERVICE, useClass: Form3XService }],
     runGuardsAndResolvers: 'always',
   },
   {
@@ -65,6 +66,7 @@ export const F3X_ROUTES: Route[] = [
     title: 'View detailed summary page',
     component: ReportDetailedSummaryComponent,
     resolve: { report: ReportResolver },
+    providers: [{ provide: FORM_3_SERVICE, useClass: Form3XService }],
     data: { sidebarSection: ReportSidebarSection.REVIEW },
     runGuardsAndResolvers: 'always',
   },

@@ -1,10 +1,11 @@
 import { TestBed } from '@angular/core/testing';
-import { ActivatedRouteSnapshot } from '@angular/router';
+import { ActivatedRouteSnapshot, RedirectCommand, Router } from '@angular/router';
 import { BaseForm3, CoverageDates } from 'app/shared/models/reports/base-form-3';
 import { ReportResolver } from 'app/shared/resolvers/report.resolver';
 import { FORM_3_SERVICE } from 'app/shared/services/base-form-3.service';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { SharedForm3Resolver } from './shared-form3.resolver';
+import { form3ElectionCycleResolver, SharedForm3Resolver } from './shared-form3.resolver';
+import { Form3 } from '../models/reports/form-3.model';
+import { ElectionCycleService } from 'app/tools/election-cycle/election-cycle.service';
 
 describe('SharedForm3Resolver', () => {
   let resolver: SharedForm3Resolver;
@@ -144,5 +145,106 @@ describe('SharedForm3Resolver', () => {
     reportResolver.resolve.mockResolvedValue(null);
     activeService.getCoverageDates.mockRejectedValue(error);
     await expect(resolver.resolve(route)).rejects.toThrow('Failed to fetch coverage');
+  });
+});
+
+describe('form3ElectionCycleResolver', () => {
+  let reportResolver: { resolve: ReturnType<typeof vi.fn> };
+  let electionCycleService: { get: ReturnType<typeof vi.fn> };
+  let router: { parseUrl: ReturnType<typeof vi.fn> };
+
+  const route = {} as ActivatedRouteSnapshot;
+
+  const electionCycle = { id: 'cycle-1' };
+  const nextElectionCycle = { id: 'cycle-2' };
+
+  const report = {
+    electionCycleId: 'cycle-1',
+    nextElectionCycleId: 'cycle-2',
+    electionCycle: null,
+    nextElectionCycle: null,
+  } as unknown as Form3;
+
+  beforeEach(() => {
+    reportResolver = {
+      resolve: vi.fn(),
+    };
+
+    electionCycleService = {
+      get: vi.fn(),
+    };
+
+    router = {
+      parseUrl: vi.fn().mockReturnValue('/reports'),
+    };
+
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: ReportResolver,
+          useValue: reportResolver,
+        },
+        {
+          provide: ElectionCycleService,
+          useValue: electionCycleService,
+        },
+        {
+          provide: Router,
+          useValue: router,
+        },
+      ],
+    });
+  });
+
+  const resolve = (route: ActivatedRouteSnapshot) =>
+    TestBed.runInInjectionContext(() => form3ElectionCycleResolver(route));
+
+  it('should redirect to reports when no report is resolved', async () => {
+    reportResolver.resolve.mockResolvedValue(undefined);
+
+    const result = await resolve(route);
+
+    expect(reportResolver.resolve).toHaveBeenCalledWith(route);
+    expect(router.parseUrl).toHaveBeenCalledWith('/reports');
+    expect(electionCycleService.get).not.toHaveBeenCalled();
+
+    expect(result).toBeInstanceOf(RedirectCommand);
+  });
+
+  it('should resolve and assign both election cycles', async () => {
+    reportResolver.resolve.mockResolvedValue(report);
+    electionCycleService.get.mockResolvedValueOnce(electionCycle).mockResolvedValueOnce(nextElectionCycle);
+
+    const result = await resolve(route);
+
+    expect(reportResolver.resolve).toHaveBeenCalledWith(route);
+    expect(electionCycleService.get).toHaveBeenCalledTimes(2);
+    expect(electionCycleService.get).toHaveBeenNthCalledWith(1, 'cycle-1');
+    expect(electionCycleService.get).toHaveBeenNthCalledWith(2, 'cycle-2');
+
+    expect(result).toBe(report);
+    expect(report.electionCycle).toBe(electionCycle);
+    expect(report.nextElectionCycle).toBe(nextElectionCycle);
+  });
+
+  it('should resolve and assign only the election cycle when there is no next election cycle', async () => {
+    const reportWithoutNextCycle = {
+      electionCycleId: 'cycle-1',
+      nextElectionCycleId: null,
+      electionCycle: null,
+      nextElectionCycle: null,
+    } as unknown as Form3;
+
+    reportResolver.resolve.mockResolvedValue(reportWithoutNextCycle);
+    electionCycleService.get.mockResolvedValue(electionCycle);
+
+    const result = await resolve(route);
+
+    expect(electionCycleService.get).toHaveBeenCalledTimes(1);
+    expect(electionCycleService.get).toHaveBeenCalledWith('cycle-1');
+
+    expect(result).toBe(reportWithoutNextCycle);
+    expect(reportWithoutNextCycle.electionCycle).toBe(electionCycle);
+    expect(reportWithoutNextCycle.nextElectionCycle).toBeNull();
   });
 });
