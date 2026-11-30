@@ -102,6 +102,7 @@ export class SchBTransaction extends Transaction {
 
 export enum ScheduleBTransactionTypes {
   IN_KIND_OUT = 'IN_KIND_OUT',
+  IN_KIND_OUT_FROM_UNREGISTERED_ORGANIZATION = 'IN_KIND_OUT_FROM_UNREGISTERED_ORGANIZATION',
   IN_KIND_CONTRIBUTION_TO_CANDIDATE = 'IN_KIND_CONTRIBUTION_TO_CANDIDATE',
   IN_KIND_CONTRIBUTION_TO_OTHER_COMMITTEE = 'IN_KIND_CONTRIBUTION_TO_OTHER_COMMITTEE',
   BUSINESS_LABOR_REFUND_NON_CONTRIBUTION_ACCOUNT = 'BUSINESS_LABOR_REFUND_NON_CONTRIBUTION_ACCOUNT',
@@ -188,6 +189,7 @@ export enum ScheduleBTransactionTypes {
 
 export const ScheduleBTransactionTypeLabels: LabelList = [
   [ScheduleBTransactionTypes.IN_KIND_OUT, 'In-kind Out'],
+  [ScheduleBTransactionTypes.IN_KIND_OUT_FROM_UNREGISTERED_ORGANIZATION, 'In-kind Out from Unregistered Organization'],
   [ScheduleBTransactionTypes.IN_KIND_CONTRIBUTION_TO_CANDIDATE, 'In-kind Contribution to Candidate'],
   [ScheduleBTransactionTypes.IN_KIND_CONTRIBUTION_TO_OTHER_COMMITTEE, 'In-kind Contribution to Other Committee'],
   [
@@ -366,7 +368,7 @@ export const ScheduleBTransactionTypeLabels: LabelList = [
   [ScheduleBTransactionTypes.LOAN_REPAYMENT_MADE, 'Loan Repayment Made'],
   [ScheduleBTransactionTypes.CONTRIBUTION_TO_OTHER_FEDERAL_COMMITTEE, 'Contribution to Other Federal Committee'],
   [ScheduleBTransactionTypes.CONTRIBUTION_TO_OTHER_FEDERAL_CANDIDATE, 'Contribution to Other Federal Candidate'],
-  [ScheduleBTransactionTypes.CONTRIBUTION_TO_UNREGISTERED_ORGANIZATION, 'Unregistered Organization Contribution'],
+  [ScheduleBTransactionTypes.CONTRIBUTION_TO_UNREGISTERED_ORGANIZATION, 'Contribution to Unregistered Organization'],
   [ScheduleBTransactionTypes.DISGORGEMENT, 'Disgorgement'],
   [
     ScheduleBTransactionTypes.REFUND_UNREGISTERED_RECEIPT_ORGANIZATION,
