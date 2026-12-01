@@ -14,7 +14,8 @@ import { UpdateVersionNumberComponent } from 'app/reports/shared/update-version-
 import { featureFlagGuard } from 'app/shared/guards/feature-flag.guard';
 import { ReportDetailedSummaryComponent } from '../summaries/report-detailed-summary/report-detailed-summary.component';
 import { ReportSummaryComponent } from '../summaries/report-summary/report-summary.component';
-import { SharedForm3Resolver } from 'app/shared/resolvers/shared-form3.resolver';
+import { form3ElectionCycleResolver, SharedForm3Resolver } from 'app/shared/resolvers/shared-form3.resolver';
+import { ElectionCycleService } from 'app/tools/election-cycle/election-cycle.service';
 
 // ROUTING NOTE:
 // Due to lifecycle conflict issues between the ReportIsEditableGuard and the
@@ -56,7 +57,8 @@ export const F3_ROUTES: Route[] = [
     path: 'summary/:reportId',
     title: 'View summary page',
     component: ReportSummaryComponent,
-    resolve: { report: ReportResolver },
+    resolve: { report: form3ElectionCycleResolver },
+    providers: [ElectionCycleService, { provide: FORM_3_SERVICE, useClass: Form3Service }],
     data: { sidebarSection: ReportSidebarSection.REVIEW },
     runGuardsAndResolvers: 'always',
   },
@@ -64,7 +66,8 @@ export const F3_ROUTES: Route[] = [
     path: 'detailed-summary/:reportId',
     title: 'View detailed summary page',
     component: ReportDetailedSummaryComponent,
-    resolve: { report: ReportResolver },
+    resolve: { report: form3ElectionCycleResolver },
+    providers: [ElectionCycleService, { provide: FORM_3_SERVICE, useClass: Form3Service }],
     data: { sidebarSection: ReportSidebarSection.REVIEW },
     runGuardsAndResolvers: 'always',
   },
