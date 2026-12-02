@@ -33,6 +33,12 @@ describe('transaction disable utils', () => {
     expect(isTransactionTypeDisabledForReport(ReportTypes.F3, ScheduleATransactionTypes.EARMARK_RECEIPT)).toBe(false);
   });
 
+  it('does not disable individual authorized committee transfer memos for Form 3', () => {
+    expect(
+      isTransactionTypeDisabledForReport(ReportTypes.F3, ScheduleATransactionTypes.INDIVIDUAL_AC_TRANSFER_MEMO),
+    ).toBe(false);
+  });
+
   it('does not disable transactions for report types missing from the disabled list', () => {
     expect(isTransactionTypeDisabledForReport(ReportTypes.F3X, ScheduleATransactionTypes.INDIVIDUAL_RECEIPT)).toBe(
       false,
