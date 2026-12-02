@@ -52,4 +52,8 @@ describe('PARTNERSHIP_AC_TRANSFER_MEMO', () => {
       ScheduleATransactionTypes.PARTNERSHIP_ATTRIBUTION_AC_TRANSFER_MEMO,
     ]);
   });
+
+  it('should not inherit election fields from parent Authorized Committee Transfer', () => {
+    expect(transaction.transactionType.inheritedFields).toBeUndefined();
+  });
 });
