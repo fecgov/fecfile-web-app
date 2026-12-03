@@ -1,7 +1,4 @@
-import {
-  SchATransaction,
-  ScheduleATransactionTypes,
-} from '../../scha-transaction.model';
+import { SchATransaction, ScheduleATransactionTypes } from '../../scha-transaction.model';
 import { schema } from 'fecfile-validate/fecfile_validate_js/dist/PAC_AC_TRANSFER_MEMO';
 import { AggregationGroups } from '../../transaction.model';
 import { COMMITTEE, COMMITTEE_FORM_FIELDS, ELECTION_FIELDS } from 'app/shared/utils/transaction-type-properties';
