@@ -1,7 +1,12 @@
 import { ContactTypes } from '../../contact.model';
 import { JsonSchema } from 'fecfile-validate';
-import { Transaction } from '../../transaction.model';
-import { SchATransaction } from '../../scha-transaction.model';
+import { AggregationGroups, Transaction } from '../../transaction.model';
+import { LabelUtils } from 'app/shared/utils/label.utils';
+import {
+  SchATransaction,
+  ScheduleATransactionTypeLabels,
+  ScheduleATransactionTypes,
+} from '../../scha-transaction.model';
 import { TemplateMapKeyType } from '../../transaction-type.model';
 import { CHILD_CONTROLS } from '../../transaction-navigation-controls.model';
 import { SCHEDULE_A_MEMO } from '../common-types/SCHEDULE_A_MEMO.model';
@@ -10,6 +15,11 @@ import { ReportTypes } from '../../reports/report.model';
 export abstract class AuthorizedCommitteeMemo extends SCHEDULE_A_MEMO {
   override _navigationControls = CHILD_CONTROLS;
   override inheritedFields?: TemplateMapKeyType[] = ['election_code', 'election_other_description'];
+  abstract transactionTypeIdentifier: ScheduleATransactionTypes;
+
+  get title() {
+    return LabelUtils.get(ScheduleATransactionTypeLabels, this.transactionTypeIdentifier);
+  }
 
   override get isReattributable(): boolean {
     return false;
@@ -29,7 +39,12 @@ export abstract class AuthorizedCommitteeMemo extends SCHEDULE_A_MEMO {
   override contactTypeOptions?: ContactTypes[] = undefined;
   formFields: string[] = [];
   override schema = {} as JsonSchema;
-  override getNewTransaction(): Transaction {
-    throw new Error('Method not implemented.');
+
+  getNewTransaction() {
+    return SchATransaction.fromJSON({
+      transaction_type_identifier: this.transactionTypeIdentifier,
+      aggregation_group: AggregationGroups.GENERAL,
+      memo_code: true,
+    });
   }
 }
