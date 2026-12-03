@@ -19,13 +19,7 @@ import { TransactionService } from 'app/shared/services/transaction.service';
 import { LabelUtils, PrimeOptions } from 'app/shared/utils/label.utils';
 import { ReattRedesUtils } from 'app/shared/utils/reatt-redes/reatt-redes.utils';
 import { SchemaUtils } from 'app/shared/utils/schema.utils';
-import {
-  ADDRESS_FIELDS,
-  COM_FIELDS,
-  getContactTypeOptions,
-  INDIVIDUAL_FIELDS,
-  ORG_FIELDS,
-} from 'app/shared/utils/transaction-type-properties';
+import { getContactTypeOptions } from 'app/shared/utils/transaction-type-properties';
 import { navigationEventClearAction } from 'app/store/navigation-event.actions';
 import { selectNavigationEvent } from 'app/store/navigation-event.selectors';
 import { singleClickEnableAction } from 'app/store/single-click.actions';
@@ -410,21 +404,12 @@ export abstract class TransactionTypeBaseComponent extends FormComponent impleme
     if (!this.transaction) throw new Error('FECfile+: No transaction found in initIneheritedFieldsFromParent');
 
     const inheritedFields = this.transaction.transactionType.getInheritedFields(this.transaction) ?? [];
-    const contactInheritedFieldSet = new Set([
-      ...INDIVIDUAL_FIELDS,
-      ...ORG_FIELDS,
-      ...COM_FIELDS,
-      ...ADDRESS_FIELDS,
-      'entity_type',
-    ]);
-    const inheritsContact =
-      this.transaction.transactionType.getUseParentContact(this.transaction) ||
-      inheritedFields.some((field) => contactInheritedFieldSet.has(field));
+    const useParentContact = this.transaction.transactionType.getUseParentContact(this.transaction);
 
-    // If creating a new transaction, set form values (and contact_1 when inheriting contact fields) from parent
+    // If creating a new transaction, set form values (and contact_1 when using parent contact) from parent
     if (!this.transaction.id) {
       const ancestor = this.transaction.parent_transaction ?? this.transaction.debt ?? this.transaction.loan;
-      if (inheritsContact) {
+      if (useParentContact) {
         this.transaction.contact_1 = ancestor?.contact_1;
         this.transaction.contact_1_id = ancestor?.contact_1_id;
         if (this.transaction.contact_1_id) {
@@ -449,7 +434,7 @@ export abstract class TransactionTypeBaseComponent extends FormComponent impleme
     }
 
     // Set fields to read-only
-    if (inheritsContact) {
+    if (useParentContact) {
       this.form.get('entity_type')?.disable();
     }
     inheritedFields.forEach((inherittedField) => {
