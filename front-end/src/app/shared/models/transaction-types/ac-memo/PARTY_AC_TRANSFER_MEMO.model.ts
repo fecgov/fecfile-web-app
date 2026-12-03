@@ -1,7 +1,5 @@
-import { LabelUtils } from 'app/shared/utils/label.utils';
 import {
   SchATransaction,
-  ScheduleATransactionTypeLabels,
   ScheduleATransactionTypes,
 } from '../../scha-transaction.model';
 import { schema } from 'fecfile-validate/fecfile_validate_js/dist/PARTY_AC_TRANSFER_MEMO';
