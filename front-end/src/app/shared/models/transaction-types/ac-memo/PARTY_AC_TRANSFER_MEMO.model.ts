@@ -9,13 +9,11 @@ import { AggregationGroups } from '../../transaction.model';
 import { COMMITTEE, COMMITTEE_FORM_FIELDS, ELECTION_FIELDS } from 'app/shared/utils/transaction-type-properties';
 import { AuthorizedCommitteeMemo } from './authorized-committee-memo.model';
 import { JsonSchema } from 'fecfile-validate';
-import { COMMITTEE_FORM_FIELDS, ELECTION_FIELDS, COMMITTEE } from 'app/shared/utils/transaction-type-properties';
-import { ScheduleATransactionTypes } from '../../scha-transaction.model';
 
 export class PARTY_AC_TRANSFER_MEMO extends AuthorizedCommitteeMemo {
   override formFields = [...COMMITTEE_FORM_FIELDS, ...ELECTION_FIELDS];
   override contactTypeOptions = COMMITTEE;
-  title = LabelUtils.get(ScheduleATransactionTypeLabels, ScheduleATransactionTypes.PARTY_AC_TRANSFER_MEMO);
+  override title = LabelUtils.get(ScheduleATransactionTypeLabels, ScheduleATransactionTypes.PARTY_AC_TRANSFER_MEMO);
   transactionTypeIdentifier = ScheduleATransactionTypes.PARTY_AC_TRANSFER_MEMO;
   override schema = schema;
 

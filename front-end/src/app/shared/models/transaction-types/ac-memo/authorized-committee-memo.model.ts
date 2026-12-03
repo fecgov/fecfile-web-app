@@ -28,10 +28,6 @@ export abstract class AuthorizedCommitteeMemo extends SCHEDULE_A_MEMO {
     return LabelUtils.get(ScheduleATransactionTypeLabels, this.transactionTypeIdentifier);
   }
 
-  override get isReattributable(): boolean {
-    return false;
-  }
-
   override generatePurposeDescription(transaction: Transaction): string {
     return (
       'Authorized Committee Memo: ' +
