@@ -8,12 +8,10 @@ import { schema } from 'fecfile-validate/fecfile_validate_js/dist/PARTY_AC_TRANS
 import { AggregationGroups } from '../../transaction.model';
 import { COMMITTEE, COMMITTEE_FORM_FIELDS, ELECTION_FIELDS } from 'app/shared/utils/transaction-type-properties';
 import { AuthorizedCommitteeMemo } from './authorized-committee-memo.model';
-import { JsonSchema } from 'fecfile-validate';
 
 export class PARTY_AC_TRANSFER_MEMO extends AuthorizedCommitteeMemo {
   override formFields = [...COMMITTEE_FORM_FIELDS, ...ELECTION_FIELDS];
   override contactTypeOptions = COMMITTEE;
-  override title = LabelUtils.get(ScheduleATransactionTypeLabels, ScheduleATransactionTypes.PARTY_AC_TRANSFER_MEMO);
   transactionTypeIdentifier = ScheduleATransactionTypes.PARTY_AC_TRANSFER_MEMO;
   override schema = schema;
 
