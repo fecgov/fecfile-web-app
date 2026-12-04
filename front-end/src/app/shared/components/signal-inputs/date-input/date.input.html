@@ -1,7 +1,7 @@
 <app-label [label]="label()" [inputId]="inputId()" [optional]="optional()" [labelStyleClass]="labelStyleClass()" />
 <p-datepicker
   #datepicker
-  [invalid]="touched() && invalid()"
+  [invalid]="(touched() || value() !== null) && invalid()"
   [attr.data-cy]="inputId()"
   [inputId]="inputId()"
   [showOnFocus]="false"

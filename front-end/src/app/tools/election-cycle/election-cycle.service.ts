@@ -1,9 +1,10 @@
 import { inject, Injectable } from '@angular/core';
 import { Coverage, ElectionCycle } from './election-cycle.model';
 import { TableListService } from 'app/shared/interfaces/table-list-service.interface';
-import { ListRestResponse } from 'app/shared/models';
 import { ApiService } from 'app/shared/services/api.service';
 import { DateUtils } from 'app/shared/utils/date.utils';
+import type { ListRestResponse } from 'app/shared/models/rest-api.model';
+import { Form3 } from 'app/shared/models/reports/form-3.model';
 
 export interface ElectionCycleCoverageLookupResponse {
   needsCycle: boolean;
