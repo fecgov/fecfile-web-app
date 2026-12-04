@@ -20,6 +20,11 @@ export class AUTHORIZED_COMMITTEE_TRANSFER extends SchATransactionType {
 
   override subTransactionConfig = new SubTransactionGroup('Authorized Committee Transfer Memo', [
     ScheduleATransactionTypes.INDIVIDUAL_AC_TRANSFER_MEMO,
+    ScheduleATransactionTypes.PARTY_AC_TRANSFER_MEMO,
+    ScheduleATransactionTypes.PAC_AC_TRANSFER_MEMO,
+    ScheduleATransactionTypes.UNREGISTERED_ORGANIZATION_AC_TRANSFER_MEMO,
+    ScheduleATransactionTypes.TRIBAL_AC_TRANSFER_MEMO,
+    ScheduleATransactionTypes.PARTNERSHIP_AC_TRANSFER_MEMO,
   ]);
   override _navigationControls = STANDARD_PARENT_CONTROLS;
 
