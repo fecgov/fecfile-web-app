@@ -1,6 +1,5 @@
 import { getTestTransactionByType } from 'app/shared/utils/unit-test.utils';
 import { SchATransaction, ScheduleATransactionTypes } from '../../scha-transaction.model';
-import { ReportTypes } from '../../reports/report.model';
 
 describe('PAC_AC_TRANSFER_MEMO', () => {
   let transaction: SchATransaction;
