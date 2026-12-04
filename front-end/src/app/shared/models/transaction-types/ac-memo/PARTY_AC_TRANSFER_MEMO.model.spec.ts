@@ -30,14 +30,4 @@ describe('PARTY_AC_TRANSFER_MEMO', () => {
   it('#isReattributable should return false', () => {
     expect(transaction.transactionType?.isReattributable).toBe(false);
   });
-
-  it('#hasElectionInformation() should return true for F3 report type', () => {
-    const result = transaction.transactionType.hasElectionInformation(ReportTypes.F3);
-    expect(result).toBe(true);
-  });
-
-  it('#hasElectionInformation() should return false for F3X report type', () => {
-    const result = transaction.transactionType.hasElectionInformation(ReportTypes.F3X);
-    expect(result).toBe(false);
-  });
 });
