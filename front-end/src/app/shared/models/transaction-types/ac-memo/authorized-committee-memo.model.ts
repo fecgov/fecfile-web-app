@@ -1,29 +1,21 @@
+import { LabelUtils } from 'app/shared/utils/label.utils';
 import { ContactTypes } from '../../contact.model';
-import { AggregationGroups, Transaction } from '../../transaction.model';
 import {
   SchATransaction,
   ScheduleATransactionTypeLabels,
   ScheduleATransactionTypes,
 } from '../../scha-transaction.model';
 import { TemplateMapKeyType } from '../../transaction-type.model';
-import { CHILD_CONTROLS } from '../../transaction-navigation-controls.model';
+import { AggregationGroups, Transaction } from '../../transaction.model';
 import { SCHEDULE_A_MEMO } from '../common-types/SCHEDULE_A_MEMO.model';
-import { LabelUtils } from 'app/shared/utils/label.utils';
+import { CHILD_CONTROLS } from '../../transaction-navigation-controls.model';
 
 export abstract class AuthorizedCommitteeMemo extends SCHEDULE_A_MEMO {
-  formFields: string[] = [];
+  override inheritedFields = ['election_code', 'election_other_description'] as TemplateMapKeyType[];
   abstract transactionTypeIdentifier: ScheduleATransactionTypes;
   override _navigationControls = CHILD_CONTROLS;
-  override inheritedFields = ['election_code', 'election_other_description'] as TemplateMapKeyType[];
   override contactTypeOptions?: ContactTypes[] = undefined;
-
-  override get isReattributable(): boolean {
-    return false;
-  }
-
-  get title() {
-    return LabelUtils.get(ScheduleATransactionTypeLabels, this.transactionTypeIdentifier);
-  }
+  formFields: string[] = [];
 
   override generatePurposeDescription(transaction: Transaction): string {
     return (
@@ -39,5 +31,13 @@ export abstract class AuthorizedCommitteeMemo extends SCHEDULE_A_MEMO {
       aggregation_group: AggregationGroups.GENERAL,
       memo_code: true,
     });
+  }
+
+  get title() {
+    return LabelUtils.get(ScheduleATransactionTypeLabels, this.transactionTypeIdentifier);
+  }
+
+  override get isReattributable(): boolean {
+    return false;
   }
 }
