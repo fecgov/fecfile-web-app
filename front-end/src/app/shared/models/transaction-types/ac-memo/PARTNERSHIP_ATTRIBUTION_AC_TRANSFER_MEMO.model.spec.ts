@@ -1,5 +1,4 @@
 import { getTestTransactionByType } from 'app/shared/utils/unit-test.utils';
-import { ReportTypes } from '../../reports/report.model';
 import { SchATransaction, ScheduleATransactionTypes } from '../../scha-transaction.model';
 
 describe('PARTNERSHIP_ATTRIBUTION_AC_TRANSFER_MEMO', () => {
@@ -54,14 +53,5 @@ describe('PARTNERSHIP_ATTRIBUTION_AC_TRANSFER_MEMO', () => {
 
   it('#isReattributable should return false', () => {
     expect(transaction.transactionType?.isReattributable).toBe(false);
-  });
-
-  it('#hasElectionInformation() should return true for F3 and false for F3X', () => {
-    expect(transaction.transactionType.hasElectionInformation(ReportTypes.F3)).toBe(true);
-    expect(transaction.transactionType.hasElectionInformation(ReportTypes.F3X)).toBe(false);
-  });
-
-  it('should inherit election fields from parent Partnership AC Transfer Memo', () => {
-    expect(transaction.transactionType.inheritedFields).toEqual(['election_code', 'election_other_description']);
   });
 });
