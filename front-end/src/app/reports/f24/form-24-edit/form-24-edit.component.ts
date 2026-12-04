@@ -2,47 +2,42 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { apply, form, FormField, submit } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
+import { buildF24Name, ReportFormData, reportFormSchema } from 'app/reports/form-type-dialog/report-form.schema';
 import { SaveCancelComponent } from 'app/shared/components/save-cancel/save-cancel.component';
 import { SignalFormComponent } from 'app/shared/components/signal-form/signal-form.component';
 import { InputGroupInput } from 'app/shared/components/signal-inputs/input-group/input-group.input';
 import { SelectButtonInput } from 'app/shared/components/signal-inputs/select-button-input/select-button.input';
-import { Form24, Form24SignalSchema, Type24_48 } from 'app/shared/models/reports/form-24.model';
+import { Form24 } from 'app/shared/models/reports/form-24.model';
+import { ReportTypes } from 'app/shared/models/reports/report.model';
 import { Form24Service } from 'app/shared/services/form-24.service';
 import { form24Options } from 'app/shared/utils/label.utils';
 import { selectActiveReport } from 'app/store/active-report.selectors';
 import { effectOnceIf } from 'ngxtension/effect-once-if';
 import { MessageService } from 'primeng/api';
 
-interface Form24Data {
-  type: Type24_48 | null;
-  typelessName: string;
-}
-
 @Component({
   selector: 'app-f24-edit',
   templateUrl: './form-24-edit.component.html',
-  styleUrls: [],
   imports: [FormField, SaveCancelComponent, SelectButtonInput, InputGroupInput],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Form24EditComponent extends SignalFormComponent<Form24Data> {
+export class Form24EditComponent extends SignalFormComponent<ReportFormData> {
   readonly form24Options = form24Options;
   protected readonly router = inject(Router);
   private readonly messageService = inject(MessageService);
   private readonly form24Service = inject(Form24Service);
-  private readonly form24SignalSchema = inject(Form24SignalSchema);
   private readonly store = inject(Store);
 
   private readonly activeReport = this.store.selectSignal(selectActiveReport);
   private readonly report = computed(() => this.activeReport() as Form24);
   readonly typeHour = computed(() => {
-    const type = this.form.type().value();
+    const type = this.form.f24Type().value();
     return type ? `${type}-Hour:` : null;
   });
 
-  readonly model = signal<Form24Data>({ type: null, typelessName: '' });
+  readonly model = signal<ReportFormData>({ type: ReportTypes.F24, f24Type: null, name: '' });
   readonly form = form(this.model, (schemaPath) => {
-    apply(schemaPath, this.form24SignalSchema.form24Schema(this.report().id));
+    apply(schemaPath, reportFormSchema(this.form24Service, this.report().id));
   });
 
   constructor() {
@@ -54,8 +49,9 @@ export class Form24EditComponent extends SignalFormComponent<Form24Data> {
         const match = report.name?.match(regex);
         if (match) {
           this.form().reset({
-            type: match[1].includes('24') ? '24' : '48',
-            typelessName: match[2],
+            type: ReportTypes.F24,
+            f24Type: match[1].includes('24') ? '24' : '48',
+            name: match[2],
           });
         }
       },
@@ -67,10 +63,10 @@ export class Form24EditComponent extends SignalFormComponent<Form24Data> {
       ignoreValidators: 'none',
       action: async () => {
         try {
-          const { type, typelessName } = this.form().value();
+          const { f24Type, name } = this.form().value();
           const payload = Form24.fromJSON({
             ...this.report()!,
-            name: this.form24SignalSchema.buildF24Name(type!, typelessName),
+            name: buildF24Name(f24Type!, name ?? ''),
           });
           await this.form24Service.update(payload, ['name']);
 
