@@ -1,6 +1,5 @@
-import { SchATransaction, ScheduleATransactionTypes } from '../../scha-transaction.model';
+import { ScheduleATransactionTypes } from '../../scha-transaction.model';
 import { schema } from 'fecfile-validate/fecfile_validate_js/dist/PARTY_AC_TRANSFER_MEMO';
-import { AggregationGroups } from '../../transaction.model';
 import { COMMITTEE, COMMITTEE_FORM_FIELDS, ELECTION_FIELDS } from 'app/shared/utils/transaction-type-properties';
 import { AuthorizedCommitteeMemo } from './authorized-committee-memo.model';
 
@@ -9,12 +8,4 @@ export class PARTY_AC_TRANSFER_MEMO extends AuthorizedCommitteeMemo {
   override contactTypeOptions = COMMITTEE;
   transactionTypeIdentifier = ScheduleATransactionTypes.PARTY_AC_TRANSFER_MEMO;
   override schema = schema;
-
-  override getNewTransaction() {
-    return SchATransaction.fromJSON({
-      transaction_type_identifier: ScheduleATransactionTypes.PARTY_AC_TRANSFER_MEMO,
-      aggregation_group: AggregationGroups.GENERAL,
-      memo_code: true,
-    });
-  }
 }
