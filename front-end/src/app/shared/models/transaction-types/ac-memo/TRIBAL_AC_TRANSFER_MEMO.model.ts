@@ -5,7 +5,7 @@ import { schema } from 'fecfile-validate/fecfile_validate_js/dist/TRIBAL_AC_TRAN
 
 export class TRIBAL_AC_TRANSFER_MEMO extends AuthorizedCommitteeMemo {
   transactionTypeIdentifier = ScheduleATransactionTypes.TRIBAL_AC_TRANSFER_MEMO;
-  formFields = [...ORGANIZATION_FORM_FIELDS, ...ELECTION_FIELDS];
-  contactTypeOptions = ORGANIZATION;
-  schema = schema;
+  override formFields = [...ORGANIZATION_FORM_FIELDS, ...ELECTION_FIELDS];
+  override contactTypeOptions = ORGANIZATION;
+  override schema = schema;
 }

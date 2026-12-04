@@ -5,7 +5,7 @@ import { schema } from 'fecfile-validate/fecfile_validate_js/dist/UNREGISTERED_O
 
 export class UNREGISTERED_ORGANIZATION_AC_TRANSFER_MEMO extends AuthorizedCommitteeMemo {
   transactionTypeIdentifier = ScheduleATransactionTypes.UNREGISTERED_ORGANIZATION_AC_TRANSFER_MEMO;
-  formFields = [...ORGANIZATION_FORM_FIELDS, ...ELECTION_FIELDS];
-  contactTypeOptions = ORGANIZATION;
+  override formFields = [...ORGANIZATION_FORM_FIELDS, ...ELECTION_FIELDS];
+  override contactTypeOptions = ORGANIZATION;
   override schema = schema;
 }
