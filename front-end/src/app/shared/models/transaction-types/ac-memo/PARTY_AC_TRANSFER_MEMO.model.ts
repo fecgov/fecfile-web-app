@@ -4,8 +4,8 @@ import { COMMITTEE_FORM_FIELDS, ELECTION_FIELDS, COMMITTEE } from 'app/shared/ut
 import { ScheduleATransactionTypes } from '../../scha-transaction.model';
 
 export class PARTY_AC_TRANSFER_MEMO extends AuthorizedCommitteeMemo {
+  override formFields = [...COMMITTEE_FORM_FIELDS, ...ELECTION_FIELDS];
+  override contactTypeOptions = COMMITTEE;
   transactionTypeIdentifier = ScheduleATransactionTypes.PARTY_AC_TRANSFER_MEMO;
-  formFields = [...COMMITTEE_FORM_FIELDS, ...ELECTION_FIELDS];
-  contactTypeOptions = COMMITTEE;
-  schema = {} as JsonSchema;
+  override schema = {} as JsonSchema;
 }
