@@ -4,7 +4,6 @@ import { schema } from 'fecfile-validate/fecfile_validate_js/dist/PARTNERSHIP_AT
 import { ELECTION_FIELDS, INDIVIDUAL, INDIVIDUAL_FORM_FIELDS } from 'app/shared/utils/transaction-type-properties';
 import { shortenClause } from '../../clause';
 import { TemplateMapKeyType } from '../../transaction-type.model';
-import { AggregationGroups } from '../../transaction.model';
 
 export class PARTNERSHIP_ATTRIBUTION_AC_TRANSFER_MEMO extends AuthorizedCommitteeMemo {
   transactionTypeIdentifier = ScheduleATransactionTypes.PARTNERSHIP_ATTRIBUTION_AC_TRANSFER_MEMO;
