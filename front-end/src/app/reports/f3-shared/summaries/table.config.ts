@@ -7,77 +7,77 @@ import { LineSummary } from './base-summary.component';
 import { Form3 } from 'app/shared/models/reports/form-3.model';
 import { BaseForm3 } from 'app/shared/models/reports/base-form-3';
 
-type Form3Column = 'lineNumber' | 'description' | 'thisPeriod' | 'valueToDate';
-type Form3SColumn = 'lineNumber' | 'description' | 'thisPeriod' | 'valueToDate' | 'electionCycleTotal';
-type Form3ColumnWidthMap = Record<Form3Column, string>;
-type Form3SColumnWidthMap = Record<Form3SColumn, string>;
-const FORM_3_COLUMN_WIDTH_CONFIG: Partial<Record<ScreenSize, Form3ColumnWidthMap>> = {
+type TwoColumnSummaryColumn = 'lineNumber' | 'description' | 'columnA' | 'columnB';
+type ThreeColumnSummaryColumn = 'lineNumber' | 'description' | 'columnA' | 'columnB' | 'columnC';
+type TwoColumnWidthMap = Record<TwoColumnSummaryColumn, string>;
+type ThreeColumnWidthMap = Record<ThreeColumnSummaryColumn, string>;
+const TWO_COLUMN_WIDTH_CONFIG: Partial<Record<ScreenSize, TwoColumnWidthMap>> = {
   sm: {
     lineNumber: '0',
     description: 'remainder',
-    thisPeriod: '130px',
-    valueToDate: '162px',
+    columnA: '130px',
+    columnB: '162px',
   },
   md: {
     lineNumber: '72px',
     description: 'remainder',
-    thisPeriod: '130px',
-    valueToDate: '162px',
+    columnA: '130px',
+    columnB: '162px',
   },
   lg: {
     lineNumber: '72px',
     description: 'remainder',
-    thisPeriod: '130px',
-    valueToDate: '162px',
+    columnA: '130px',
+    columnB: '162px',
   },
   xl: {
     lineNumber: '72px',
     description: 'remainder',
-    thisPeriod: '130px',
-    valueToDate: '162px',
+    columnA: '130px',
+    columnB: '162px',
   },
   xxl: {
     lineNumber: '72px',
     description: 'remainder',
-    thisPeriod: '130px',
-    valueToDate: '162px',
+    columnA: '130px',
+    columnB: '162px',
   },
 } as const;
-const FORM_3S_COLUMN_WIDTH_CONFIG: Partial<Record<ScreenSize, Form3SColumnWidthMap>> = {
+const THREE_COLUMN_WIDTH_CONFIG: Partial<Record<ScreenSize, ThreeColumnWidthMap>> = {
   sm: {
     lineNumber: '8.45%',
     description: '37.09%',
-    thisPeriod: '15.26%',
-    valueToDate: '19.6%',
-    electionCycleTotal: '19.6%',
+    columnA: '15.26%',
+    columnB: '19.6%',
+    columnC: '19.6%',
   },
   md: {
     lineNumber: '7.95%',
     description: '26.14%%',
-    thisPeriod: '18.47%',
-    valueToDate: '23.72%',
-    electionCycleTotal: '23.72%',
+    columnA: '18.47%',
+    columnB: '23.72%',
+    columnC: '23.72%',
   },
   lg: {
     lineNumber: '8.67%',
     description: '36.87%',
-    thisPeriod: '15.26%',
-    valueToDate: '19.6%',
-    electionCycleTotal: '19.6%',
+    columnA: '15.26%',
+    columnB: '19.6%',
+    columnC: '19.6%',
   },
   xl: {
     lineNumber: '8.67%',
     description: '36.87%',
-    thisPeriod: '15.26%',
-    valueToDate: '19.6%',
-    electionCycleTotal: '19.6%',
+    columnA: '15.26%',
+    columnB: '19.6%',
+    columnC: '19.6%',
   },
   xxl: {
     lineNumber: '7%',
     description: '48.88%',
-    thisPeriod: '12.38%',
-    valueToDate: '15.87%',
-    electionCycleTotal: '15.87%',
+    columnA: '12.38%',
+    columnB: '15.87%',
+    columnC: '15.87%',
   },
 } as const;
 
@@ -87,9 +87,7 @@ export function buildColumns(
   breakpointStore: BreakpointStore,
   report: BaseForm3,
 ) {
-  const widths = breakpointStore.getColumnWidths(
-    type === 'F3S' ? FORM_3S_COLUMN_WIDTH_CONFIG : FORM_3_COLUMN_WIDTH_CONFIG,
-  );
+  const widths = breakpointStore.getColumnWidths(type === 'F3S' ? THREE_COLUMN_WIDTH_CONFIG : TWO_COLUMN_WIDTH_CONFIG);
 
   const columns: ColumnDefinition<LineSummary>[] = [
     { field: 'lineNumber', header: 'Line', width: widths.lineNumber, cssClass: 'line-column' },
@@ -100,32 +98,32 @@ export function buildColumns(
       cssClass: 'description-column',
     },
     {
-      field: 'thisPeriod',
+      field: 'columnA',
       header: 'This Period',
-      width: widths.thisPeriod,
-      cssClass: 'period-column',
+      width: widths.columnA,
+      cssClass: 'column-a',
       pipes: ['currency'],
     },
     {
-      field: 'valueToDate',
-      header: valueToDateTitle((report as Form3).electionCycle, type),
-      width: widths.valueToDate,
-      cssClass: 'ytd-column',
+      field: 'columnB',
+      header: columnBTitle((report as Form3).electionCycle, type),
+      width: widths.columnB,
+      cssClass: 'column-b',
       pipes: ['currency'],
     },
   ];
   if (type === 'F3S') {
     columns.push({
-      field: 'electionCycleTotal',
+      field: 'columnC',
       header: electionTotalTitle(report as Form3),
-      width: (widths as Form3SColumnWidthMap).electionCycleTotal,
+      width: (widths as ThreeColumnWidthMap).columnC,
       pipes: ['currency'],
     });
   }
   return columns;
 }
 
-function valueToDateTitle(electionCycle: ElectionCycle | undefined, type: 'F3' | 'F3X' | 'F3S') {
+function columnBTitle(electionCycle: ElectionCycle | undefined, type: 'F3' | 'F3X' | 'F3S') {
   switch (type) {
     case 'F3':
       return 'Election Cycle-to-Date';

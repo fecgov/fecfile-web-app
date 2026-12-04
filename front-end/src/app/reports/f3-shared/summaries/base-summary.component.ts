@@ -14,9 +14,9 @@ import { FORM_3_SERVICE } from 'app/shared/services/base-form-3.service';
 export interface LineSummary {
   lineNumber: string;
   description: string;
-  thisPeriod?: number;
-  valueToDate?: number;
-  electionCycleTotal?: number;
+  columnA?: number;
+  columnB?: number;
+  columnC?: number;
   bold?: boolean;
   italic?: boolean;
   overlay?: string;
