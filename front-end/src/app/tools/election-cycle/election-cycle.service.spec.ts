@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ElectionCycleService } from './election-cycle.service';
@@ -12,7 +11,6 @@ describe('ElectionCycleService', () => {
   let apiServiceMock: {
     get: ReturnType<typeof vi.fn>;
     post: ReturnType<typeof vi.fn>;
-    put: ReturnType<typeof vi.fn>;
     delete: ReturnType<typeof vi.fn>;
   };
 
@@ -20,7 +18,6 @@ describe('ElectionCycleService', () => {
     apiServiceMock = {
       get: vi.fn(),
       post: vi.fn(),
-      put: vi.fn(),
       delete: vi.fn(),
     };
 
@@ -30,49 +27,46 @@ describe('ElectionCycleService', () => {
 
     service = TestBed.inject(ElectionCycleService);
 
-    vi.spyOn(ElectionCycle, 'fromJson').mockImplementation(
-      (data: any) =>
-        ({
-          ...data,
-          isModelInstance: true,
-        }) as any,
+    vi.spyOn(ElectionCycle, 'fromJson').mockImplementation((data) =>
+      Object.assign(new ElectionCycle(), data, { isModelInstance: true }),
     );
 
     vi.clearAllMocks();
   });
 
-  it('should be created', () => {
-    expect(service).toBeTruthy();
+  describe('Initialization', () => {
+    it('should be created', () => {
+      expect(service).toBeTruthy();
+    });
   });
 
   describe('getTableData', () => {
-    it('should fetch data with default query parameters and map results using ElectionCycle.fromJson', async () => {
+    it('should fetch data with default query parameters and map results', async () => {
       const mockRawData = [
-        { id: 1, name: '2024 Cycle' },
-        { id: 2, name: '2026 Cycle' },
+        { id: '1', name: '2024 Cycle' },
+        { id: '2', name: '2026 Cycle' },
       ];
+
       const mockResponse: ListRestResponse = {
         count: 2,
         next: '',
         previous: '',
         pageNumber: 1,
-        results: [...mockRawData],
+        results: mockRawData,
       };
 
       apiServiceMock.get.mockResolvedValue(mockResponse);
 
       const result = await service.getTableData();
 
-      const expectedParams = {
+      expect(apiServiceMock.get).toHaveBeenCalledWith('/election-cycles/', {
         page: 1,
         ordering: '-election_year,-start_date',
-      };
-
-      expect(apiServiceMock.get).toHaveBeenCalledWith('/election-cycles/', expectedParams);
+      });
       expect(ElectionCycle.fromJson).toHaveBeenCalledTimes(2);
       expect(result.results).toEqual([
-        { id: 1, name: '2024 Cycle', isModelInstance: true },
-        { id: 2, name: '2026 Cycle', isModelInstance: true },
+        { id: '1', name: '2024 Cycle', isModelInstance: true },
+        { id: '2', name: '2026 Cycle', isModelInstance: true },
       ]);
     });
 
@@ -87,21 +81,18 @@ describe('ElectionCycleService', () => {
 
       apiServiceMock.get.mockResolvedValue(mockResponse);
 
-      const customParams = { page: 3, search: 'primary' };
-      await service.getTableData(customParams);
+      await service.getTableData({ page: 3, search: 'primary' });
 
-      const expectedParams = {
+      expect(apiServiceMock.get).toHaveBeenCalledWith('/election-cycles/', {
         page: 3,
         ordering: '-election_year,-start_date',
         search: 'primary',
-      };
-
-      expect(apiServiceMock.get).toHaveBeenCalledWith('/election-cycles/', expectedParams);
+      });
     });
   });
 
   describe('delete', () => {
-    it('should call apiService.delete with the correct endpoint and item id', async () => {
+    it('should call apiService.delete with the correct endpoint and item ID', async () => {
       const mockCycle = new ElectionCycle({ id: '123' });
       apiServiceMock.delete.mockResolvedValue(null);
 
@@ -112,42 +103,69 @@ describe('ElectionCycleService', () => {
     });
   });
 
-  describe('create', () => {
-    it('should serialize payload, make post request, and return a parsed ElectionCycle instance', async () => {
-      const mockToJsonPayload = { name: '2028 Cycle' };
-      const mockCycleInput = {
-        toJson: vi.fn().mockReturnValue(mockToJsonPayload),
+  describe('multiSave', () => {
+    it('should serialize all cycles, post them to the multi-save endpoint, and map the response', async () => {
+      const firstPayload = {
+        id: 'temp-123',
+        office: 'House',
+        election_type: 'General',
+        election_year: 2026,
+      };
+
+      const secondPayload = {
+        id: '456',
+        office: 'Senate',
+        election_type: 'Special',
+        election_year: 2028,
+      };
+
+      const firstCycle = {
+        toJson: vi.fn().mockReturnValue(firstPayload),
       } as unknown as ElectionCycle;
 
-      const mockApiResponse = { id: '456', name: '2028 Cycle' };
+      const secondCycle = {
+        toJson: vi.fn().mockReturnValue(secondPayload),
+      } as unknown as ElectionCycle;
+
+      const mockApiResponse = [
+        { id: '789', office: 'House', election_year: 2026 },
+        { id: '456', office: 'Senate', election_year: 2028 },
+      ];
+
       apiServiceMock.post.mockResolvedValue(mockApiResponse);
 
-      const result = await service.create(mockCycleInput);
+      const result = await service.multiSave([firstCycle, secondCycle]);
 
-      expect(mockCycleInput.toJson).toHaveBeenCalled();
-      expect(apiServiceMock.post).toHaveBeenCalledWith('/election-cycles/', mockToJsonPayload);
-      expect(ElectionCycle.fromJson).toHaveBeenCalledWith(mockApiResponse);
-      expect(result).toEqual({ id: '456', name: '2028 Cycle', isModelInstance: true });
+      expect(firstCycle.toJson).toHaveBeenCalledOnce();
+      expect(secondCycle.toJson).toHaveBeenCalledOnce();
+
+      expect(apiServiceMock.post).toHaveBeenCalledWith('/election-cycles/multi-save/', [firstPayload, secondPayload]);
+
+      expect(ElectionCycle.fromJson).toHaveBeenCalledTimes(2);
+      expect(ElectionCycle.fromJson).toHaveBeenNthCalledWith(1, mockApiResponse[0]);
+      expect(ElectionCycle.fromJson).toHaveBeenNthCalledWith(2, mockApiResponse[1]);
+
+      expect(result).toEqual([
+        { ...mockApiResponse[0], isModelInstance: true },
+        { ...mockApiResponse[1], isModelInstance: true },
+      ]);
     });
-  });
 
-  describe('update', () => {
-    it('should serialize payload, make put request, and return a parsed ElectionCycle instance', async () => {
-      const mockToJsonPayload = { id: '123', name: '2028 Cycle' };
-      const mockCycleInput = {
-        id: '123',
-        toJson: vi.fn().mockReturnValue(mockToJsonPayload),
-      } as unknown as ElectionCycle;
+    it('should post an empty array when no cycles are provided', async () => {
+      apiServiceMock.post.mockResolvedValue([]);
 
-      const mockApiResponse = { id: '123', name: '2028 Cycle' };
-      apiServiceMock.put.mockResolvedValue(mockApiResponse);
+      const result = await service.multiSave([]);
 
-      const result = await service.update(mockCycleInput);
+      expect(apiServiceMock.post).toHaveBeenCalledWith('/election-cycles/multi-save/', []);
+      expect(result).toEqual([]);
+      expect(ElectionCycle.fromJson).not.toHaveBeenCalled();
+    });
 
-      expect(mockCycleInput.toJson).toHaveBeenCalled();
-      expect(apiServiceMock.put).toHaveBeenCalledWith('/election-cycles/123/', mockToJsonPayload);
-      expect(ElectionCycle.fromJson).toHaveBeenCalledWith(mockApiResponse);
-      expect(result).toEqual({ id: '123', name: '2028 Cycle', isModelInstance: true });
+    it('should propagate errors from the API request', async () => {
+      const error = new Error('Network Error');
+      apiServiceMock.post.mockRejectedValue(error);
+
+      await expect(service.multiSave([])).rejects.toThrow(error);
     });
   });
 
@@ -250,6 +268,7 @@ describe('ElectionCycleService', () => {
       expect(ElectionCycle.fromJson).toHaveBeenCalledTimes(2);
       expect(ElectionCycle.fromJson).toHaveBeenNthCalledWith(1, mockElectionCycle);
       expect(ElectionCycle.fromJson).toHaveBeenNthCalledWith(2, mockNextElectionCycle);
+
       expect(result).toEqual({
         needsCycle: false,
         needsNextCycle: false,
