@@ -7,8 +7,8 @@ import {
   MockContact,
   Organization_A,
 } from '../requests/library/contacts';
-import { makeContact, makeF24, makeF3x } from '../requests/methods';
-import { F24_24, F3X, F3X_Q2 } from '../requests/library/reports';
+import { makeContact, makeF24, makeF3, makeF3x } from '../requests/methods';
+import { F24_24, F3_Q1, F3X, F3X_Q2 } from '../requests/library/reports';
 
 export interface Setup {
   organization?: boolean;
@@ -20,6 +20,7 @@ export interface Setup {
   report?: F3X;
   reports?: F3X[];
   f24?: boolean;
+  f3?: boolean;
 }
 
 type ConType = 'organization' | 'individual' | 'individual2' | 'candidate' | 'candidateSenate' | 'committee';
@@ -97,7 +98,16 @@ export async function DataSetup(setup: Setup = {}) {
     );
   }
 
-  if (setup.reports) {
+  if (setup.f3) {
+    apiCalls.push(
+      new Cypress.Promise((resolve) => {
+        makeF3(F3_Q1, (response) => {
+          results.report = response.body.id;
+          resolve();
+        });
+      }),
+    );
+  } else if (setup.reports) {
     setup.reports.forEach((report, index) => {
       apiCalls.push(
         new Cypress.Promise((resolve) => {

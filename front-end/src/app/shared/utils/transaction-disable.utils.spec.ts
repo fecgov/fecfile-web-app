@@ -38,4 +38,16 @@ describe('transaction disable utils', () => {
       false,
     );
   });
+
+  it('does not disable partnership AC transfer memos for Form 3', () => {
+    expect(
+      isTransactionTypeDisabledForReport(ReportTypes.F3, ScheduleATransactionTypes.PARTNERSHIP_AC_TRANSFER_MEMO),
+    ).toBe(false);
+    expect(
+      isTransactionTypeDisabledForReport(
+        ReportTypes.F3,
+        ScheduleATransactionTypes.PARTNERSHIP_ATTRIBUTION_AC_TRANSFER_MEMO,
+      ),
+    ).toBe(false);
+  });
 });
