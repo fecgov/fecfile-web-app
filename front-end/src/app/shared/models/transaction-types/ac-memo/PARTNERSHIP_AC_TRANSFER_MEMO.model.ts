@@ -1,9 +1,8 @@
-import { ELECTION_FIELDS, ORGANIZATION, ORGANIZATION_FORM_FIELDS } from 'app/shared/utils/transaction-type-properties';
+import { AuthorizedCommitteeMemo } from './authorized-committee-memo.model';
 import { schema } from 'fecfile-validate/fecfile_validate_js/dist/PARTNERSHIP_AC_TRANSFER_MEMO';
+import { ELECTION_FIELDS, ORGANIZATION, ORGANIZATION_FORM_FIELDS } from 'app/shared/utils/transaction-type-properties';
 import { SchATransaction, ScheduleATransactionTypes } from '../../scha-transaction.model';
 import { STANDARD_PARENT_CONTROLS, TransactionNavigationControls } from '../../transaction-navigation-controls.model';
-import { AggregationGroups } from '../../transaction.model';
-import { AuthorizedCommitteeMemo } from './authorized-committee-memo.model';
 
 export class PARTNERSHIP_AC_TRANSFER_MEMO extends AuthorizedCommitteeMemo {
   transactionTypeIdentifier = ScheduleATransactionTypes.PARTNERSHIP_AC_TRANSFER_MEMO;
@@ -24,12 +23,4 @@ export class PARTNERSHIP_AC_TRANSFER_MEMO extends AuthorizedCommitteeMemo {
 
   override purposeDescriptionLabelNotice =
     'If Partnership Authorized Committee Transfer Memo is saved without an itemized Partnership Attribution Memo, this will read "Partnership attributions do not meet itemization threshold". If an itemized Partnership Attribution Memo is added, it will read "See Partnership Attribution(s) below".';
-
-  override getNewTransaction() {
-    return SchATransaction.fromJSON({
-      transaction_type_identifier: ScheduleATransactionTypes.PARTNERSHIP_AC_TRANSFER_MEMO,
-      aggregation_group: AggregationGroups.GENERAL,
-      memo_code: true,
-    });
-  }
 }
