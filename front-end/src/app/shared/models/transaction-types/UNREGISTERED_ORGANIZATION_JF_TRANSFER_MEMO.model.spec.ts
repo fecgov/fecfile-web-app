@@ -32,7 +32,7 @@ describe('UNREGISTERED_ORGANIZATION_JF_TRANSFER_MEMO', () => {
   it('#hasElectionInformation() should return true always', () => {
     const f3Result = transaction.transactionType.hasElectionInformation(ReportTypes.F3);
     expect(f3Result).toBe(true);
-    let f3xResult = transaction.transactionType.hasElectionInformation(ReportTypes.F3X);
+    const f3xResult = transaction.transactionType.hasElectionInformation(ReportTypes.F3X);
     expect(f3xResult).toBe(true);
   });
 });
