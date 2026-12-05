@@ -19,7 +19,9 @@ describe('UNREGISTERED_ORGANIZATION_JF_TRANSFER_MEMO', () => {
   });
 
   it('#factory() should return a SchATransaction', () => {
-    expect(transaction.transaction_type_identifier).toBe(ScheduleATransactionTypes.UNREGISTERED_ORGANIZATION_JF_TRANSFER_MEMO);
+    expect(transaction.transaction_type_identifier).toBe(
+      ScheduleATransactionTypes.UNREGISTERED_ORGANIZATION_JF_TRANSFER_MEMO,
+    );
   });
 
   it('#generatePurposeDescription() should return appropriate retval', () => {

@@ -50,7 +50,7 @@ export class LOAN_BY_COMMITTEE extends SchCTransactionType {
 
   schema = schema;
   override dependentChildTransactionTypes = [ScheduleBTransactionTypes.LOAN_MADE];
-  override subTransactionConfig = [ScheduleC2TransactionTypes.C2_LOAN_GUARANTOR];
+  override subTransactionConfig = () => [ScheduleC2TransactionTypes.C2_LOAN_GUARANTOR];
   override _navigationControls: TransactionNavigationControls = new TransactionNavigationControls(
     [
       new NavigationControl(

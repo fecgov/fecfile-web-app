@@ -9,7 +9,10 @@ import { SCHEDULE_A_MEMO } from './common-types/SCHEDULE_A_MEMO.model';
 export class UNREGISTERED_ORGANIZATION_JF_TRANSFER_MEMO extends SCHEDULE_A_MEMO {
   formFields = [...ORGANIZATION_FORM_FIELDS, ...ELECTION_FIELDS];
   contactTypeOptions = ORGANIZATION;
-  title = LabelUtils.get(ScheduleATransactionTypeLabels, ScheduleATransactionTypes.UNREGISTERED_ORGANIZATION_JF_TRANSFER_MEMO);
+  title = LabelUtils.get(
+    ScheduleATransactionTypeLabels,
+    ScheduleATransactionTypes.UNREGISTERED_ORGANIZATION_JF_TRANSFER_MEMO,
+  );
   override shortName = 'Unregistered Organization';
   schema = schema;
   override _navigationControls = CHILD_CONTROLS;
