@@ -25,12 +25,12 @@ describe('JOINT_FUNDRAISING_TRANSFER', () => {
   });
 
   it('#subTransactionConfig() should NOT include UNREGISTERED_ORGANIZATION_JF_TRANSFER_MEMO for F3X report type', () => {
-    const result = transactionType.subTransactionConfig(ReportTypes.F3X);
+    const result = transactionType.subTransactionConfig(ReportTypes.F3X).subTransactionTypes;
     expect(result).not.toContain(ScheduleATransactionTypes.UNREGISTERED_ORGANIZATION_JF_TRANSFER_MEMO);
   });
 
   it('#subTransactionConfig() should include UNREGISTERED_ORGANIZATION_JF_TRANSFER_MEMO for F3 report type', () => {
-    const result = transactionType.subTransactionConfig(ReportTypes.F3);
+    const result = transactionType.subTransactionConfig(ReportTypes.F3).subTransactionTypes;
     expect(result).toContain(ScheduleATransactionTypes.UNREGISTERED_ORGANIZATION_JF_TRANSFER_MEMO);
   });
 });
