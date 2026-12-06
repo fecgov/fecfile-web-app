@@ -66,6 +66,9 @@ export abstract class TransactionType {
   useParentContact = false; // True if the primary contact of the child transaction inherits the primary contact of its parent
 
   getUseParentContact = (transaction?: Transaction) => this.useParentContact;
+  isContactTypeAllowed(contactType?: ContactTypes): boolean {
+    return !contactType || !this.contactTypeOptions?.length || this.contactTypeOptions.includes(contactType);
+  }
   childTriggerFields?: TemplateMapKeyType[]; // fields that when updated in the child, trigger the parent to regenerate its description
   parentTriggerFields?: TemplateMapKeyType[]; // fields that when updated in the parent, trigger the child to regenerate its description
 

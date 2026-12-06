@@ -24,8 +24,7 @@ describe('INDIVIDUAL_AC_TRANSFER_MEMO', () => {
   });
 
   it('creates a new Schedule A memo transaction', () => {
-    expect(transactionType.getNewTransaction().transaction_type_identifier).toBe(
-      ScheduleATransactionTypes.INDIVIDUAL_AC_TRANSFER_MEMO,
-    );
+    const transaction = transactionType.getNewTransaction();
+    expect(transaction.transaction_type_identifier).toBe(ScheduleATransactionTypes.INDIVIDUAL_AC_TRANSFER_MEMO);
   });
 });

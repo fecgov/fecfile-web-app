@@ -120,7 +120,10 @@ export class TransactionFormUtils {
       let id = (transaction[contact as keyof Transaction] as Contact)?.id ?? '';
       if (!id && contact === 'contact_1') {
         const ancestor = transaction.parent_transaction ?? transaction.debt ?? transaction.loan;
-        id = ancestor?.contact_1?.id ?? ancestor?.contact_1_id ?? '';
+        const ancestorContact = ancestor?.contact_1;
+        if (!ancestorContact || transactionType.isContactTypeAllowed(ancestorContact.type)) {
+          id = ancestorContact?.id ?? ancestor?.contact_1_id ?? '';
+        }
       }
       contactIdMap[contact] = new BehaviorSubject<string>(id);
     });

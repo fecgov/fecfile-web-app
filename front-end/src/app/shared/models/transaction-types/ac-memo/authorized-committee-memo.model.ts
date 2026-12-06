@@ -10,6 +10,7 @@ import { SCHEDULE_A_MEMO } from '../common-types/SCHEDULE_A_MEMO.model';
 import { CHILD_CONTROLS } from '../../transaction-navigation-controls.model';
 
 export abstract class AuthorizedCommitteeMemo extends SCHEDULE_A_MEMO {
+  abstract override formFields: string[];
   override inheritedFields = ['election_code', 'election_other_description'] as TemplateMapKeyType[];
   abstract transactionTypeIdentifier: ScheduleATransactionTypes;
   override _navigationControls = CHILD_CONTROLS;
@@ -26,7 +27,7 @@ export abstract class AuthorizedCommitteeMemo extends SCHEDULE_A_MEMO {
     });
   }
 
-  get title() {
+  override get title() {
     return LabelUtils.get(ScheduleATransactionTypeLabels, this.transactionTypeIdentifier);
   }
 
