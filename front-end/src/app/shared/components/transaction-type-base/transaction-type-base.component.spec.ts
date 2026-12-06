@@ -197,12 +197,9 @@ describe('TransactionTypeBaseComponent', () => {
   });
 
   it('should not inherit a parent contact type that the transaction does not allow', () => {
-    const memo = getTestTransactionByType(
-      ScheduleATransactionTypes.INDIVIDUAL_AC_TRANSFER_MEMO,
-    ) as SchATransaction;
-    const parent = getTestTransactionByType(
-      ScheduleATransactionTypes.AUTHORIZED_COMMITTEE_TRANSFER,
-    ) as SchATransaction;
+    const memo = getTestTransactionByType(ScheduleATransactionTypes.INDIVIDUAL_AC_TRANSFER_MEMO) as SchATransaction;
+    memo.id = undefined;
+    const parent = getTestTransactionByType(ScheduleATransactionTypes.AUTHORIZED_COMMITTEE_TRANSFER) as SchATransaction;
     const parentContact = new Contact();
     parentContact.id = 'committee-contact-id';
     parentContact.type = ContactTypes.COMMITTEE;

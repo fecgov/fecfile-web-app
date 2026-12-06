@@ -117,7 +117,7 @@ describe('NavigationControlComponent', () => {
     it('should offer the individual authorized committee transfer memo', () => {
       const transaction = getTestTransactionByType(ScheduleATransactionTypes.AUTHORIZED_COMMITTEE_TRANSFER);
       const options = component.getOptions(transaction);
-      expect(options).toHaveLength(6);
+      expect(options).toHaveLength(1);
       expect(options[0].label).toBe('Authorized Committee Transfer Memo');
       expect(options[0].items).toHaveLength(6);
       expect(options[0].items[0].label).toBe('Individual');

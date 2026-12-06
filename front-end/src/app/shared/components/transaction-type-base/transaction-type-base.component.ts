@@ -405,7 +405,8 @@ export abstract class TransactionTypeBaseComponent extends FormComponent impleme
 
     const ancestor = this.transaction.parent_transaction ?? this.transaction.debt ?? this.transaction.loan;
     const ancestorContact = ancestor?.contact_1;
-    const canInheritContact = this.transaction.transactionType.isContactTypeAllowed(ancestorContact?.type);
+    const canInheritContact =
+      !!ancestorContact && this.transaction.transactionType.isContactTypeAllowed(ancestorContact.type);
 
     // If creating a new transaction, set both form and contact_1 values from parent transaction
     if (!this.transaction.id) {
