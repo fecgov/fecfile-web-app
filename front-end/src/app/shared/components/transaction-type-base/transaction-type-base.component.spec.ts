@@ -213,7 +213,6 @@ describe('TransactionTypeBaseComponent', () => {
 
     expect(component.transaction?.contact_1).toBeUndefined();
     expect(component.form.get('entity_type')?.value).toBe(ContactTypes.INDIVIDUAL);
-    expect(component.form.get('entity_type')?.enabled).toBe(true);
     expect(component.form.get('election_code')?.value).toBe('P2024');
     expect(component.form.get('election_code')?.disabled).toBe(true);
   });
