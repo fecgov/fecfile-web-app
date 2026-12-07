@@ -17,6 +17,7 @@ export class LOAN_REPAYMENT_MADE extends SchBTransactionType {
   contactTypeOptions = ORGANIZATION_INDIVIDUAL_COMMITTEE;
   title = LabelUtils.get(ScheduleBTransactionTypeLabels, ScheduleBTransactionTypes.LOAN_REPAYMENT_MADE);
   schema = schema;
+  override useParentContact = true;
 
   override inheritedFields = [
     ...INDIVIDUAL_FIELDS,
