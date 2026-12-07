@@ -41,13 +41,13 @@ describe('Form 3 Authorized Committee Transfer Memos', () => {
 
       // Verify Party Authorized Committee Transfer Memo form
       cy.contains('h1', 'Party Authorized Committee Transfer Memo').should('exist');
-      cy.get('p-checkbox[inputid="memo_code"]').should('have.class', 'p-checkbox-checked');
-      cy.get('#purpose_description').should('have.value', `Authorized Committee Memo: ${result.committee.name}`);
-      cy.get('#purpose_description').should('have.attr', 'readonly');
       cy.get('#entity_type_dropdown').should('contain', 'Committee');
 
       // Enter Party memo details
       ContactLookup.getCommittee(result.committee2);
+      cy.get('p-checkbox[inputid="memo_code"]').should('have.class', 'p-checkbox-checked');
+      cy.get('#purpose_description').should('have.value', `Authorized Committee Memo: ${result.committee.name}`);
+      cy.get('#purpose_description').should('have.attr', 'readonly');
       const partyMemoData: ScheduleFormData = {
         ...defaultScheduleFormData,
         amount: 1000,
@@ -64,13 +64,13 @@ describe('Form 3 Authorized Committee Transfer Memos', () => {
 
       // Verify PAC Authorized Committee Transfer Memo form
       cy.contains('h1', 'PAC Authorized Committee Transfer Memo').should('exist');
-      cy.get('p-checkbox[inputid="memo_code"]').should('have.class', 'p-checkbox-checked');
-      cy.get('#purpose_description').should('have.value', `Authorized Committee Memo: ${result.committee.name}`);
-      cy.get('#purpose_description').should('have.attr', 'readonly');
       cy.get('#entity_type_dropdown').should('contain', 'Committee');
 
       // Enter PAC memo details
       ContactLookup.getCommittee(result.committee2);
+      cy.get('p-checkbox[inputid="memo_code"]').should('have.class', 'p-checkbox-checked');
+      cy.get('#purpose_description').should('have.value', `Authorized Committee Memo: ${result.committee.name}`);
+      cy.get('#purpose_description').should('have.attr', 'readonly');
       const pacMemoData: ScheduleFormData = {
         ...defaultScheduleFormData,
         amount: 500,
