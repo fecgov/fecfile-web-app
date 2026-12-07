@@ -20,7 +20,10 @@ describe('ReportDetailedSummaryComponent', () => {
   const createComponent = (isF3X = false, initialReport: BaseForm3 = testF3()) => {
     form3ServiceMock = {
       isF3X,
-      get: vi.fn(),
+      get: vi.fn().mockResolvedValue({
+        ...initialReport,
+        calculation_status: 'SUCCEEDED',
+      }),
     };
 
     report = signal<BaseForm3>(initialReport);
@@ -29,7 +32,7 @@ describe('ReportDetailedSummaryComponent', () => {
       imports: [ReportDetailedSummaryComponent],
       providers: [
         { provide: FORM_3_SERVICE, useValue: form3ServiceMock },
-        { provide: ApiService, useValue: { post: vi.fn() } },
+        { provide: ApiService, useValue: { post: vi.fn().mockResolvedValue(null) } },
         provideMockStore(testMockStore()),
       ],
     });

@@ -40,12 +40,6 @@ export abstract class BaseSummaryComponent implements OnInit {
     if (isForm3S(this.report() as Form3)) return 'F3S';
     return 'F3';
   });
-  readonly electionCycle = computed(() =>
-    this.reportService.isF3X ? undefined : (this.report() as Form3).electionCycle,
-  );
-  readonly nextElectionCycle = computed(() =>
-    this.reportService.isF3X ? undefined : (this.report() as Form3).nextElectionCycle,
-  );
 
   readonly calculationFinished = computed(() => this.report().calculation_status === 'SUCCEEDED');
 
@@ -56,7 +50,6 @@ export abstract class BaseSummaryComponent implements OnInit {
 
   ngOnInit() {
     const report = this.report();
-
     if (report.calculation_status === 'SUCCEEDED') return;
 
     const calculate$ = report.calculation_status
@@ -77,15 +70,6 @@ export abstract class BaseSummaryComponent implements OnInit {
         ),
         takeUntil(this.destroy$),
       )
-      .subscribe((updatedReport) => {
-        if (!this.reportService.isF3X) {
-          untracked(() => {
-            (updatedReport as Form3).electionCycle = this.electionCycle();
-            (updatedReport as Form3).nextElectionCycle = this.nextElectionCycle();
-          });
-        }
-
-        this.report.set(updatedReport);
-      });
+      .subscribe((updatedReport) => this.report.set(updatedReport));
   }
 }

@@ -1,4 +1,4 @@
-import { Exclude, Expose, plainToInstance } from 'class-transformer';
+import { Exclude, Expose, plainToInstance, Type } from 'class-transformer';
 import { schema as f3Schema } from 'fecfile-validate/fecfile_validate_js/dist/F3';
 import { ScheduleATransactionTypes } from '../scha-transaction.model';
 import { ScheduleBTransactionTypes } from '../schb-transaction.model';
@@ -24,17 +24,23 @@ export class Form3 extends BaseForm3 {
   election_state: string | undefined;
   election_district: string | undefined;
 
-  @Expose({ name: 'election_cycle' })
-  electionCycleId!: string;
+  @Expose({ name: 'election_cycle', toClassOnly: true })
+  @Type(() => ElectionCycle)
+  electionCycle?: ElectionCycle | null;
 
-  @Expose({ name: 'next_election_cycle' })
-  nextElectionCycleId: string | null = null;
-
-  @Exclude()
-  electionCycle?: ElectionCycle;
-
-  @Exclude()
+  @Expose({ name: 'next_election_cycle', toClassOnly: true })
+  @Type(() => ElectionCycle)
   nextElectionCycle?: ElectionCycle | null;
+
+  @Expose({ name: 'election_cycle_id', toPlainOnly: true })
+  get electionCycleIdForSerialization(): string | null | undefined {
+    return this.electionCycle === null ? null : this.electionCycle?.id;
+  }
+
+  @Expose({ name: 'next_election_cycle_id', toPlainOnly: true })
+  get nextElectionCycleIdForSerialization(): string | null | undefined {
+    return this.nextElectionCycle === null ? null : this.nextElectionCycle?.id;
+  }
 
   L6a_total_contributions_period: number | undefined;
   L6b_total_contribution_refunds_period: number | undefined;

@@ -125,7 +125,7 @@ export function buildColumns(
   return columns;
 }
 
-function valueToDateTitle(electionCycle: ElectionCycle | undefined, type: 'F3' | 'F3X' | 'F3S') {
+function valueToDateTitle(electionCycle: ElectionCycle | undefined | null, type: 'F3' | 'F3X' | 'F3S') {
   switch (type) {
     case 'F3':
       return 'Election Cycle-to-Date';
