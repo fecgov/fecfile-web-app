@@ -7,7 +7,7 @@ import { Form3, isForm3S } from 'app/shared/models/reports/form-3.model';
 import { ColumnDefinition } from 'app/shared/components/table/table.component';
 import { buildColumns } from './table.config';
 import { BreakpointStore } from 'app/store/breakpoint.store';
-import { switchMap, takeUntil, takeWhile, timer } from 'rxjs';
+import { exhaustMap, from, of, switchMap, takeUntil, takeWhile, timer } from 'rxjs';
 import { injectDestroy } from 'ngxtension/inject-destroy';
 import { FORM_3_SERVICE } from 'app/shared/services/base-form-3.service';
 
@@ -56,20 +56,25 @@ export abstract class BaseSummaryComponent implements OnInit {
 
   ngOnInit() {
     const report = this.report();
+
     if (report.calculation_status === 'SUCCEEDED') return;
 
-    timer(0, 500)
-      .pipe(
-        switchMap(async () => {
-          if (!report.calculation_status) {
-            await this.apiService.post('/web-services/summary/calculate-summary/', {
-              report_id: report.id,
-            });
-          }
+    const calculate$ = report.calculation_status
+      ? of(null)
+      : from(
+          this.apiService.post('/web-services/summary/calculate-summary/', {
+            report_id: report.id,
+          }),
+        );
 
-          return this.reportService.get(report.id!);
-        }),
-        takeWhile((updatedReport) => updatedReport.calculation_status !== 'SUCCEEDED', true),
+    calculate$
+      .pipe(
+        switchMap(() =>
+          timer(0, 500).pipe(
+            exhaustMap(() => this.reportService.get(report.id!)),
+            takeWhile((updatedReport) => updatedReport.calculation_status !== 'SUCCEEDED', true),
+          ),
+        ),
         takeUntil(this.destroy$),
       )
       .subscribe((updatedReport) => {
@@ -79,11 +84,8 @@ export abstract class BaseSummaryComponent implements OnInit {
             (updatedReport as Form3).nextElectionCycle = this.nextElectionCycle();
           });
         }
+
         this.report.set(updatedReport);
       });
-  }
-
-  refreshSummary() {
-    return this.reportService.setActiveReportById(this.report().id);
   }
 }
