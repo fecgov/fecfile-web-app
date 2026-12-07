@@ -18,13 +18,14 @@ export abstract class AuthorizedCommitteeMemo extends SCHEDULE_A_MEMO {
   formFields: string[] = [];
 
   override generatePurposeDescription(transaction: Transaction): string {
-    const parentName =
-      (transaction.parent_transaction as SchATransaction)?.contributor_organization_name ??
-      transaction.parent_transaction?.contact_1?.name;
-    return `Authorized Committee Memo: ${parentName}`;
+    return (
+      'Authorized Committee Memo: ' +
+      ((transaction.parent_transaction as SchATransaction)?.contributor_organization_name ??
+        transaction.parent_transaction?.contact_1?.name)
+    );
   }
 
-  getNewTransaction() {
+  override getNewTransaction(): Transaction {
     return SchATransaction.fromJSON({
       transaction_type_identifier: this.transactionTypeIdentifier,
       aggregation_group: AggregationGroups.GENERAL,
