@@ -65,17 +65,17 @@ describe('Form 3 Authorized Committee Transfer Memos', () => {
       // Verify PAC Authorized Committee Transfer Memo form
       cy.contains('h1', 'PAC Authorized Committee Transfer Memo').should('exist');
       cy.get('#entity_type_dropdown').should('contain', 'Committee');
-      cy.get('p-select:has([id^="electionType-"])')
-        .should('not.have.class', 'p-disabled')
-        .and('not.contain', 'Primary (P)');
-      cy.get('#electionYear').should('be.enabled').and('have.value', '');
-      cy.get('#election_other_description').should('be.enabled').and('have.value', '');
 
       // Enter PAC memo details
       ContactLookup.getCommittee(result.committee2);
       cy.get('p-checkbox[inputid="memo_code"]').should('have.class', 'p-checkbox-checked');
       cy.get('#purpose_description').should('have.value', `Authorized Committee Memo: ${result.committee.name}`);
       cy.get('#purpose_description').should('have.attr', 'readonly');
+      cy.get('p-select:has([id^="electionType-"])')
+        .should('not.have.class', 'p-disabled')
+        .and('not.contain', 'Primary (P)');
+      cy.get('#electionYear').should('be.enabled').and('have.value', '');
+      cy.get('#election_other_description').should('be.enabled').and('have.value', '');
       const pacMemoData: ScheduleFormData = {
         ...defaultScheduleFormData,
         amount: 500,
