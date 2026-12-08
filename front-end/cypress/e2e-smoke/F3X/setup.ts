@@ -2,13 +2,14 @@ import {
   Candidate_House_A,
   Candidate_Senate_A,
   Committee_A,
+  Committee_B,
   Individual_A_A,
   Individual_B_B,
   MockContact,
   Organization_A,
 } from '../requests/library/contacts';
-import { makeContact, makeF24, makeF3x } from '../requests/methods';
-import { F24_24, F3X, F3X_Q2 } from '../requests/library/reports';
+import { makeContact, makeF24, makeF3, makeF3x } from '../requests/methods';
+import { F24_24, F3_Q1, F3X, F3X_Q2 } from '../requests/library/reports';
 
 export interface Setup {
   organization?: boolean;
@@ -17,12 +18,14 @@ export interface Setup {
   candidate?: boolean;
   candidateSenate?: boolean;
   committee?: boolean;
+  committee2?: boolean;
   report?: F3X;
   reports?: F3X[];
   f24?: boolean;
+  f3?: boolean;
 }
 
-type ConType = 'organization' | 'individual' | 'individual2' | 'candidate' | 'candidateSenate' | 'committee';
+type ConType = 'organization' | 'individual' | 'individual2' | 'candidate' | 'candidateSenate' | 'committee' | 'committee2';
 function addContact(contact: MockContact, results: Results, property: ConType) {
   return new Cypress.Promise((resolve) => {
     makeContact(contact, (response) => {
@@ -39,6 +42,7 @@ interface Results {
   candidate: any;
   candidateSenate: any;
   committee: any;
+  committee2: any;
   report: string;
   reports: string[];
   f24: string | null;
@@ -53,6 +57,7 @@ export async function DataSetup(setup: Setup = {}) {
     candidate: null,
     candidateSenate: null,
     committee: null,
+    committee2: null,
     report: '',
     reports: [],
     f24: null,
@@ -86,6 +91,10 @@ export async function DataSetup(setup: Setup = {}) {
     apiCalls.push(addContact(Committee_A, results, 'committee'));
   }
 
+  if (setup.committee2) {
+    apiCalls.push(addContact(Committee_B, results, 'committee2'));
+  }
+
   if (setup.f24) {
     apiCalls.push(
       new Cypress.Promise((resolve) => {
@@ -97,7 +106,16 @@ export async function DataSetup(setup: Setup = {}) {
     );
   }
 
-  if (setup.reports) {
+  if (setup.f3) {
+    apiCalls.push(
+      new Cypress.Promise((resolve) => {
+        makeF3(F3_Q1, (response) => {
+          results.report = response.body.id;
+          resolve();
+        });
+      }),
+    );
+  } else if (setup.reports) {
     setup.reports.forEach((report, index) => {
       apiCalls.push(
         new Cypress.Promise((resolve) => {

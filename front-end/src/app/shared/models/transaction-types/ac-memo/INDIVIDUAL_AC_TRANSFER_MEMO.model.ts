@@ -6,7 +6,7 @@ import { ELECTION_FIELDS, INDIVIDUAL, INDIVIDUAL_FORM_FIELDS } from 'app/shared/
 // TODO - Only interested in title currently, will be implemented later
 export class INDIVIDUAL_AC_TRANSFER_MEMO extends AuthorizedCommitteeMemo {
   transactionTypeIdentifier = ScheduleATransactionTypes.INDIVIDUAL_AC_TRANSFER_MEMO;
-  formFields = [...INDIVIDUAL_FORM_FIELDS, ...ELECTION_FIELDS];
-  contactTypeOptions = INDIVIDUAL;
-  schema = {} as JsonSchema;
+  override formFields = [...INDIVIDUAL_FORM_FIELDS, ...ELECTION_FIELDS];
+  override contactTypeOptions = INDIVIDUAL;
+  override schema = {} as JsonSchema;
 }
