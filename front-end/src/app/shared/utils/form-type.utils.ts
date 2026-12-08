@@ -24,5 +24,7 @@ const allFormTypes = new Map<ReportTypes, FormType>([
 export function getFormTypes(showForm3: boolean): Map<ReportTypes, FormType> {
   return showForm3
     ? allFormTypes
-    : new Map([...allFormTypes.entries()].filter(([formType]) => formType !== ReportTypes.F3));
+    : new Map(
+        [...allFormTypes.entries()].filter(([formType]) => formType !== ReportTypes.F3 && formType !== ReportTypes.F6),
+      );
 }

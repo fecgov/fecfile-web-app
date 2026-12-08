@@ -64,9 +64,13 @@ describe('reportFormSchema', () => {
     });
 
     expect(reportForm.f24Type().hidden()).toBe(false);
-    expect(reportForm.name().hidden()).toBe(false);
+    expect(reportForm.name().hidden()).toBe(true);
 
     expect(reportForm.f24Type().invalid()).toBe(true);
+
+    reportForm.f24Type().value.set('24');
+    expect(reportForm.name().hidden()).toBe(false);
+    expect(reportForm.f24Type().invalid()).toBe(false);
     expect(reportForm.name().invalid()).toBe(true);
   });
 

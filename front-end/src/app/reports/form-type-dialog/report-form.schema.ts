@@ -34,7 +34,12 @@ export const reportFormSchema = (form24Service: Form24Service, excludeReportIds?
       when: ({ valueOf }) => valueOf(schemaPath.type) === ReportTypes.F24,
     });
 
-    hidden(schemaPath.name, ({ valueOf }) => !hasName(valueOf(schemaPath.type)));
+    hidden(
+      schemaPath.name,
+      ({ valueOf }) =>
+        !hasName(valueOf(schemaPath.type)) ||
+        (valueOf(schemaPath.type) === ReportTypes.F24 && valueOf(schemaPath.f24Type) === null),
+    );
     required(schemaPath.name, {
       message: requiredMessage,
       when: ({ valueOf }) => hasName(valueOf(schemaPath.type)),
