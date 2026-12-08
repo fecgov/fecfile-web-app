@@ -120,7 +120,7 @@ describe('NavigationControlComponent', () => {
       expect(options).toHaveLength(1);
       expect(options[0].label).toBe('Authorized Committee Transfer Memo');
       expect(options[0].items).toHaveLength(6);
-      expect(options[0].items[0].label).toBe('Individual');
+      expect(options[0].items[0].label).toBe('Individual Authorized Committee Transfer Memo');
       expect(options[0].items[0].value.destinationTransactionType).toBe(
         ScheduleATransactionTypes.INDIVIDUAL_AC_TRANSFER_MEMO,
       );
