@@ -6,6 +6,7 @@ import { AuthorizedCommitteeMemo } from './authorized-committee-memo.model';
 export class PAC_AC_TRANSFER_MEMO extends AuthorizedCommitteeMemo {
   override formFields = [...COMMITTEE_FORM_FIELDS, ...ELECTION_FIELDS];
   override contactTypeOptions = COMMITTEE;
+  override inheritedFields = undefined;
   transactionTypeIdentifier = ScheduleATransactionTypes.PAC_AC_TRANSFER_MEMO;
   override schema = schema;
 }
