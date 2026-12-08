@@ -42,7 +42,7 @@ describe('PARTNERSHIP_AC_TRANSFER_MEMO', () => {
   });
 
   it('should configure PARTNERSHIP_ATTRIBUTION_AC_TRANSFER_MEMO as sub-transaction', () => {
-    expect(transaction.transactionType.subTransactionConfig).toEqual([
+    expect(transaction.transactionType.subTransactionConfig?.()).toEqual([
       ScheduleATransactionTypes.PARTNERSHIP_ATTRIBUTION_AC_TRANSFER_MEMO,
     ]);
   });
