@@ -651,6 +651,35 @@ describe('TransactionTypeBaseComponent', () => {
         component.initInheritedFieldsFromParent();
       }).toThrow(new Error('FECfile+: No transaction found in initIneheritedFieldsFromParent'));
     });
+
+    it('should inherit only election fields without copying parent contact for election-only inheritance', () => {
+      const parent = getTestTransactionByType(
+        ScheduleATransactionTypes.PARTNERSHIP_AC_TRANSFER_MEMO,
+        ScheduleATransactionTypes.AUTHORIZED_COMMITTEE_TRANSFER,
+      ) as SchATransaction;
+      parent.contact_1 = Contact.fromJSON({ id: 'org-1', type: ContactTypes.ORGANIZATION, name: 'Test Partnership' });
+      parent.contact_1_id = 'org-1';
+      parent.election_code = 'O2026';
+      parent.election_other_description = 'Special Primary';
+
+      const child = getTestTransactionByType(
+        ScheduleATransactionTypes.PARTNERSHIP_ATTRIBUTION_AC_TRANSFER_MEMO,
+      ) as SchATransaction;
+      child.id = undefined;
+      child.contact_1 = undefined;
+      child.contact_1_id = undefined;
+      child.parent_transaction = parent;
+
+      component.transaction = child;
+      component.ngOnInit();
+
+      expect(component.transaction.contact_1).toBeUndefined();
+      expect(component.form.get('entity_type')?.value).toBe(ContactTypes.INDIVIDUAL);
+      expect(component.form.get('election_code')?.value).toBe('O2026');
+      expect(component.form.get('election_code')?.disabled).toBe(true);
+      expect(component.form.get('election_other_description')?.value).toBe('Special Primary');
+      expect(component.form.get('election_other_description')?.disabled).toBe(true);
+    });
   });
 
   describe('getConfirmations()', () => {
