@@ -4,9 +4,8 @@ import { ScheduleATransactionTypes } from '../../scha-transaction.model';
 import { AuthorizedCommitteeMemo } from './authorized-committee-memo.model';
 
 export class INDIVIDUAL_AC_TRANSFER_MEMO extends AuthorizedCommitteeMemo {
-  transactionTypeIdentifier = ScheduleATransactionTypes.INDIVIDUAL_AC_TRANSFER_MEMO;
-  override formFields: string[] = [...INDIVIDUAL_FORM_FIELDS, ...ELECTION_FIELDS];
+  override formFields = [...INDIVIDUAL_FORM_FIELDS, ...ELECTION_FIELDS];
   override contactTypeOptions = INDIVIDUAL;
-  override shortName = 'Individual';
+  transactionTypeIdentifier = ScheduleATransactionTypes.INDIVIDUAL_AC_TRANSFER_MEMO;
   override schema = schema;
 }

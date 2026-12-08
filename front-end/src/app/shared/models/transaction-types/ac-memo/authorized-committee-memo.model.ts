@@ -33,7 +33,7 @@ export abstract class AuthorizedCommitteeMemo extends SCHEDULE_A_MEMO {
     });
   }
 
-  override get title() {
+  get title() {
     return LabelUtils.get(ScheduleATransactionTypeLabels, this.transactionTypeIdentifier);
   }
 
