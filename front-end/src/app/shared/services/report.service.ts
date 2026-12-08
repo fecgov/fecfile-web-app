@@ -14,6 +14,10 @@ import { ListRestResponse } from '../models/rest-api.model';
 import { DateUtils } from '../utils/date.utils';
 import { ApiService, QueryParams } from './api.service';
 
+export interface ValidationCheckResponse {
+  valid: boolean;
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function getReportFromJSON<T extends Report>(json: any): T {
   if (json.report_type === ReportTypes.F3) return Form3.fromJSON(json) as unknown as T;
