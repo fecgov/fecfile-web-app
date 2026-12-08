@@ -21,7 +21,7 @@
       <app-calendar
         [formControlName]="templateMap['date']"
         [formSubmitted]="formSubmitted"
-        [label]="transactionType()?.dateLabel || ''"
+        [label]="dateLabel()"
         [showErrors]="!templateMap['date2']"
       />
       @if (isF24()) {

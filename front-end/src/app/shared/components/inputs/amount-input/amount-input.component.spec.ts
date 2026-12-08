@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { provideMockStore } from '@ngrx/store/testing';
+import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { FecDatePipe } from 'app/shared/pipes/fec-date.pipe';
 import { getTestTransactionByType, testMockStore, testTemplateMap } from 'app/shared/utils/unit-test.utils';
 import { ConfirmationService } from 'primeng/api';
@@ -13,7 +13,10 @@ import { ErrorMessagesComponent } from '../../error-messages/error-messages.comp
 import { AmountInputComponent } from './amount-input.component';
 import { InputNumberComponent } from '../input-number/input-number.component';
 import { SubscriptionFormControl } from 'app/shared/utils/subscription-form-control';
-import { ScheduleATransactionTypes, Transaction } from 'app/shared/models';
+import { ReportTypes, ScheduleATransactionTypes, Transaction } from 'app/shared/models';
+import { selectActiveReport } from 'app/store/active-report.selectors';
+import { Form3 } from 'app/shared/models/reports/form-3.model';
+import { Form3X } from 'app/shared/models/reports/form-3x.model';
 import { Component, viewChild } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
@@ -65,6 +68,7 @@ describe('AmountInputComponent', () => {
   let component: AmountInputComponent;
   let fixture: ComponentFixture<TestHostComponent>;
   let host: TestHostComponent;
+  let mockStore: MockStore;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -88,6 +92,7 @@ describe('AmountInputComponent', () => {
 
     host = fixture.componentInstance;
     component = host.component();
+    mockStore = TestBed.inject(MockStore);
   });
 
   afterEach(() => {
@@ -115,6 +120,40 @@ describe('AmountInputComponent', () => {
     beforeEach(() => {
       host.negativeAmountValueOnly = true;
       fixture.detectChanges();
+    });
+
+    describe('date label', () => {
+      it('uses the specific Form 3X labels only for earmark receipt and memo', () => {
+        mockStore.overrideSelector(selectActiveReport, new Form3X());
+        mockStore.refreshState();
+
+        host.transaction = getTestTransactionByType(ScheduleATransactionTypes.EARMARK_RECEIPT);
+        fixture.detectChanges();
+        expect(component.dateLabel()).toBe(
+          'DATE RECEIVED FROM<br><span class="date-label-nowrap">CONTRIBUTOR BY CONDUIT</span>',
+        );
+
+        host.transaction = getTestTransactionByType(ScheduleATransactionTypes.EARMARK_MEMO);
+        fixture.detectChanges();
+        expect(component.dateLabel()).toBe('DATE RECEIVED<br>FROM CONDUIT');
+
+        host.transaction = getTestTransactionByType(ScheduleATransactionTypes.INDIVIDUAL_RECEIPT);
+        fixture.detectChanges();
+        expect(component.dateLabel()).toBe('DATE RECEIVED');
+      });
+
+      it('keeps the existing label for both transactions in Form 3', () => {
+        mockStore.overrideSelector(selectActiveReport, new Form3());
+        mockStore.refreshState();
+
+        host.transaction = getTestTransactionByType(ScheduleATransactionTypes.EARMARK_RECEIPT);
+        fixture.detectChanges();
+        expect(component.dateLabel()).toBe('DATE RECEIVED');
+
+        host.transaction = getTestTransactionByType(ScheduleATransactionTypes.EARMARK_MEMO);
+        fixture.detectChanges();
+        expect(component.dateLabel()).toBe('DATE RECEIVED');
+      });
     });
     it('should call updateInput when negativeAmountValueOnly is true', () => {
       const updateInputMethodTrue = vi.spyOn(component.amountInput(), 'updateInput');
