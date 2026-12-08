@@ -27,8 +27,4 @@ export class UNREGISTERED_ORGANIZATION_JF_TRANSFER_MEMO extends SCHEDULE_A_MEMO 
       aggregation_group: AggregationGroups.GENERAL,
     });
   }
-
-  override hasElectionInformation(): boolean {
-    return true;
-  }
 }
