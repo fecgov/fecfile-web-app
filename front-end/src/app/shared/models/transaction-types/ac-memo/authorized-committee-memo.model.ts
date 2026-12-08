@@ -11,7 +11,7 @@ import { SCHEDULE_A_MEMO } from '../common-types/SCHEDULE_A_MEMO.model';
 import { CHILD_CONTROLS } from '../../transaction-navigation-controls.model';
 
 export abstract class AuthorizedCommitteeMemo extends SCHEDULE_A_MEMO {
-  override inheritedFields = ['election_code', 'election_other_description'] as TemplateMapKeyType[];
+  override inheritedFields?: TemplateMapKeyType[] = ['election_code', 'election_other_description'];
   abstract transactionTypeIdentifier: ScheduleATransactionTypes;
   override _navigationControls = CHILD_CONTROLS;
   override contactTypeOptions?: ContactTypes[] = undefined;
