@@ -16,7 +16,7 @@ export class OPERATING_EXPENDITURE_STAFF_REIMBURSEMENT extends SchBTransactionTy
   );
   schema = schema;
   override _navigationControls: TransactionNavigationControls = STANDARD_PARENT_CONTROLS;
-  override subTransactionConfig = [ScheduleBTransactionTypes.OPERATING_EXPENDITURE_STAFF_REIMBURSEMENT_MEMO];
+  override subTransactionConfig = () => [ScheduleBTransactionTypes.OPERATING_EXPENDITURE_STAFF_REIMBURSEMENT_MEMO];
 
   override generatePurposeDescription(transaction: SchBTransaction): string {
     if (transaction.children && transaction.children.some((child) => child.itemized === true)) {
