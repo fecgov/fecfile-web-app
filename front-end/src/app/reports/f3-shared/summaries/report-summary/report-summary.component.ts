@@ -122,7 +122,7 @@ function getF3LineSummaries(report: Form3): LineSummary[] {
     {
       lineNumber: '7(c)',
       description: 'Net Operating Expenditures',
-      overlay: 'Line 7(a) - Line 7(b) = Line 7(c)',
+      overlay: 'Lines 7(a) - 7(b) = Line 7(c)',
       columnA: report.L7c_net_operating_expenditures_period,
       columnB: report.L7c_net_operating_expenditures_ytd,
       columnC: report.L7c_net_operating_expenditures_ect,

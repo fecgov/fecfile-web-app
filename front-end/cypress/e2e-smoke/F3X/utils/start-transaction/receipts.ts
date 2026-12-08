@@ -75,6 +75,10 @@ class Transfers {
   static JointFundraising() {
     PageUtils.clickLink('Joint Fundraising Transfer');
   }
+
+  static AuthorizedCommittee() {
+    PageUtils.clickLink('Authorized Committee Transfer');
+  }
 }
 
 class Other {
