@@ -13,7 +13,7 @@ import { ErrorMessagesComponent } from '../../error-messages/error-messages.comp
 import { AmountInputComponent } from './amount-input.component';
 import { InputNumberComponent } from '../input-number/input-number.component';
 import { SubscriptionFormControl } from 'app/shared/utils/subscription-form-control';
-import { ReportTypes, ScheduleATransactionTypes, Transaction } from 'app/shared/models';
+import { ScheduleATransactionTypes, Transaction } from 'app/shared/models';
 import { selectActiveReport } from 'app/store/active-report.selectors';
 import { Form3 } from 'app/shared/models/reports/form-3.model';
 import { Form3X } from 'app/shared/models/reports/form-3x.model';
@@ -46,6 +46,7 @@ class TestHostComponent {
       memo_code: new SubscriptionFormControl(''),
       contribution_amount: new SubscriptionFormControl(''),
       contribution_aggregate: new SubscriptionFormControl(''),
+      entity_election_cycle_to_date: new SubscriptionFormControl(''),
       disbursement_date: new SubscriptionFormControl(''),
       dissemination_date: new SubscriptionFormControl(''),
       expenditure_date: new SubscriptionFormControl(''),
