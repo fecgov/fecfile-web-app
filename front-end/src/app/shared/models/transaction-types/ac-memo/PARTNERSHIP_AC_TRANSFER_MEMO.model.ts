@@ -12,7 +12,7 @@ export class PARTNERSHIP_AC_TRANSFER_MEMO extends AuthorizedCommitteeMemo {
   override _navigationControls: TransactionNavigationControls = STANDARD_PARENT_CONTROLS;
   override inheritedFields = undefined;
 
-  override subTransactionConfig = [ScheduleATransactionTypes.PARTNERSHIP_ATTRIBUTION_AC_TRANSFER_MEMO];
+  override subTransactionConfig = () => [ScheduleATransactionTypes.PARTNERSHIP_ATTRIBUTION_AC_TRANSFER_MEMO];
 
   override generatePurposeDescription(transaction: SchATransaction): string {
     if (transaction.children.some((child) => child.itemized === true)) {
