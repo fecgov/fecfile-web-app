@@ -39,7 +39,7 @@
     "@ngrx/store": "21.0.1",
     "@primeuix/themes": "2.0.3",
     "class-transformer": "0.5.1",
-    "fecfile-validate": "https://github.com/fecgov/fecfile-validate#0a77f18135aab24779a46578f8fead8969dd618c",
+    "fecfile-validate": "https://github.com/fecgov/fecfile-validate#e7f9d8c83d50cc9ee754d3b074b8e94e5004ecd5",
     "intl-tel-input": "26.8.1",
     "ngrx-store-localstorage": "20.1.0",
     "ngx-cookie-service": "21.3.1",
@@ -73,7 +73,7 @@
     "@typescript-eslint/parser": "8.57.2",
     "@vitest/coverage-v8": "^4.1.1",
     "axe-core": "^4.11.1",
-    "cypress": "~15.18.0",
+    "cypress": "~15.21.2",
     "cypress-axe": "^1.7.0",
     "cypress-mochawesome-reporter": "~4.0.2",
     "cypress-network-idle": "~2.0.1",
@@ -97,7 +97,7 @@
     "crypto": false
   },
   "allowScripts": {
-    "github:fecgov/fecfile-validate#0a77f18135aab24779a46578f8fead8969dd618c": true,
+    "github:fecgov/fecfile-validate#e7f9d8c83d50cc9ee754d3b074b8e94e5004ecd5": true,
     "esbuild@0.28.1": true
   }
 }

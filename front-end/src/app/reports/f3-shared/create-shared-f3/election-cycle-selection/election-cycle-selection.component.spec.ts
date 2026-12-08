@@ -241,6 +241,21 @@ describe('ElectionCycleSelectionComponent', () => {
       expect(electionCycleService.findByCoverage).toHaveBeenCalledTimes(2);
       expect(electionCycleService.findByCoverage).toHaveBeenLastCalledWith(updatedCoverage);
     });
+
+    it('should return the default value when the lookup fails with a 404', async () => {
+      electionCycleService.findByCoverage.mockRejectedValue({ status: 404 });
+      coverage.set(createCoverage(startDate, endDate));
+
+      await detectChangesAndWait();
+
+      expect(fixture.componentInstance.electionCyclesResource.value()).toEqual({
+        electionCycle: null,
+        nextElectionCycle: null,
+        needsCycle: true,
+        needsNextCycle: false,
+      });
+      expect(onElectionCycle).not.toHaveBeenCalled();
+    });
   });
 
   describe('showNextCycle', () => {
