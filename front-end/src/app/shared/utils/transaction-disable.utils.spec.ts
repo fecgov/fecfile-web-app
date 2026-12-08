@@ -39,6 +39,18 @@ describe('transaction disable utils', () => {
     );
   });
 
+  it('does not disable partnership AC transfer memos for Form 3', () => {
+    expect(
+      isTransactionTypeDisabledForReport(ReportTypes.F3, ScheduleATransactionTypes.PARTNERSHIP_AC_TRANSFER_MEMO),
+    ).toBe(false);
+    expect(
+      isTransactionTypeDisabledForReport(
+        ReportTypes.F3,
+        ScheduleATransactionTypes.PARTNERSHIP_ATTRIBUTION_AC_TRANSFER_MEMO,
+      ),
+    ).toBe(false);
+  });
+
   it('does not disable PARTY_AC_TRANSFER_MEMO and PAC_AC_TRANSFER_MEMO for Form 3', () => {
     expect(isTransactionTypeDisabledForReport(ReportTypes.F3, ScheduleATransactionTypes.PARTY_AC_TRANSFER_MEMO)).toBe(
       false,

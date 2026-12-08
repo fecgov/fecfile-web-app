@@ -403,20 +403,25 @@ export abstract class TransactionTypeBaseComponent extends FormComponent impleme
   initInheritedFieldsFromParent(): void {
     if (!this.transaction) throw new Error('FECfile+: No transaction found in initIneheritedFieldsFromParent');
 
-    // If creating a new transaction, set both form and contact_1 values from parent transaction
+    const inheritedFields = this.transaction.transactionType.getInheritedFields(this.transaction) ?? [];
+    const useParentContact = this.transaction.transactionType.getUseParentContact(this.transaction);
+
+    // If creating a new transaction, set form values (and contact_1 when using parent contact) from parent
     if (!this.transaction.id) {
       const ancestor = this.transaction.parent_transaction ?? this.transaction.debt ?? this.transaction.loan;
-      this.transaction.contact_1 = ancestor?.contact_1;
-      this.transaction.contact_1_id = ancestor?.contact_1_id;
-      if (this.transaction.contact_1_id) {
-        this.contactIdMap['contact_1']?.next(this.transaction.contact_1_id);
+      if (useParentContact) {
+        this.transaction.contact_1 = ancestor?.contact_1;
+        this.transaction.contact_1_id = ancestor?.contact_1_id;
+        if (this.transaction.contact_1_id) {
+          this.contactIdMap['contact_1']?.next(this.transaction.contact_1_id);
+        }
+
+        const entityTypeValue = ancestor?.contact_1?.type;
+        if (entityTypeValue) this.form.get('entity_type')?.setValue(entityTypeValue);
+        this.form.get('entity_type')?.updateValueAndValidity();
       }
 
-      const entityTypeValue = ancestor?.contact_1?.type;
-      if (entityTypeValue) this.form.get('entity_type')?.setValue(entityTypeValue);
-      this.form.get('entity_type')?.updateValueAndValidity();
-
-      this.transaction.transactionType.getInheritedFields(this.transaction)?.forEach((inherittedField) => {
+      inheritedFields.forEach((inherittedField) => {
         if (ancestor && this.transaction) {
           const fieldControl = this.form.get(this.transaction.transactionType.templateMap[inherittedField]);
           const value = ancestor[`${ancestor?.transactionType.templateMap[inherittedField]}` as keyof Transaction];
@@ -429,8 +434,10 @@ export abstract class TransactionTypeBaseComponent extends FormComponent impleme
     }
 
     // Set fields to read-only
-    this.form.get('entity_type')?.disable();
-    this.transaction.transactionType.getInheritedFields(this.transaction)?.forEach((inherittedField) => {
+    if (useParentContact) {
+      this.form.get('entity_type')?.disable();
+    }
+    inheritedFields.forEach((inherittedField) => {
       if (this.transaction) {
         const fieldControl = this.form.get(this.transaction.transactionType.templateMap[inherittedField]);
         fieldControl?.disable();
