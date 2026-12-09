@@ -5,13 +5,11 @@ import {
   ScheduleATransactionTypeLabels,
   ScheduleATransactionTypes,
 } from '../../scha-transaction.model';
-import { TemplateMapKeyType } from '../../transaction-type.model';
 import { AggregationGroups, Transaction } from '../../transaction.model';
 import { SCHEDULE_A_MEMO } from '../common-types/SCHEDULE_A_MEMO.model';
 import { CHILD_CONTROLS } from '../../transaction-navigation-controls.model';
 
 export abstract class AuthorizedCommitteeMemo extends SCHEDULE_A_MEMO {
-  override inheritedFields?: TemplateMapKeyType[] = ['election_code', 'election_other_description'];
   abstract transactionTypeIdentifier: ScheduleATransactionTypes;
   override _navigationControls = CHILD_CONTROLS;
   override contactTypeOptions?: ContactTypes[] = undefined;
