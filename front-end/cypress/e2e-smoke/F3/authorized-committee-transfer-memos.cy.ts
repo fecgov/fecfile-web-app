@@ -52,8 +52,8 @@ describe('Form 3 Authorized Committee Transfer Memos', () => {
         ...defaultScheduleFormData,
         amount: 1000,
         date_received: new Date(currentYear, 2 - 1, 15),
-        electionType: undefined,
-        electionYear: undefined,
+        electionType: 'Primary (P)',
+        electionYear: currentYear.toString(),
         purpose_description: '',
       };
       TransactionDetailPage.enterScheduleFormData(partyMemoData, false, '', false, 'contribution_date');
