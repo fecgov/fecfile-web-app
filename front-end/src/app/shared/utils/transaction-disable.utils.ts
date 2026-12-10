@@ -46,9 +46,6 @@ export const DISABLED_TRANSACTION_TYPES: Partial<Record<ReportTypes, Set<Transac
     // DEBTS
     ScheduleDTransactionTypes.DEBT_OWED_BY_COMMITTEE,
     ScheduleDTransactionTypes.DEBT_OWED_TO_COMMITTEE,
-
-    // Memos
-    ScheduleATransactionTypes.INDIVIDUAL_AC_TRANSFER_MEMO,
   ]),
 };
 
