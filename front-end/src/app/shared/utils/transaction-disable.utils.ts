@@ -12,8 +12,6 @@ export const DISABLED_TRANSACTION_TYPES: Partial<Record<ReportTypes, Set<Transac
     /*** RECEIPTS **********************************************/
     // CONTRIBUTIONS FROM INDIVIDUALS/PERSONS
     // CONTRIBUTIONS FROM REGISTERED FILERS
-    ScheduleATransactionTypes.PARTY_IN_KIND_RECEIPT,
-    ScheduleATransactionTypes.PAC_IN_KIND_RECEIPT,
     ScheduleATransactionTypes.IN_KIND_CONTRIBUTION_FROM_CANDIDATE,
     // TRANSFERS
     ScheduleATransactionTypes.IN_KIND_TRANSFER,
@@ -46,9 +44,6 @@ export const DISABLED_TRANSACTION_TYPES: Partial<Record<ReportTypes, Set<Transac
     // DEBTS
     ScheduleDTransactionTypes.DEBT_OWED_BY_COMMITTEE,
     ScheduleDTransactionTypes.DEBT_OWED_TO_COMMITTEE,
-
-    // Memos
-    ScheduleATransactionTypes.INDIVIDUAL_AC_TRANSFER_MEMO,
   ]),
 };
 

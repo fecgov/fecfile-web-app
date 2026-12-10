@@ -19,7 +19,7 @@ export class OPERATING_EXPENDITURE_CREDIT_CARD_PAYMENT extends SchBTransactionTy
     ScheduleBTransactionTypes.OPERATING_EXPENDITURE_CREDIT_CARD_PAYMENT,
   );
   schema = schema;
-  override subTransactionConfig = [ScheduleBTransactionTypes.OPERATING_EXPENDITURE_CREDIT_CARD_PAYMENT_MEMO];
+  override subTransactionConfig = () => [ScheduleBTransactionTypes.OPERATING_EXPENDITURE_CREDIT_CARD_PAYMENT_MEMO];
   override _navigationControls: TransactionNavigationControls = STANDARD_PARENT_CONTROLS;
 
   override hasElectionInformation(report_type: ReportTypes): boolean {

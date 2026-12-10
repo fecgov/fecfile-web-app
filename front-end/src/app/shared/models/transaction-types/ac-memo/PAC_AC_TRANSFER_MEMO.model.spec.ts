@@ -29,4 +29,8 @@ describe('PAC_AC_TRANSFER_MEMO', () => {
   it('#isReattributable should return false', () => {
     expect(transaction.transactionType?.isReattributable).toBe(false);
   });
+
+  it('should not inherit election fields from parent', () => {
+    expect(transaction.transactionType?.getInheritedFields(transaction)).toBeUndefined();
+  });
 });
