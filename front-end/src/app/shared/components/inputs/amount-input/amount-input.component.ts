@@ -1,7 +1,7 @@
 import { Component, computed, inject, input, OnInit, viewChild } from '@angular/core';
 import { AbstractControl, FormsModule, ReactiveFormsModule, ValidationErrors } from '@angular/forms';
 import { Store } from '@ngrx/store';
-import { ReportTypes, ScheduleATransactionTypes } from 'app/shared/models';
+import { ReportTypes } from 'app/shared/models';
 import { Form3X } from 'app/shared/models/reports/form-3x.model';
 import { ScheduleETransactionTypes, SchETransaction } from 'app/shared/models/sche-transaction.model';
 import { ScheduleIds } from 'app/shared/models/transaction.model';
@@ -52,17 +52,6 @@ export class AmountInputComponent extends BaseInputComponent implements OnInit {
 
   readonly amountInput = viewChild.required<InputNumber>('amountInput');
   readonly contributionAmountInputStyleClass = computed(() => (this.contributionAmountReadOnly() ? 'readonly' : ''));
-  readonly dateLabel = computed(() => {
-    if (this.report().report_type === ReportTypes.F3X) {
-      switch (this.transaction()?.transaction_type_identifier) {
-        case ScheduleATransactionTypes.EARMARK_RECEIPT:
-          return 'DATE RECEIVED FROM<br><span class="date-label-nowrap">CONTRIBUTOR BY CONDUIT</span>';
-        case ScheduleATransactionTypes.EARMARK_MEMO:
-          return 'DATE RECEIVED<br>FROM CONDUIT';
-      }
-    }
-    return this.transactionType()?.dateLabel || '';
-  });
 
   readonly isF24 = computed(() => this.report().isF24);
   readonly isF3 = computed(() => this.report().isF3);
