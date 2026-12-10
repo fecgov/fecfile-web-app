@@ -39,7 +39,7 @@
     "@ngrx/store": "21.0.1",
     "@primeuix/themes": "2.0.3",
     "class-transformer": "0.5.1",
-    "fecfile-validate": "https://github.com/fecgov/fecfile-validate#3ff5db76aab23d13c974d69b22e0732eaabe9431",
+    "fecfile-validate": "https://github.com/fecgov/fecfile-validate#8725a7b116b56d97e414d5ab571b148b35ad5882",
     "intl-tel-input": "26.8.1",
     "ngrx-store-localstorage": "20.1.0",
     "ngx-cookie-service": "21.3.1",
@@ -97,7 +97,7 @@
     "crypto": false
   },
   "allowScripts": {
-    "github:fecgov/fecfile-validate#3ff5db76aab23d13c974d69b22e0732eaabe9431": true,
+    "github:fecgov/fecfile-validate#8725a7b116b56d97e414d5ab571b148b35ad5882": true,
     "esbuild@0.28.1": true
   }
 }
