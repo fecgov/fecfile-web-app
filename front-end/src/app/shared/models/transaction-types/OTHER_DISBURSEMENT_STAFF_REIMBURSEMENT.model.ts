@@ -16,7 +16,7 @@ export class OTHER_DISBURSEMENT_STAFF_REIMBURSEMENT extends SchBTransactionType 
   );
   schema = schema;
   override _navigationControls: TransactionNavigationControls = STANDARD_PARENT_CONTROLS;
-  override subTransactionConfig = [ScheduleBTransactionTypes.OTHER_DISBURSEMENT_STAFF_REIMBURSEMENT_MEMO];
+  override subTransactionConfig = () => [ScheduleBTransactionTypes.OTHER_DISBURSEMENT_STAFF_REIMBURSEMENT_MEMO];
 
   override generatePurposeDescription(transaction: SchBTransaction): string {
     if (transaction.children && transaction.children.some((child) => child.itemized === true)) {
