@@ -30,9 +30,13 @@ export class ElectionCycleSelectionComponent {
     params: () => this.coverage(),
     loader: async ({ params }) => {
       if (params.startDate === null || params.endDate === null) return defaultValue;
-      const response = await this.electionCycleService.findByCoverage(params);
-      this.electionCycle.emit(response);
-      return response;
+      try {
+        const response = await this.electionCycleService.findByCoverage(params);
+        this.electionCycle.emit(response);
+        return response;
+      } catch {
+        return defaultValue;
+      }
     },
     defaultValue,
   });

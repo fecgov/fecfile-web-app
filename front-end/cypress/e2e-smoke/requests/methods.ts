@@ -83,6 +83,18 @@ export function makeF24(
   );
 }
 
+export function makeF3(
+  f3: any,
+  callback: (response: Cypress.Response<any>) => void | Cypress.Chainable<any> = () => {},
+) {
+  return makeRequestToAPI(
+    'POST',
+    'http://localhost:8080/api/v1/reports/form-3/?fields_to_validate=filing_frequency',
+    f3,
+    callback,
+  );
+}
+
 export function makeContact(
   contact: MockContact,
   callback: (response: Cypress.Response<any>) => void | Cypress.Chainable<any> = () => {},

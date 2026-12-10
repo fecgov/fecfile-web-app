@@ -3,21 +3,17 @@ import { Router } from '@angular/router';
 import { FormType, getFormTypes } from 'app/shared/utils/form-type.utils';
 import { MessageService } from 'primeng/api';
 import { DialogComponent } from 'app/shared/components/dialog/dialog.component';
-import { apply, form, FormField, hidden, required, submit } from '@angular/forms/signals';
+import { apply, form, FormField, submit } from '@angular/forms/signals';
 import { SelectButtonInput } from 'app/shared/components/signal-inputs/select-button-input/select-button.input';
 import { SelectInput } from 'app/shared/components/signal-inputs/select-input/select.input';
 import { InputGroupInput } from 'app/shared/components/signal-inputs/input-group/input-group.input';
 import { CommitteeStore } from 'app/committee/committee.store';
-import { ReportTypes, Form24Data, Form24SignalSchema, Form24 } from 'app/shared/models';
+import { ReportTypes, Form24 } from 'app/shared/models';
 import { Form24Service } from 'app/shared/services/form-24.service';
 import { form24Options } from 'app/shared/utils/label.utils';
-import { requiredMessage } from 'app/shared/utils/signal-schema.utils';
 import { environment } from 'environments/environment';
 
-interface ReportFormData {
-  type: ReportTypes | '';
-  f24: Form24Data;
-}
+import { buildF24Name, ReportFormData, reportFormSchema } from './report-form.schema';
 
 @Component({
   selector: 'app-form-type-dialog',
@@ -31,7 +27,6 @@ export class FormTypeDialogComponent {
   readonly messageService = inject(MessageService);
   readonly router = inject(Router);
   private readonly form24Service = inject(Form24Service);
-  private readonly form24SignalSchema = inject(Form24SignalSchema);
   readonly formTypeOptions = Array.from(getFormTypes(environment.showForm3), (mapping) => mapping[1]);
   readonly filteredOptions = computed(() => {
     const options = this.formTypeOptions.filter((type) => this.committeeStore.eligibleReportTypes().has(type.code));
@@ -47,17 +42,18 @@ export class FormTypeDialogComponent {
 
   readonly dialogVisible = model(false);
 
-  readonly reportFormModel = signal<ReportFormData>({ type: '', f24: { type: null, typelessName: '' } });
+  readonly reportFormModel = signal<ReportFormData>({ type: '', f24Type: null, name: null });
   readonly reportForm = form(this.reportFormModel, (schemaPath) => {
-    required(schemaPath.type, { message: requiredMessage });
-    hidden(schemaPath.f24, ({ valueOf }) => valueOf(schemaPath.type) !== ReportTypes.F24);
-    hidden(schemaPath.f24.typelessName, ({ valueOf }) => valueOf(schemaPath.f24.type) === null);
-    apply(schemaPath.f24, this.form24SignalSchema.form24Schema());
+    apply(schemaPath, reportFormSchema(this.form24Service));
   });
 
   readonly typeHour = computed(() => {
-    const type = this.reportForm.f24.type().value();
+    const type = this.reportForm.f24Type().value();
     return type ? `${type}-Hour:` : null;
+  });
+  readonly namePretext = computed(() => {
+    if (this.reportForm.type().value() === ReportTypes.F24) return this.typeHour();
+    return 'Form 6:';
   });
   readonly selectedLabel = computed(() => this.getFormType(this.reportForm.type().value())?.label);
   readonly selectedDescription = computed(() => this.getFormType(this.reportForm.type().value())?.description);
@@ -67,11 +63,11 @@ export class FormTypeDialogComponent {
       action: async () => {
         try {
           const committee = this.committeeStore.committee();
-          const { type, f24 } = this.reportForm().value();
+          const { type, name, f24Type } = this.reportForm().value();
           if (type === ReportTypes.F24) {
             const form24 = Form24.fromJSON({
-              name: this.form24SignalSchema.buildF24Name(f24.type!, f24.typelessName),
-              report_type_24_48: this.reportForm.f24.type().value(),
+              name: buildF24Name(f24Type!, name!),
+              report_type_24_48: f24Type,
               street_1: committee?.street_1,
               street_2: committee?.street_2,
               city: committee?.city,
