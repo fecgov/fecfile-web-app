@@ -10,7 +10,6 @@ export class PARTNERSHIP_AC_TRANSFER_MEMO extends AuthorizedCommitteeMemo {
   override contactTypeOptions = ORGANIZATION;
   override schema = schema;
   override _navigationControls: TransactionNavigationControls = STANDARD_PARENT_CONTROLS;
-  override inheritedFields = undefined;
 
   override subTransactionConfig = () => [ScheduleATransactionTypes.PARTNERSHIP_ATTRIBUTION_AC_TRANSFER_MEMO];
 
