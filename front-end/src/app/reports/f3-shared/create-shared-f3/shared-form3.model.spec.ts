@@ -403,19 +403,20 @@ describe('shared-form3.model', () => {
       expect(report.form_type).toBe(F3xFormTypes.F3XT);
     });
 
-    it('should not change the existing form type when the report code is not TER', () => {
-      const existingFormType = 'EXISTING_FORM_TYPE';
-      const report = createReport({
-        form_type: existingFormType,
-      });
-
+    it('should set the F3X fort type to F3XN when the report was a new TER and then changed to a new 30G', () => {
+      const report = createReport();
       const formValue = createFormValue({
-        reportCode: unusedCode,
+        reportCode: ReportCodes.TER,
       });
 
-      buildJson(report, formValue, false, true);
+      buildJson(report, formValue, true, true);
 
-      expect(report.form_type).toBe(existingFormType);
+      expect(report.form_type).toBe(F3xFormTypes.F3XT);
+
+      formValue.reportCode = ReportCodes['30G'];
+      buildJson(report, formValue, true, true);
+
+      expect(report.form_type).toBe(F3xFormTypes.F3XN);
     });
 
     it('should include election date and state when the report has an election report', () => {
