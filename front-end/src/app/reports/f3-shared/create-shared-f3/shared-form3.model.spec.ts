@@ -419,6 +419,21 @@ describe('shared-form3.model', () => {
       expect(report.form_type).toBe(F3xFormTypes.F3XN);
     });
 
+    it('should land on F3XA if it is an ammended F3XT', () => {
+      const report = createReport({
+        report_code: ReportCodes.TER,
+        report_version: '1',
+      });
+
+      const formValue = createFormValue({
+        reportCode: ReportCodes.TER,
+      });
+
+      buildJson(report, formValue, true, true);
+
+      expect(report.form_type).toBe(F3xFormTypes.F3XA);
+    });
+
     it('should include election date and state when the report has an election report', () => {
       const report = createReport();
       const formValue = createFormValue({
