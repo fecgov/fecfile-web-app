@@ -127,7 +127,7 @@ export function buildJson(report: BaseForm3, formValue: SharedForm3Model, isF3X:
   }
   report.report_type_category = formValue.reportTypeCategory!;
   report.report_code = formValue.reportCode!;
-  if (parseInt(report.report_version as string) > 0) {
+  if (Number.parseInt(report.report_version as string) > 0) {
     report.form_type = isF3X ? F3xFormTypes.F3XA : F3FormTypes.F3A;
   } else if (report.report_code === ReportCodes.TER) {
     report.form_type = isF3X ? F3xFormTypes.F3XT : F3FormTypes.F3T;
