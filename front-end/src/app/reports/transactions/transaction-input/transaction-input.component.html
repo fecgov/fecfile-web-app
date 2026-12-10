@@ -138,6 +138,7 @@
       [formSubmitted]="formSubmitted"
       [templateMap]="templateMap"
       [transaction]="transaction"
+      [reportType]="activeReport().report_type"
       (designatingCommitteeSelect)="updateFormWithQuaternaryContact($event)"
       (designatingCommitteeClear)="clearFormQuaternaryContact()"
       (subordinateCommitteeSelect)="updateFormWithQuinaryContact($event)"

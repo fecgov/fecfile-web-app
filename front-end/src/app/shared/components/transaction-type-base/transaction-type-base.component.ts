@@ -312,6 +312,7 @@ export abstract class TransactionTypeBaseComponent extends FormComponent impleme
       this.transaction,
       this.contactTypeOptions,
       this.committeeStore.committee()!,
+      this.activeReport().report_type,
     );
   }
 
