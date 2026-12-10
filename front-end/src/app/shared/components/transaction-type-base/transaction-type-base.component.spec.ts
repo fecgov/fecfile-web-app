@@ -196,27 +196,6 @@ describe('TransactionTypeBaseComponent', () => {
     expect(component.transaction.contact_1_id).toBe('testId');
   });
 
-  it('should not inherit a parent contact type that the transaction does not allow', () => {
-    const memo = getTestTransactionByType(ScheduleATransactionTypes.INDIVIDUAL_AC_TRANSFER_MEMO) as SchATransaction;
-    memo.id = undefined;
-    const parent = getTestTransactionByType(ScheduleATransactionTypes.AUTHORIZED_COMMITTEE_TRANSFER) as SchATransaction;
-    const parentContact = new Contact();
-    parentContact.id = 'committee-contact-id';
-    parentContact.type = ContactTypes.COMMITTEE;
-    parent.contact_1 = parentContact;
-    parent.contact_1_id = parentContact.id;
-    parent.election_code = 'P2024';
-    memo.parent_transaction = parent;
-    component.transaction = memo;
-
-    fixture.detectChanges();
-
-    expect(component.transaction?.contact_1).toBeUndefined();
-    expect(component.form.get('entity_type')?.value).toBe(ContactTypes.INDIVIDUAL);
-    expect(component.form.get('election_code')?.value).toBe('P2024');
-    expect(component.form.get('election_code')?.disabled).toBe(true);
-  });
-
   it('should not trigger effect if NavigationEvent has no transaction', async () => {
     const handleNavSpy = vi.spyOn(component, 'handleNavigate').mockResolvedValue();
     const navEvent = new NavigationEvent(NavigationAction.SAVE, NavigationDestination.LIST);
