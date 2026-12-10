@@ -7,6 +7,9 @@ import { ReattRedesTypes } from '../utils/reatt-redes/reatt-redes.utils';
 import { ReattributionToUtils } from '../utils/reatt-redes/reattribution-to.utils';
 import { ReattributionFromUtils } from '../utils/reatt-redes/reattribution-from.utils';
 import { ReattributedUtils } from '../utils/reatt-redes/reattributed.utils';
+import { RedesignatedUtils } from '../utils/reatt-redes/redesignated.utils';
+import { RedesignationToUtils } from '../utils/reatt-redes/redesignation-to.utils';
+import { RedesignationFromUtils } from '../utils/reatt-redes/redesignation-from.utils';
 
 export class SchATransaction extends Transaction {
   entity_type: string | undefined;
@@ -68,6 +71,7 @@ export class SchATransaction extends Transaction {
         return getFromJSON(child, depth - 1);
       });
     }
+
     switch (transaction.reattribution_redesignation_tag) {
       case ReattRedesTypes.REATTRIBUTED: {
         transaction = ReattributedUtils.overlayTransactionProperties(transaction);
@@ -81,10 +85,23 @@ export class SchATransaction extends Transaction {
         transaction = ReattributionFromUtils.overlayTransactionProperties(transaction);
         break;
       }
+      case ReattRedesTypes.REDESIGNATED: {
+        transaction = RedesignatedUtils.overlayTransactionProperties(transaction) as SchATransaction;
+        break;
+      }
+      case ReattRedesTypes.REDESIGNATION_TO: {
+        transaction = RedesignationToUtils.overlayTransactionProperties(transaction) as SchATransaction;
+        break;
+      }
+      case ReattRedesTypes.REDESIGNATION_FROM: {
+        transaction = RedesignationFromUtils.overlayTransactionProperties(transaction) as SchATransaction;
+        break;
+      }
     }
     if (depth > 0 && transaction.reatt_redes) {
       transaction.reatt_redes = getFromJSON(transaction.reatt_redes, depth - 1);
     }
+
     return transaction;
   }
 
@@ -172,6 +189,7 @@ export enum ScheduleATransactionTypes {
   INDIVIDUAL_JF_TRANSFER_MEMO = 'INDIVIDUAL_JF_TRANSFER_MEMO',
   PARTY_JF_TRANSFER_MEMO = 'PARTY_JF_TRANSFER_MEMO',
   TRIBAL_JF_TRANSFER_MEMO = 'TRIBAL_JF_TRANSFER_MEMO',
+  UNREGISTERED_ORGANIZATION_JF_TRANSFER_MEMO = 'UNREGISTERED_ORGANIZATION_JF_TRANSFER_MEMO',
   PARTNERSHIP_JF_TRANSFER_MEMO = 'PARTNERSHIP_JF_TRANSFER_MEMO',
   PARTNERSHIP_ATTRIBUTION_JF_TRANSFER_MEMO = 'PARTNERSHIP_ATTRIBUTION_JF_TRANSFER_MEMO',
   PARTNERSHIP_ATTRIBUTION_NATIONAL_PARTY_CONVENTION_JF_TRANSFER_MEMO = 'PARTNERSHIP_ATTRIBUTION_NATIONAL_PARTY_CONVENTION_JF_TRANSFER_MEMO',
@@ -265,6 +283,10 @@ export const ScheduleATransactionTypeLabels: LabelList = [
   [ScheduleATransactionTypes.PAC_JF_TRANSFER_MEMO, 'PAC Joint Fundraising Transfer Memo'],
   [ScheduleATransactionTypes.PARTY_JF_TRANSFER_MEMO, 'Party Joint Fundraising Transfer Memo'],
   [ScheduleATransactionTypes.TRIBAL_JF_TRANSFER_MEMO, 'Tribal Joint Fundraising Transfer Memo'],
+  [
+    ScheduleATransactionTypes.UNREGISTERED_ORGANIZATION_JF_TRANSFER_MEMO,
+    'Unregistered Organization Joint Fundraising Transfer Memo',
+  ],
   [ScheduleATransactionTypes.IN_KIND_TRANSFER, 'In-kind Transfer'],
   [
     ScheduleATransactionTypes.IN_KIND_TRANSFER_FEDERAL_ELECTION_ACTIVITY,

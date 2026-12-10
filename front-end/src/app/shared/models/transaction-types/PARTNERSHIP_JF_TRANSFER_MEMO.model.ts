@@ -17,9 +17,10 @@ export class PARTNERSHIP_JF_TRANSFER_MEMO extends SCHEDULE_A_MEMO {
   override shortName = 'Partnership Receipt';
   override _navigationControls: TransactionNavigationControls = STANDARD_PARENT_CONTROLS;
 
-  override subTransactionConfig = new SubTransactionGroup('Partnership Receipt JF Transfer Memo', [
-    ScheduleATransactionTypes.PARTNERSHIP_ATTRIBUTION_JF_TRANSFER_MEMO,
-  ]);
+  override subTransactionConfig = () =>
+    new SubTransactionGroup('Partnership Receipt JF Transfer Memo', [
+      ScheduleATransactionTypes.PARTNERSHIP_ATTRIBUTION_JF_TRANSFER_MEMO,
+    ]);
 
   override hasElectionInformation(report_type: ReportTypes): boolean {
     return report_type === ReportTypes.F3;
