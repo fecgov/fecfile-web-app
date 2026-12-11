@@ -103,14 +103,14 @@ export function buildColumns(
       field: 'columnA',
       header: 'This Period',
       width: widths.columnA,
-      cssClass: 'period-column',
+      cssClass: 'column-a',
       pipes: ['currency'],
     },
     {
       field: 'columnB',
       header: columnBTitle((report as Form3).electionCycle, type),
       width: widths.columnB,
-      cssClass: 'ytd-column',
+      cssClass: 'column-b',
       pipes: ['currency'],
     },
   ];
@@ -119,6 +119,7 @@ export function buildColumns(
       field: 'columnC',
       header: columnCTitle(report as Form3),
       width: (widths as Form3SColumnWidthMap).columnC,
+      cssClass: 'column-c',
       pipes: ['currency'],
     });
   }
