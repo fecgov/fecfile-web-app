@@ -13,6 +13,7 @@ export abstract class EARMARK_MEMO extends SCHEDULE_A_MEMO {
   override accordionTitle = 'STEP TWO';
   override accordionSubText = 'Add earmarked memo and conduit information (REQUIRED FOR EARMARKED RECEIPTS)';
   override formTitle = undefined;
+  override dateLabel = 'DATE RECEIVED<br>FROM CONDUIT';
   override footer = undefined;
   override contactTitle = 'Conduit';
   override generatePurposeDescription(): string {
