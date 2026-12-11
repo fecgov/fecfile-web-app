@@ -7,9 +7,9 @@
             {{ transactionType()?.purposeDescripLabel }}
             <span class="paren-label">{{ transactionType()?.generatePurposeDescriptionLabel() }}</span>
           </span>
-          @if (transactionType()?.purposeDescriptionLabelNotice) {
+          @if (purposeDescriptionLabelNotice()) {
             <em>
-              {{ transactionType()?.purposeDescriptionLabelNotice }}
+              {{ purposeDescriptionLabelNotice() }}
             </em>
           }
 
