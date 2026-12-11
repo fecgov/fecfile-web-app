@@ -18,24 +18,23 @@ describe('Verify that the terms of service page is working', () => {
     cy.get('.notice-box-form').scrollTo('bottom');
     cy.get('[data-cy="consent-button"]').click();
 
-    cy.wait('@update').then((request)=>{
+    cy.wait('@update').then((request) => {
       const requestBody = request.request.body;
       expect(requestBody.security_consented).to.equal(true);
-    })
+    });
   });
 
-  // New test ready to be put into use as soon as its associated bug is fixed (See #FECFILE-3516)
-  xit('The one-year consent checkbox should work', () => {
+  it('The one-year consent checkbox should work', () => {
     cy.visit('/login/security-notice');
     cy.intercept('**/api/v1/users/update_current/').as('update');
 
     cy.get('.notice-box-form').scrollTo('bottom');
-    cy.get('#security-consent-annual').click();
+    cy.get('#security-consent-annual').find('input[type="checkbox"]').click();
     cy.get('[data-cy="consent-button"]').click();
 
-    cy.wait('@update').then((request)=>{
+    cy.wait('@update').then((request) => {
       const requestBody = request.request.body;
       expect(requestBody.consent_for_one_year).to.equal(true);
-    })
+    });
   });
 });
