@@ -9,7 +9,6 @@ import { EARMARK } from './common-types/EARMARK.model';
 
 export class EARMARK_RECEIPT extends EARMARK {
   override formFields = [...INDIVIDUAL_FORM_FIELDS, ...ELECTION_FIELDS];
-  override dateLabel = 'DATE RECEIVED FROM<br><span class="date-label-nowrap">CONTRIBUTOR BY CONDUIT</span>';
   title = LabelUtils.get(ScheduleATransactionTypeLabels, ScheduleATransactionTypes.EARMARK_RECEIPT);
   schema = schema;
   override dependentChildTransactionTypes = [ScheduleATransactionTypes.EARMARK_MEMO];

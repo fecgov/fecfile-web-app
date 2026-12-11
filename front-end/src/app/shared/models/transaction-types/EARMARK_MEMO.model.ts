@@ -8,7 +8,6 @@ import { ReportTypes } from '../reports/report.model';
 
 export class EARMARK_MEMO extends CommonEarmarkMemo {
   override formFields = [...INDIVIDUAL_COMMITTEE_FORM_FIELDS, ...ELECTION_FIELDS];
-  override dateLabel = 'DATE RECEIVED<br>FROM CONDUIT';
   title = LabelUtils.get(ScheduleATransactionTypeLabels, ScheduleATransactionTypes.EARMARK_MEMO);
   schema = schema;
 
