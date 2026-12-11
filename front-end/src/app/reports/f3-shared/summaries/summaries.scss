@@ -41,19 +41,23 @@
     display: none;
   }
 
-  .period-column {
+  .column-a {
     --period-width: 130px;
     width: var(--period-width);
     min-width: var(--period-width);
     max-width: var(--period-width);
-    text-align: right !important;
   }
 
-  .ytd-column {
+  .column-b {
     --ytd-width: 162px;
     width: var(--ytd-width);
     min-width: var(--ytd-width);
     max-width: var(--ytd-width);
+  }
+
+  .column-a,
+  .column-b,
+  .column-c {
     text-align: right !important;
   }
 
