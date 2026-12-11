@@ -3,7 +3,6 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { provideMockStore } from '@ngrx/store/testing';
-import { Form24SignalSchema } from 'app/shared/models';
 import { Form24Service } from 'app/shared/services/form-24.service';
 import { testF24, testMockStore } from 'app/shared/utils/unit-test.utils';
 import { selectActiveReport } from 'app/store/active-report.selectors';
@@ -28,7 +27,6 @@ describe('Form24EditComponent', () => {
         provideHttpClientTesting(),
         Form24Service,
         MessageService,
-        Form24SignalSchema,
         provideMockStore({
           ...testMockStore(),
           selectors: [{ selector: selectActiveReport, value: testF24() }],
@@ -51,8 +49,8 @@ describe('Form24EditComponent', () => {
   });
 
   it('should seed form values on initialization based on activeReport store signal', () => {
-    expect(component.form.type().value()).toBe('24');
-    expect(component.form.typelessName().value()).toBe('Initial Name');
+    expect(component.form.f24Type().value()).toBe('24');
+    expect(component.form.name().value()).toBe('Initial Name');
   });
 
   it('should compute the correct prefix title via type() helper', () => {
@@ -60,15 +58,15 @@ describe('Form24EditComponent', () => {
   });
 
   it('should validate name uniqueness', async () => {
-    component.form.typelessName().value.set('Brand New Name');
+    component.form.name().value.set('Brand New Name');
     fixture.detectChanges();
-    expect(component.form.typelessName().invalid()).toBe(false);
+    expect(component.form.name().invalid()).toBe(false);
   });
 
   it('should fail validation if the name is taken', async () => {
     const test_name = 'Taken Name';
-    component.form.type().value.set('24');
-    component.form.typelessName().value.set(test_name);
+    component.form.f24Type().value.set('24');
+    component.form.name().value.set(test_name);
     fixture.detectChanges();
 
     httpTestingController.expectOne(
@@ -82,8 +80,8 @@ describe('Form24EditComponent', () => {
     httpTestingController.verify();
     await fixture.whenStable();
 
-    expect(component.form.typelessName().invalid()).toBe(true);
-    expect(component.form.typelessName().errors()[0].message).toContain('already in use');
+    expect(component.form.name().invalid()).toBe(true);
+    expect(component.form.name().errors()[0].message).toContain('already in use');
   });
 
   describe('Form Submissions', () => {
