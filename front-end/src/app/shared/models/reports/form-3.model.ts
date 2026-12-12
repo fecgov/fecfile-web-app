@@ -198,6 +198,7 @@ export class Form3 extends BaseForm3 {
     ScheduleBTransactionTypes.OPERATING_EXPENDITURE_STAFF_REIMBURSEMENT,
     ScheduleBTransactionTypes.OPERATING_EXPENDITURE_PAYMENT_TO_PAYROLL,
     ScheduleBTransactionTypes.TRANSFER_TO_AFFILIATES,
+    ScheduleBTransactionTypes.TRANSFER_TO_OTHER_AUTHORIZED_COMMITTEES,
     ScheduleBTransactionTypes.OTHER_DISBURSEMENT_CREDIT_CARD_PAYMENT,
     ScheduleBTransactionTypes.OTHER_DISBURSEMENT_PAYMENT_TO_PAYROLL,
     ScheduleFTransactionTypes.COORDINATED_PARTY_EXPENDITURE,
