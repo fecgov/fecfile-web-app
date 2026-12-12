@@ -10,6 +10,10 @@
 }
 
 :host ::ng-deep {
+  .date-label-nowrap {
+    white-space: nowrap;
+  }
+
   .p-datepicker-input-icon-container {
     inset-inline-end: 10px;
   }

@@ -43,6 +43,7 @@ class TestHostComponent {
       memo_code: new SubscriptionFormControl(''),
       contribution_amount: new SubscriptionFormControl(''),
       contribution_aggregate: new SubscriptionFormControl(''),
+      entity_election_cycle_to_date: new SubscriptionFormControl(''),
       disbursement_date: new SubscriptionFormControl(''),
       dissemination_date: new SubscriptionFormControl(''),
       expenditure_date: new SubscriptionFormControl(''),
@@ -116,6 +117,23 @@ describe('AmountInputComponent', () => {
       host.negativeAmountValueOnly = true;
       fixture.detectChanges();
     });
+
+    it('uses the transaction type date label for earmark receipt', () => {
+      host.transaction = getTestTransactionByType(ScheduleATransactionTypes.EARMARK_RECEIPT);
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.querySelector('#date_picker_label').innerHTML).toBe(
+        'DATE RECEIVED FROM<br><span class="date-label-nowrap">CONTRIBUTOR BY CONDUIT</span>',
+      );
+    });
+
+    it('uses the transaction type date label for earmark memo', () => {
+      host.transaction = getTestTransactionByType(ScheduleATransactionTypes.EARMARK_MEMO);
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.querySelector('#date_picker_label').innerHTML).toBe('DATE RECEIVED<br>FROM CONDUIT');
+    });
+
     it('should call updateInput when negativeAmountValueOnly is true', () => {
       const updateInputMethodTrue = vi.spyOn(component.amountInput(), 'updateInput');
       component.onInputAmount();

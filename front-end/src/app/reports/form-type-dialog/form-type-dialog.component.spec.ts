@@ -4,7 +4,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter, ActivatedRoute } from '@angular/router';
 import { provideMockStore } from '@ngrx/store/testing';
 import { CommitteeStore } from 'app/committee/committee.store';
-import { Form24SignalSchema, Form3X, ReportTypes, Form24 } from 'app/shared/models';
+import { Form3X, ReportTypes, Form24 } from 'app/shared/models';
 import { Form24Service } from 'app/shared/services/form-24.service';
 import { testMockStore, testCommitteeAccount } from 'app/shared/utils/unit-test.utils';
 import { MessageService } from 'primeng/api';
@@ -35,7 +35,6 @@ describe('FormTypeDialogComponent', () => {
         Form24Service,
         CommitteeStore,
         MessageService,
-        Form24SignalSchema,
         {
           provide: ActivatedRoute,
           useValue: {
@@ -83,7 +82,8 @@ describe('FormTypeDialogComponent', () => {
     });
     component.reportForm().value.set({
       type: ReportTypes.F24,
-      f24: { type: f24.report_type_24_48!, typelessName: 'test' },
+      f24Type: f24.report_type_24_48!,
+      name: 'test',
     });
     const create = vi.spyOn(form24Service, 'create').mockResolvedValue(f24);
 
