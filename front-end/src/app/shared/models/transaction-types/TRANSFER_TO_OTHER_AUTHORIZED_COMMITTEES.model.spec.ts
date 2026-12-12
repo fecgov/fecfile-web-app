@@ -25,9 +25,11 @@ describe('TRANSFER_TO_OTHER_AUTHORIZED_COMMITTEES', () => {
 
   it('supports save, save and add another, and clone controls', () => {
     expect(transactionType.isCloneableTransactionType).toBe(true);
-    expect(
-      transactionType.getNavigationControls(transactionType.getNewTransaction())?.getNavigationControls('continue')[0]
-        .controlType,
-    ).toBe(ControlType.SPLITBUTTON);
+    const transaction = transactionType.getNewTransaction();
+    const controls = transaction.transactionType.getNavigationControls(transaction);
+    const continueControls = controls?.getNavigationControls('continue', transaction);
+
+    expect(continueControls).toHaveLength(1);
+    expect(continueControls?.[0].controlType).toBe(ControlType.SPLITBUTTON);
   });
 });
