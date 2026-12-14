@@ -176,7 +176,8 @@ describe('TransactionTypePickerComponent', () => {
       expect(gf.length).toBe(4);
 
       const transTypes = component.transactionTypes();
-      expect(transTypes.get(Disbursement[1])?.length).toBe(3);
+      const registeredFilerTypes = transTypes.get(Disbursement[1]);
+      expect(registeredFilerTypes?.length).toBe(4);
     });
   });
 });
