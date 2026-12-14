@@ -37,16 +37,33 @@ describe('Redesignated Utils', () => {
     it('should filter out "expenditure_purpose_descrip" from the transaction fields to validate', () => {
       data = {
         id: '999',
-        form_type: 'SA11Ai',
+        form_type: 'SB17',
         payee_organization_name: 'foo',
+        transaction_type_identifier: ScheduleBTransactionTypes.IN_KIND_CONTRIBUTION_TO_CANDIDATE,
         expenditure_date: undefined,
         expenditure_purpose_descrip: '',
         fields_to_validate: ['abc', 'expenditure_purpose_descrip'],
       };
       payload = SchBTransaction.fromJSON(data);
-      expect(payload.fields_to_validate?.length).toBe(2);
+      expect(payload.fields_to_validate).toEqual(['abc', 'expenditure_purpose_descrip']);
       payload = RedesignatedUtils.overlayTransactionProperties(payload) as SchBTransaction;
-      expect(payload.fields_to_validate?.length).toBe(1);
+      expect(payload.fields_to_validate).toEqual(['abc']);
+    });
+
+    it('should filter out "contribution_purpose_descrip" from the transaction fields to validate', () => {
+      data = {
+        id: '999',
+        form_type: 'SA11Ai',
+        payee_organization_name: 'foo',
+        transaction_type_identifier: ScheduleATransactionTypes.TRIBAL_RECEIPT,
+        contribution_date: undefined,
+        contribution_purpose_descrip: '',
+        fields_to_validate: ['abc', 'contribution_purpose_descrip'],
+      };
+      schAPayload = SchATransaction.fromJSON(data);
+      expect(schAPayload.fields_to_validate).toEqual(['abc', 'contribution_purpose_descrip']);
+      schAPayload = RedesignatedUtils.overlayTransactionProperties(schAPayload) as SchATransaction;
+      expect(schAPayload.fields_to_validate).toEqual(['abc']);
     });
 
     it('should alert if transaction has reattribution_redesignation_tag but is not the current report', () => {
@@ -54,6 +71,7 @@ describe('Redesignated Utils', () => {
         id: '999',
         form_type: 'SA11Ai',
         payee_organization_name: 'foo',
+        transaction_type_identifier: ScheduleBTransactionTypes.OPERATING_EXPENDITURE,
         expenditure_date: undefined,
         fields_to_validate: ['abc', 'expenditure_purpose_descrip'],
         report_ids: ['1'],
