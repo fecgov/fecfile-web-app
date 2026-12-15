@@ -123,6 +123,7 @@ export abstract class TransactionTypeBaseComponent extends FormComponent impleme
       this.contactIdMap,
       this.contactService,
       this.activeReport().isF3,
+      this.activeReport().report_type,
     );
 
     // Determine if amount should always be negative and then force it to be so if needed
@@ -312,6 +313,7 @@ export abstract class TransactionTypeBaseComponent extends FormComponent impleme
       this.transaction,
       this.contactTypeOptions,
       this.committeeStore.committee()!,
+      this.activeReport().report_type,
     );
   }
 

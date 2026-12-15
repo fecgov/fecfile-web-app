@@ -93,10 +93,14 @@ export abstract class TransactionType {
   doMemoCodeDateCheck = true; // Flag activates the "Just checking..." pop-up check if the input transaction date is outside of the report date range.
 
   // Pupose description settings
-  generatePurposeDescription?(transaction: Transaction): string; // Dynamically generates the text in the CPD or EPD field
+  generatePurposeDescription?(transaction: Transaction, reportType?: ReportTypes): string; // Dynamically generates the text in the CPD or EPD field
   purposeDescriptionLabelNotice?: string; // Additional italicized text that appears beneath the form input label
   purposeDescriptionLabelSuffix?: string; // Additional text that will appear after the purpose_description input label. If this is not set, '(SYSTEM-GENERATED)', '(REQUIRED)', or '(OPTIONAL)' will be diplayed
   purposeDescriptionPrefix?: string; // Additional text that appears at the start of the start of the purpose description field
+
+  hasSystemGeneratedPurposeDescription(reportType?: ReportTypes): boolean {
+    return this.generatePurposeDescription !== undefined;
+  }
 
   // Memo Text settings
   memoTextRequired = false; // Set to true to make Memo Text required
@@ -150,10 +154,10 @@ export abstract class TransactionType {
     return schema_name;
   }
 
-  generatePurposeDescriptionLabel(): string {
+  generatePurposeDescriptionLabel(reportType?: ReportTypes): string {
     if (this.purposeDescriptionLabelSuffix) {
       return this.purposeDescriptionLabelSuffix;
-    } else if (this.generatePurposeDescription !== undefined) {
+    } else if (this.hasSystemGeneratedPurposeDescription(reportType)) {
       return PurposeDescriptionLabelSuffix.SYSTEM_GENERATED;
     } else if (this.schema.required.includes(this.templateMap.purpose_description)) {
       return PurposeDescriptionLabelSuffix.REQUIRED;
@@ -161,8 +165,8 @@ export abstract class TransactionType {
     return PurposeDescriptionLabelSuffix.OPTIONAL;
   }
 
-  public generatePurposeDescriptionWrapper(transaction: Transaction): string {
-    const purpose = this.generatePurposeDescription?.(transaction);
+  public generatePurposeDescriptionWrapper(transaction: Transaction, reportType?: ReportTypes): string {
+    const purpose = this.generatePurposeDescription?.(transaction, reportType);
     if (purpose) {
       if (purpose.length > 100) {
         return purpose.slice(0, 97) + '...';

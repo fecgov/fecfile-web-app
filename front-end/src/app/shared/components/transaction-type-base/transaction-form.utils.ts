@@ -2,6 +2,7 @@
 import { FormGroup } from '@angular/forms';
 import { CommitteeAccount } from 'app/shared/models/committee-account.model';
 import { MemoText } from 'app/shared/models/memo-text.model';
+import { ReportTypes } from 'app/shared/models/reports/report.model';
 import { SchATransaction } from 'app/shared/models/scha-transaction.model';
 import { SchETransaction } from 'app/shared/models/sche-transaction.model';
 import {
@@ -75,19 +76,21 @@ export class TransactionFormUtils {
     contactIdMap: ContactIdMapType,
     contactService: ContactService,
     isF3: boolean,
+    reportType?: ReportTypes,
   ) {
+    const resolvedReportType = reportType ?? (isF3 ? ReportTypes.F3 : undefined);
     const shouldPatchFromTransaction =
       !!transaction && TransactionFormUtils.shouldInitializeFromTransaction(transaction);
 
     if (transaction?.id) {
       form.patchValue({ ...transaction });
 
-      TransactionFormUtils.patchMemoText(transaction, form);
+      TransactionFormUtils.patchMemoText(transaction, form, resolvedReportType);
       form.get('entity_type')?.disable();
     } else if (shouldPatchFromTransaction && transaction) {
       component.resetForm();
       form.patchValue(TransactionFormUtils.getDefinedTransactionValues(transaction));
-      TransactionFormUtils.patchMemoText(transaction, form);
+      TransactionFormUtils.patchMemoText(transaction, form, resolvedReportType);
       form.get('entity_type')?.enable();
     } else {
       component.resetForm();
@@ -426,6 +429,7 @@ export class TransactionFormUtils {
     transaction: Transaction | undefined,
     contactTypeOptions: PrimeOptions,
     committeeAccount?: CommitteeAccount,
+    reportType?: ReportTypes,
   ) {
     form.reset();
     form.markAsPristine();
@@ -439,7 +443,7 @@ export class TransactionFormUtils {
         [transaction.transactionType.templateMap.aggregate]: transaction.transactionType.showAggregate ? null : 0,
         memo_code: this.getMemoCodeConstant(transaction?.transactionType),
         [transaction.transactionType.templateMap.purpose_description]:
-          transaction?.transactionType?.generatePurposeDescriptionWrapper(transaction),
+          transaction?.transactionType?.generatePurposeDescriptionWrapper(transaction, reportType),
       });
 
       if (transaction?.transactionType?.populateSignatoryOneWithTreasurer && committeeAccount) {
@@ -491,14 +495,14 @@ export class TransactionFormUtils {
     return formValues;
   }
 
-  static patchMemoText(transaction: Transaction, form: FormGroup) {
+  static patchMemoText(transaction: Transaction, form: FormGroup, reportType?: ReportTypes) {
     const memo_text = transaction?.memo_text;
     if (memo_text?.text4000) {
       form.patchValue({ text4000: memo_text.text4000 });
     }
-    if (transaction.transactionType.generatePurposeDescription !== undefined) {
+    if (transaction.transactionType.hasSystemGeneratedPurposeDescription(reportType)) {
       form.controls[transaction.transactionType.templateMap.purpose_description]?.setValue(
-        transaction.transactionType.generatePurposeDescriptionWrapper(transaction),
+        transaction.transactionType.generatePurposeDescriptionWrapper(transaction, reportType),
       );
     }
   }

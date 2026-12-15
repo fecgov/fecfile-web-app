@@ -122,8 +122,9 @@ export abstract class DoubleTransactionTypeBaseComponent
       this.childContactIdMap,
       this.contactService,
       this.activeReport().isF3,
+      this.activeReport().report_type,
     );
-    TransactionChildFormUtils.childOnInit(this, this.childForm, this.childTransaction);
+    TransactionChildFormUtils.childOnInit(this, this.childForm, this.childTransaction, this.activeReport().report_type);
     // Determine which accordion pane to open initially based on transaction id in page URL
     const transactionId = this.activatedRoute.snapshot.params['transactionId'];
     if (this.childTransaction && transactionId && this.childTransaction?.id === transactionId) {
@@ -253,6 +254,7 @@ export abstract class DoubleTransactionTypeBaseComponent
       this.childTransaction,
       this.childContactTypeOptions,
       this.committeeStore.committee()!,
+      this.activeReport().report_type,
     );
   }
 
