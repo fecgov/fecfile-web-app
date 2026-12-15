@@ -51,7 +51,7 @@ export function receiptLines(report: Form3): LineSummary[] {
     },
     {
       lineNumber: '11(c)',
-      description: 'Other Political Committees (Such as PACs)',
+      description: 'Other Political Committees (such as PACs)',
       indent: 1,
       columnA: report.L11c_other_political_committees_period,
       columnB: report.L11c_other_political_committees_ytd,
