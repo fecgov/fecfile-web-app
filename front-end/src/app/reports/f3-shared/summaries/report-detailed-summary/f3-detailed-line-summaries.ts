@@ -10,12 +10,12 @@ export function receiptLines(report: Form3): LineSummary[] {
     },
     {
       lineNumber: '11(a)',
-      description: 'Individuals/persons other than political committees',
+      description: 'Individuals/Persons Other Than Political Committees',
       indent: 1,
     },
     {
       lineNumber: '11(a)(i)',
-      description: 'Itemized (use Schedule A)',
+      description: 'Itemized',
       indent: 2,
       italic: true,
       columnA: report.L11ai_individuals_itemized_period,
@@ -33,7 +33,7 @@ export function receiptLines(report: Form3): LineSummary[] {
     },
     {
       lineNumber: '11(a)(iii)',
-      description: 'Total contributions from individuals/persons other than political committees',
+      description: 'Total of contributions from individuals',
       columnA: report.L11aiii_total_individual_period,
       indent: 2,
       italic: true,
@@ -43,7 +43,7 @@ export function receiptLines(report: Form3): LineSummary[] {
     },
     {
       lineNumber: '11(b)',
-      description: 'Political party committees',
+      description: 'Political Party Committees',
       indent: 1,
       columnA: report.L11b_political_party_committees_period,
       columnB: report.L11b_political_party_committees_ytd,
@@ -51,7 +51,7 @@ export function receiptLines(report: Form3): LineSummary[] {
     },
     {
       lineNumber: '11(c)',
-      description: 'Other political committees (Such as PACs)',
+      description: 'Other Political Committees (Such as PACs)',
       indent: 1,
       columnA: report.L11c_other_political_committees_period,
       columnB: report.L11c_other_political_committees_ytd,
@@ -67,7 +67,7 @@ export function receiptLines(report: Form3): LineSummary[] {
     },
     {
       lineNumber: '11(e)',
-      description: 'Total contributions',
+      description: 'Total Contributions (other than loans)',
       indent: 1,
       overlay: 'Lines 11(a)(iii) + 11(b) + 11(c) = Line 11(d)\n(This total will also appear on Line 33).',
       columnA: report.L11e_total_contributions_period,
