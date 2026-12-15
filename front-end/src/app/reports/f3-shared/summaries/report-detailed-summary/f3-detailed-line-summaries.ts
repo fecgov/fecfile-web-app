@@ -69,7 +69,7 @@ export function receiptLines(report: Form3): LineSummary[] {
       lineNumber: '11(e)',
       description: 'Total Contributions (other than loans)',
       indent: 1,
-      overlay: 'Lines 11(a)(iii) + 11(b) + 11(c) = Line 11(d)\n(This total will also appear on Line 33).',
+      overlay: 'Lines 11(a)(iii) + 11(b) + 11(c) + 11(d) = Line 11(e)',
       columnA: report.L11e_total_contributions_period,
       columnB: report.L11e_total_contributions_ytd,
       columnC: report.L11e_total_contributions_ect,
