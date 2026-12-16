@@ -39,8 +39,8 @@ import { LabelComponent } from '../label.component';
   `,
   styleUrls: ['../input.scss'],
 })
-export class InputGroupInput extends BaseInput<string> {
-  readonly field = inject<FormField<string>>(FORM_FIELD, { self: true, optional: true });
+export class InputGroupInput extends BaseInput<string | null> {
+  readonly field = inject<FormField<string | null>>(FORM_FIELD, { self: true, optional: true });
   readonly pretext = input.required<string | null>();
   readonly dirty = model(false);
 

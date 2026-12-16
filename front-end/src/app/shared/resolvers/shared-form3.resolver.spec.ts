@@ -3,7 +3,6 @@ import { ActivatedRouteSnapshot } from '@angular/router';
 import { BaseForm3, CoverageDates } from 'app/shared/models/reports/base-form-3';
 import { ReportResolver } from 'app/shared/resolvers/report.resolver';
 import { FORM_3_SERVICE } from 'app/shared/services/base-form-3.service';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SharedForm3Resolver } from './shared-form3.resolver';
 
 describe('SharedForm3Resolver', () => {

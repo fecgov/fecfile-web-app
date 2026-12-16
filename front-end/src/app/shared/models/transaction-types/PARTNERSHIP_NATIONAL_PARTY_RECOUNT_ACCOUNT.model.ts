@@ -14,7 +14,7 @@ export class PARTNERSHIP_NATIONAL_PARTY_RECOUNT_ACCOUNT extends SchATransactionT
     ScheduleATransactionTypes.PARTNERSHIP_NATIONAL_PARTY_RECOUNT_ACCOUNT,
   );
   schema = schema;
-  override subTransactionConfig = [
+  override subTransactionConfig = () => [
     ScheduleATransactionTypes.PARTNERSHIP_ATTRIBUTION_NATIONAL_PARTY_RECOUNT_ACCOUNT_MEMO,
   ];
   override _navigationControls: TransactionNavigationControls = STANDARD_PARENT_CONTROLS;

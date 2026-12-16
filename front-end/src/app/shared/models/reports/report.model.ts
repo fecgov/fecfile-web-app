@@ -72,6 +72,7 @@ export abstract class Report extends BaseModel {
 export const ReportTypes = {
   F3: 'F3',
   F3X: 'F3X',
+  F6: 'F6',
   F24: 'F24',
   F99: 'F99',
   F1M: 'F1M',
@@ -84,6 +85,7 @@ export function isForm3Group(reportType: ReportTypes) {
 export const reportLabelList: LabelList = [
   [ReportTypes.F3, 'Form 3'],
   [ReportTypes.F3X, 'Form 3X'],
+  [ReportTypes.F6, 'Form 6'],
   [ReportTypes.F24, 'Form 24'],
   [ReportTypes.F99, 'Form 99'],
   [ReportTypes.F1M, 'Form 1M'],

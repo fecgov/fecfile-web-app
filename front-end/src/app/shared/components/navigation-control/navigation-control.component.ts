@@ -1,6 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Component, computed, ElementRef, HostListener, inject, input, signal } from '@angular/core';
-import { cloneInstance, Transaction, TransactionTypes } from 'app/shared/models/transaction.model';
+import { FormsModule } from '@angular/forms';
+import { Store } from '@ngrx/store';
+import {
+  ScheduleATransactionTypeLabels,
+  UnimplementedTypeEntityCategories,
+} from 'app/shared/models/scha-transaction.model';
+import { ScheduleBTransactionTypeLabels } from 'app/shared/models/schb-transaction.model';
+import { ScheduleC2TransactionTypeLabels } from 'app/shared/models/schc2-transaction.model';
+import { ScheduleETransactionTypeLabels } from 'app/shared/models/sche-transaction.model';
 import {
   cloneNavigationEvent,
   ControlType,
@@ -10,28 +18,20 @@ import {
   NavigationEvent,
 } from 'app/shared/models/transaction-navigation-controls.model';
 import { SubTransactionGroup } from 'app/shared/models/transaction-type.model';
+import { cloneInstance, Transaction, TransactionTypes } from 'app/shared/models/transaction.model';
 import { LabelUtils } from 'app/shared/utils/label.utils';
-import {
-  ScheduleATransactionTypeLabels,
-  UnimplementedTypeEntityCategories,
-} from 'app/shared/models/scha-transaction.model';
-import { ScheduleBTransactionTypeLabels } from 'app/shared/models/schb-transaction.model';
+import { DISABLED_TRANSACTION_TYPES } from 'app/shared/utils/transaction-disable.utils';
 import { getTransactionTypeClass, TransactionTypeUtils } from 'app/shared/utils/transaction-type.utils';
-import { ScheduleC2TransactionTypeLabels } from 'app/shared/models/schc2-transaction.model';
-import { ScheduleETransactionTypeLabels } from 'app/shared/models/sche-transaction.model';
-import { Store } from '@ngrx/store';
+import { selectActiveReport } from 'app/store/active-report.selectors';
 import { navigationEventSetAction } from 'app/store/navigation-event.actions';
-import { ButtonModule } from 'primeng/button';
-import { Ripple } from 'primeng/ripple';
-import { FormsModule } from '@angular/forms';
-import { PopoverModule } from 'primeng/popover';
-import { derivedAsync } from 'ngxtension/derived-async';
-import { SplitButtonModule } from 'primeng/splitbutton';
-import { MenuItem } from 'primeng/api';
 import { singleClickDisableAction } from 'app/store/single-click.actions';
 import { selectSingleClickDisabled } from 'app/store/single-click.selectors';
-import { DISABLED_TRANSACTION_TYPES } from 'app/shared/utils/transaction-disable.utils';
-import { selectActiveReport } from 'app/store/active-report.selectors';
+import { derivedAsync } from 'ngxtension/derived-async';
+import { MenuItem } from 'primeng/api';
+import { ButtonModule } from 'primeng/button';
+import { PopoverModule } from 'primeng/popover';
+import { Ripple } from 'primeng/ripple';
+import { SplitButtonModule } from 'primeng/splitbutton';
 
 @Component({
   selector: 'app-navigation-control',
@@ -135,7 +135,9 @@ export class NavigationControlComponent {
       navControl.navigationDestination === NavigationDestination.CHILD &&
       transaction.transactionType.subTransactionConfig
     ) {
-      destinationTransactionType = (transaction.transactionType.subTransactionConfig as TransactionTypes[])[0];
+      destinationTransactionType = (
+        transaction.transactionType.subTransactionConfig(this.report().report_type) as TransactionTypes[]
+      )[0];
     }
 
     // Handle ANOTHER case by determining child TransactionType
@@ -216,8 +218,10 @@ export class NavigationControlComponent {
      *    A single config can contain a group of transaction types or just be a single
      *    transaction type
      */
-    const config = transaction.transactionType.subTransactionConfig;
-    const parentConfig = transaction.parent_transaction?.transactionType.subTransactionConfig;
+    const config = transaction.transactionType.subTransactionConfig?.(this.report().report_type);
+    const parentConfig = transaction.parent_transaction?.transactionType.subTransactionConfig?.(
+      this.report().report_type,
+    );
     const options = [];
     // either flatten an array or add a single config
     if (Array.isArray(parentConfig)) {

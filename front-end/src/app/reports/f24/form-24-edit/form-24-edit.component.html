@@ -6,9 +6,9 @@
     [options]="form24Options"
     label="Report type"
     labelStyleClass="h2 mb-4"
-    [formField]="form.type"
+    [formField]="form.f24Type"
   />
-  <app-input-group [formField]="form.typelessName" [pretext]="typeHour()" label="REPORT NAME" />
+  <app-input-group [formField]="form.name" [pretext]="typeHour()" label="REPORT NAME" />
   <hr type="solid" />
   <app-save-cancel
     [submitDisabled]="disableSubmission()"

@@ -1,4 +1,4 @@
-import { Exclude, Expose, plainToInstance, Transform, Type } from 'class-transformer';
+import { Exclude, Expose, plainToInstance, Type } from 'class-transformer';
 import { schema as f3Schema } from 'fecfile-validate/fecfile_validate_js/dist/F3';
 import { ScheduleATransactionTypes } from '../scha-transaction.model';
 import { ScheduleBTransactionTypes } from '../schb-transaction.model';
@@ -24,15 +24,23 @@ export class Form3 extends BaseForm3 {
   election_state: string | undefined;
   election_district: string | undefined;
 
-  @Expose({ name: 'election_cycle' })
+  @Expose({ name: 'election_cycle', toClassOnly: true })
   @Type(() => ElectionCycle)
-  @Transform(({ value }) => (value instanceof ElectionCycle ? value.id : value), { toPlainOnly: true })
-  electionCycle!: ElectionCycle;
+  electionCycle?: ElectionCycle | null;
 
-  @Expose({ name: 'next_election_cycle' })
+  @Expose({ name: 'next_election_cycle', toClassOnly: true })
   @Type(() => ElectionCycle)
-  @Transform(({ value }) => (value instanceof ElectionCycle ? value.id : value), { toPlainOnly: true })
-  nextElectionCycle: ElectionCycle | null = null;
+  nextElectionCycle?: ElectionCycle | null;
+
+  @Expose({ name: 'election_cycle_id', toPlainOnly: true })
+  get electionCycleIdForSerialization(): string | null | undefined {
+    return this.electionCycle === null ? null : this.electionCycle?.id;
+  }
+
+  @Expose({ name: 'next_election_cycle_id', toPlainOnly: true })
+  get nextElectionCycleIdForSerialization(): string | null | undefined {
+    return this.nextElectionCycle === null ? null : this.nextElectionCycle?.id;
+  }
 
   L6a_total_contributions_period: number | undefined;
   L6b_total_contribution_refunds_period: number | undefined;
@@ -105,6 +113,38 @@ export class Form3 extends BaseForm3 {
   L21_other_disbursements_ytd: number | undefined;
   L22_total_disbursements_ytd: number | undefined;
 
+  L6a_total_contributions_ect: number | undefined;
+  L6b_total_contribution_refunds_ect: number | undefined;
+  L6c_net_contributions_ect: number | undefined;
+  L7a_total_operating_expenditures_ect: number | undefined;
+  L7b_total_offsets_to_operating_expenditures_ect: number | undefined;
+  L7c_net_operating_expenditures_ect: number | undefined;
+  L11ai_individuals_itemized_ect: number | undefined;
+  L11aii_individuals_unitemized_ect: number | undefined;
+  L11aiii_total_individual_ect: number | undefined;
+  L11b_political_party_committees_ect: number | undefined;
+  L11c_other_political_committees_ect: number | undefined;
+  L11d_the_candidate_ect: number | undefined;
+  L11e_total_contributions_ect: number | undefined;
+  L12_transfers_from_other_authorized_committees_ect: number | undefined;
+  L13a_loans_made_or_guaranteed_by_the_candidate_ect: number | undefined;
+  L13b_all_other_loans_ect: number | undefined;
+  L13c_total_loans_ect: number | undefined;
+  L14_offsets_to_operating_expenditures_ect: number | undefined;
+  L15_other_receipts_ect: number | undefined;
+  L16_total_receipts_ect: number | undefined;
+  L17_operating_expenditures_ect: number | undefined;
+  L18_transfers_to_other_authorized_committees_ect: number | undefined;
+  L19a_loan_repayments_of_loans_made_or_guaranteed_by_candidate_ect: number | undefined;
+  L19b_loan_repayments_of_all_other_loans_ect: number | undefined;
+  L19c_total_loan_repayments_ect: number | undefined;
+  L20a_refunds_to_individuals_ect: number | undefined;
+  L20b_refunds_to_political_party_committees_ect: number | undefined;
+  L20c_refunds_to_other_political_committees_ect: number | undefined;
+  L20d_total_contribution_refunds_ect: number | undefined;
+  L21_other_disbursements_ect: number | undefined;
+  L22_total_disbursements_ect: number | undefined;
+
   @Exclude()
   override transactionTypes: TransactionTypes[] = [
     // RECEIPTS
@@ -113,6 +153,7 @@ export class Form3 extends BaseForm3 {
     ScheduleATransactionTypes.TRIBAL_RECEIPT,
     ScheduleATransactionTypes.PARTNERSHIP_RECEIPT,
     ScheduleATransactionTypes.IN_KIND_RECEIPT,
+    ScheduleATransactionTypes.IN_KIND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION,
     ScheduleATransactionTypes.RETURNED_BOUNCED_RECEIPT_INDIVIDUAL,
     ScheduleATransactionTypes.EARMARK_RECEIPT,
     ScheduleATransactionTypes.RECEIPT_FROM_UNREGISTERED_ORGANIZATION,
@@ -151,6 +192,7 @@ export class Form3 extends BaseForm3 {
     ScheduleDTransactionTypes.DEBT_OWED_TO_COMMITTEE,
     // DISBURSEMENTS
     ScheduleBTransactionTypes.OPERATING_EXPENDITURE,
+    ScheduleBTransactionTypes.IN_KIND_OUT_FROM_UNREGISTERED_ORGANIZATION,
     ScheduleBTransactionTypes.OPERATING_EXPENDITURE_VOID,
     ScheduleBTransactionTypes.OPERATING_EXPENDITURE_CREDIT_CARD_PAYMENT,
     ScheduleBTransactionTypes.OPERATING_EXPENDITURE_STAFF_REIMBURSEMENT,
@@ -183,6 +225,44 @@ export class Form3 extends BaseForm3 {
   }
 
   static fromJSON(json: unknown): Form3 {
-    return plainToInstance(Form3, json);
+    const temp = plainToInstance(Form3, json);
+    // hard-coding these as 0
+    temp.L6a_total_contributions_ect = 0.0;
+    temp.L6b_total_contribution_refunds_ect = 0.0;
+    temp.L6c_net_contributions_ect = 0.0;
+    temp.L7a_total_operating_expenditures_ect = 0.0;
+    temp.L7b_total_offsets_to_operating_expenditures_ect = 0.0;
+    temp.L7c_net_operating_expenditures_ect = 0.0;
+    temp.L11ai_individuals_itemized_ect = 0.0;
+    temp.L11aii_individuals_unitemized_ect = 0.0;
+    temp.L11aiii_total_individual_ect = 0.0;
+    temp.L11b_political_party_committees_ect = 0.0;
+    temp.L11c_other_political_committees_ect = 0.0;
+    temp.L11d_the_candidate_ect = 0.0;
+    temp.L11e_total_contributions_ect = 0.0;
+    temp.L12_transfers_from_other_authorized_committees_ect = 0.0;
+    temp.L13a_loans_made_or_guaranteed_by_the_candidate_ect = 0.0;
+    temp.L13b_all_other_loans_ect = 0.0;
+    temp.L13c_total_loans_ect = 0.0;
+    temp.L14_offsets_to_operating_expenditures_ect = 0.0;
+    temp.L15_other_receipts_ect = 0.0;
+    temp.L16_total_receipts_ect = 0.0;
+    temp.L17_operating_expenditures_ect = 0.0;
+    temp.L18_transfers_to_other_authorized_committees_ect = 0.0;
+    temp.L19a_loan_repayments_of_loans_made_or_guaranteed_by_candidate_ect = 0.0;
+    temp.L19b_loan_repayments_of_all_other_loans_ect = 0.0;
+    temp.L19c_total_loan_repayments_ect = 0.0;
+    temp.L20a_refunds_to_individuals_ect = 0.0;
+    temp.L20b_refunds_to_political_party_committees_ect = 0.0;
+    temp.L20c_refunds_to_other_political_committees_ect = 0.0;
+    temp.L20d_total_contribution_refunds_ect = 0.0;
+    temp.L21_other_disbursements_ect = 0.0;
+    temp.L22_total_disbursements_ect = 0.0;
+
+    return temp;
   }
+}
+
+export function isForm3S(report: Form3): boolean {
+  return !!report.nextElectionCycle;
 }

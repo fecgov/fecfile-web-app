@@ -1,10 +1,4 @@
-@if (
-  isEditable &&
-  !transactionType?.getUseParentContact(transaction) &&
-  !transactionType?.hideContactLookup &&
-  transaction?.transaction_type_identifier !== 'LOAN_REPAYMENT_MADE' &&
-  transaction?.transaction_type_identifier !== 'LOAN_REPAYMENT_RECEIVED'
-) {
+@if (isEditable && !transactionType?.getUseParentContact(transaction) && !transactionType?.hideContactLookup) {
   <div class="grid">
     <div class="col-12">
       <div class="field">

@@ -147,7 +147,7 @@ export const Committee_A: MockContact = {
   ...address_fields,
 };
 
-const Committee_B: MockContact = {
+export const Committee_B: MockContact = {
   type: ContactTypes.COMMITTEE,
   committee_id: 'C00000002',
   name: 'Committee B',
