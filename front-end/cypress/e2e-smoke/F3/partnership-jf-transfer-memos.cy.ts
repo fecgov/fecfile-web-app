@@ -55,7 +55,7 @@ describe('Form 3 Partnership Joint Fundraising Transfer Memos', () => {
       cy.get('p-checkbox[inputid="memo_code"]').should('have.class', 'p-checkbox-checked');
       cy.get('#purpose_description').should(
         'have.value',
-        'Partnership attributions do not meet itemization threshold.',
+        'Partnership attributions do not meet itemization threshold',
       );
       cy.get('#purpose_description').should('have.attr', 'readonly');
       cy.get('p-select:has([id^="electionType-"])')

@@ -42,7 +42,7 @@ export class PARTNERSHIP_JF_TRANSFER_MEMO extends SCHEDULE_A_MEMO {
     if (reportType === ReportTypes.F3) {
       return hasItemizedChildren
         ? 'See Partnership Attribution(s) below'
-        : 'Partnership attributions do not meet itemization threshold.';
+        : 'Partnership attributions do not meet itemization threshold';
     }
     const parent = transaction.parent_transaction as SchATransaction | undefined;
     const committeeName = parent?.contributor_organization_name ?? parent?.contact_1?.name;
@@ -61,7 +61,7 @@ export class PARTNERSHIP_JF_TRANSFER_MEMO extends SCHEDULE_A_MEMO {
 
   override getPurposeDescriptionLabelNotice(reportType?: ReportTypes): string | undefined {
     if (reportType === ReportTypes.F3) {
-      return 'If Partnership Receipt Joint Fundraising Transfer Memo is saved without an itemized Partnership Attribution Memo, this will read "Partnership attributions do not meet itemization threshold.". If an itemized Partnership Attribution Memo is added, it will read "See Partnership Attribution(s) below".';
+      return 'If Partnership Receipt Joint Fundraising Transfer Memo is saved without an itemized Partnership Attribution Memo, this will read "Partnership attributions do not meet itemization threshold". If an itemized Partnership Attribution Memo is added, it will read "See Partnership Attribution(s) below".';
     }
     return this.purposeDescriptionLabelNotice;
   }

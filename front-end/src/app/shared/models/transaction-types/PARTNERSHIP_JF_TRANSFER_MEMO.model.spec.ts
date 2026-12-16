@@ -41,7 +41,7 @@ describe('PARTNERSHIP_JF_TRANSFER_MEMO', () => {
 
   it('#generatePurposeDescription() should omit JF Memo prefix on Form 3', () => {
     const descrip = transaction.transactionType?.generatePurposeDescription?.(transaction, ReportTypes.F3);
-    expect(descrip).toBe('Partnership attributions do not meet itemization threshold.');
+    expect(descrip).toBe('Partnership attributions do not meet itemization threshold');
 
     const child = getTestTransactionByType(
       ScheduleATransactionTypes.PARTNERSHIP_ATTRIBUTION_JF_TRANSFER_MEMO,
