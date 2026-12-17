@@ -15,6 +15,12 @@ describe('EARMARK_RECEIPT', () => {
     expect(transaction.transactionType?.scheduleId).toBe('A');
   });
 
+  it('should use the conduit-specific date label', () => {
+    expect(transaction.transactionType?.dateLabel).toBe(
+      'DATE RECEIVED FROM<br><span class="date-label-nowrap">CONTRIBUTOR BY CONDUIT</span>',
+    );
+  });
+
   it('#factory() should return a SchATransaction', () => {
     expect(transaction.transaction_type_identifier).toBe(ScheduleATransactionTypes.EARMARK_RECEIPT);
   });
