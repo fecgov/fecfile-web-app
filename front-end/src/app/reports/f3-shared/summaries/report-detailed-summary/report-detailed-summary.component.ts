@@ -18,27 +18,31 @@ import {
 import { Form3 } from 'app/shared/models/reports/form-3.model';
 import { BaseSummaryComponent } from '../base-summary.component';
 import { SharedSummaryTemplatesComponent } from '../shared-summary-templates.component';
+import { BreakpointStore } from 'app/store/breakpoint.store';
 
 @Component({
   selector: 'app-report-detailed-summary',
   templateUrl: './report-detailed-summary.component.html',
   styleUrls: ['./report-detailed-summary.component.scss', '../summaries.scss'],
   imports: [ButtonDirective, Ripple, TableModule, TableComponent, SharedSummaryTemplatesComponent],
+  providers: [BreakpointStore],
 })
 export class ReportDetailedSummaryComponent extends BaseSummaryComponent {
   readonly receiptLines = computed(() => {
     const report = this.report();
-    return this.isF3X() ? F3XReceiptLines(report as Form3X) : F3ReceiptLines(report as Form3);
+    return this.reportService.isF3X ? F3XReceiptLines(report as Form3X) : F3ReceiptLines(report as Form3);
   });
 
   readonly disbursementLines = computed(() => {
     const report = this.report();
-    return this.isF3X() ? F3XDisbursementLines(report as Form3X) : F3DisbursementLines(report as Form3);
+    return this.reportService.isF3X ? F3XDisbursementLines(report as Form3X) : F3DisbursementLines(report as Form3);
   });
   readonly thirdLines = computed(() =>
-    this.isF3X()
+    this.reportService.isF3X
       ? F3XContributionsExpendituresLines(this.report() as Form3X)
       : F3CashSummaryLines(this.report() as Form3),
   );
-  readonly thirdTitle = computed(() => (this.isF3X() ? 'Net contributions/operating expenditures' : 'Cash summary'));
+  readonly thirdTitle = computed(() =>
+    this.reportService.isF3X ? 'Net contributions/operating expenditures' : 'Cash summary',
+  );
 }

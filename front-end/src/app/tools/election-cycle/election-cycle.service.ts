@@ -31,6 +31,11 @@ export class ElectionCycleService implements TableListService<ElectionCycle> {
     return response;
   }
 
+  public async get(id: string): Promise<ElectionCycle> {
+    const response = await this.apiService.get<ElectionCycle>(`${this.endpoint}${id}/`);
+    return ElectionCycle.fromJson(response);
+  }
+
   async delete(item: ElectionCycle): Promise<null> {
     return this.apiService.delete<null>(`${this.endpoint}${item.id}/`);
   }

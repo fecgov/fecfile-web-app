@@ -32,6 +32,7 @@ export const Disbursement: TransactionGroup[] = [
     label: 'CONTRIBUTIONS/EXPENDITURES TO/ON BEHALF OF REGISTERED FILERS',
     transactionTypes: new Set([
       ScheduleBTransactionTypes.TRANSFER_TO_AFFILIATES,
+      ScheduleBTransactionTypes.TRANSFER_TO_OTHER_AUTHORIZED_COMMITTEES,
       ScheduleBTransactionTypes.CONTRIBUTION_TO_CANDIDATE,
       ScheduleBTransactionTypes.CONTRIBUTION_TO_CANDIDATE_VOID,
       ScheduleBTransactionTypes.CONTRIBUTION_TO_OTHER_COMMITTEE,
