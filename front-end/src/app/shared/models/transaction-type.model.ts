@@ -111,6 +111,10 @@ export abstract class TransactionType {
     return false;
   }
 
+  get isRedesignatable() {
+    return true;
+  }
+
   isCloneableTransactionType = false;
 
   // Labels

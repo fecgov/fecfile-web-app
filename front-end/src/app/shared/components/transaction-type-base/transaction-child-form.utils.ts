@@ -55,7 +55,8 @@ export class TransactionChildFormUtils {
     });
 
     // Child contribution purpose description updates with configured parent fields update.
-    childTransaction.transactionType?.parentTriggerFields?.forEach((triggerField) => {
+    const parentTriggerFields = childTransaction.transactionType?.parentTriggerFields;
+    parentTriggerFields?.forEach((triggerField) => {
       const key = component.templateMap[triggerField] as keyof ScheduleTransaction;
       const control = component.form.get(key) as SubscriptionFormControl;
       control?.addSubscription((value) => {
@@ -67,6 +68,14 @@ export class TransactionChildFormUtils {
         updatePurposeDescription(childForm, childTransaction);
       }, component.destroy$);
     });
+    if (parentTriggerFields?.length && component.transaction) {
+      parentTriggerFields.forEach((triggerField) => {
+        const key = component.templateMap[triggerField] as keyof ScheduleTransaction;
+        ((component.transaction as ScheduleTransaction)[key] as string) = component.form.get(key)?.value;
+      });
+      (component.transaction as ScheduleTransaction).entity_type = component.form.get('entity_type')?.value;
+      updatePurposeDescription(childForm, childTransaction);
+    }
 
     // Inheritted fields must match parent values
     childTransaction.transactionType?.getInheritedFields(childTransaction)?.forEach((inherittedField) => {

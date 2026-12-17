@@ -55,6 +55,8 @@ describe('DoubleTransactionTypeBaseComponent', () => {
     await import(`fecfile-validate/fecfile_validate_js/dist/PAC_EARMARK_RECEIPT.validator`);
     await import(`fecfile-validate/fecfile_validate_js/dist/Contact_Committee.validator`);
     await import(`fecfile-validate/fecfile_validate_js/dist/Text.validator`);
+    await import(`fecfile-validate/fecfile_validate_js/dist/IN_KIND_CONTRIBUTION_FROM_CANDIDATE.validator`);
+    await import(`fecfile-validate/fecfile_validate_js/dist/IN_KIND_OUT_CONTRIBUTION_FROM_CANDIDATE.validator`);
   });
 
   beforeEach(async () => {
@@ -189,6 +191,25 @@ describe('DoubleTransactionTypeBaseComponent', () => {
     component.childForm.get(component.childTemplateMap.amount)?.setValue(0);
     component.form.get(component.templateMap.amount)?.setValue(250);
     expect(component.childForm.get(component.childTemplateMap.amount)?.value).toEqual(250);
+  });
+
+  it('should initialize and refresh the candidate in-kind child purpose description', () => {
+    const parent = getTestTransactionByType(
+      ScheduleATransactionTypes.IN_KIND_CONTRIBUTION_FROM_CANDIDATE,
+    ) as SchATransaction;
+    parent.contribution_purpose_descrip = 'Candidate In-kind: Dinner event';
+    parent.children = [getTestTransactionByType(ScheduleBTransactionTypes.IN_KIND_OUT_CONTRIBUTION_FROM_CANDIDATE)];
+    component.transaction = parent;
+    component.ngOnInit();
+
+    expect(component.childForm.get(component.childTemplateMap.purpose_description)?.value).toBe(
+      'Candidate In-kind: Dinner event (Memo entries do not meet itemization threshold)',
+    );
+
+    component.form.get(component.templateMap.purpose_description)?.setValue('Candidate In-kind: Community fundraiser');
+    expect(component.childForm.get(component.childTemplateMap.purpose_description)?.value).toBe(
+      'Candidate In-kind: Community fundraiser (Memo entries do not meet itemization threshold)',
+    );
   });
 
   it('should save a parent and child transaction', async () => {

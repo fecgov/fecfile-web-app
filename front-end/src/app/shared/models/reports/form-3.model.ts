@@ -154,6 +154,7 @@ export class Form3 extends BaseForm3 {
     ScheduleATransactionTypes.PARTNERSHIP_RECEIPT,
     ScheduleATransactionTypes.IN_KIND_RECEIPT,
     ScheduleATransactionTypes.IN_KIND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION,
+    ScheduleATransactionTypes.IN_KIND_CONTRIBUTION_FROM_CANDIDATE,
     ScheduleATransactionTypes.RETURNED_BOUNCED_RECEIPT_INDIVIDUAL,
     ScheduleATransactionTypes.EARMARK_RECEIPT,
     ScheduleATransactionTypes.RECEIPT_FROM_UNREGISTERED_ORGANIZATION,
@@ -167,7 +168,6 @@ export class Form3 extends BaseForm3 {
     ScheduleATransactionTypes.PAC_EARMARK_RECEIPT,
     ScheduleATransactionTypes.PAC_RETURN,
     ScheduleATransactionTypes.CONTRIBUTION_FROM_CANDIDATE,
-    ScheduleATransactionTypes.IN_KIND_CONTRIBUTION_FROM_CANDIDATE,
     // TRANSFERS
     ScheduleATransactionTypes.AUTHORIZED_COMMITTEE_TRANSFER,
     ScheduleATransactionTypes.JOINT_FUNDRAISING_TRANSFER,
@@ -193,6 +193,7 @@ export class Form3 extends BaseForm3 {
     // DISBURSEMENTS
     ScheduleBTransactionTypes.OPERATING_EXPENDITURE,
     ScheduleBTransactionTypes.IN_KIND_OUT_FROM_UNREGISTERED_ORGANIZATION,
+    ScheduleBTransactionTypes.IN_KIND_OUT_CONTRIBUTION_FROM_CANDIDATE,
     ScheduleBTransactionTypes.OPERATING_EXPENDITURE_VOID,
     ScheduleBTransactionTypes.OPERATING_EXPENDITURE_CREDIT_CARD_PAYMENT,
     ScheduleBTransactionTypes.OPERATING_EXPENDITURE_STAFF_REIMBURSEMENT,

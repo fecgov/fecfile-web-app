@@ -186,6 +186,7 @@ export abstract class TransactionListTableBaseComponent
       (transaction: TransactionListRecord) =>
         (transaction.transactionType.scheduleId === ScheduleIds.B ||
           (this.report().report_type === ReportTypes.F3 && transaction.transactionType.scheduleId === ScheduleIds.A)) &&
+        transaction.transactionType.isRedesignatable &&
         transaction.transactionType.hasElectionInformation(this.report().report_type) &&
         !transaction.transactionType.negativeAmountValueOnly &&
         !transaction.parent_transaction_id &&
