@@ -95,6 +95,9 @@ export abstract class TransactionType {
   // Pupose description settings
   generatePurposeDescription?(transaction: Transaction, reportType?: ReportTypes): string; // Dynamically generates the text in the CPD or EPD field
   purposeDescriptionLabelNotice?: string; // Additional italicized text that appears beneath the form input label
+  getPurposeDescriptionLabelNotice(reportType?: ReportTypes): string | undefined {
+    return this.purposeDescriptionLabelNotice;
+  }
   purposeDescriptionLabelSuffix?: string; // Additional text that will appear after the purpose_description input label. If this is not set, '(SYSTEM-GENERATED)', '(REQUIRED)', or '(OPTIONAL)' will be diplayed
   purposeDescriptionPrefix?: string; // Additional text that appears at the start of the start of the purpose description field
 
@@ -124,7 +127,6 @@ export abstract class TransactionType {
   date2Label = '';
   aggregateLabel = 'AGGREGATE';
   calendarYTDLabel = 'CALENDAR YEAR-TO-DATE PER ELECTION FOR OFFICE SOUGHT';
-  entityElectionCycleToDateLabel = 'AGGREGATE';
   amountInputHeader = '';
   amountLabel = 'AMOUNT';
   electionLabelPrefix = ''; // Prefix to labels in app-election-input component
