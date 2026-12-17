@@ -35,7 +35,6 @@ import {
   takeUntil,
 } from 'rxjs';
 import { Contact, ContactTypes } from '../../models/contact.model';
-import { ReportTypes } from '../../models/reports/report.model';
 import { ContactIdMapType, TransactionContactUtils } from './transaction-contact.utils';
 import { TransactionTypeBaseComponent } from './transaction-type-base.component';
 import { CandidateOfficeModel } from '../signal-form/candidate-office-form/candidate-office-form.component';
