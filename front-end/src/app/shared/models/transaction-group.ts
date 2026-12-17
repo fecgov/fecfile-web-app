@@ -142,6 +142,7 @@ export const Receipt: TransactionGroup[] = [
       ScheduleATransactionTypes.PARTNERSHIP_RECEIPT,
       ScheduleATransactionTypes.IN_KIND_RECEIPT,
       ScheduleATransactionTypes.IN_KIND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION,
+      ScheduleATransactionTypes.IN_KIND_CONTRIBUTION_FROM_CANDIDATE,
       ScheduleATransactionTypes.RETURNED_BOUNCED_RECEIPT_INDIVIDUAL,
       ScheduleATransactionTypes.EARMARK_RECEIPT,
       ScheduleATransactionTypes.CONDUIT_EARMARK_RECEIPT,
@@ -161,7 +162,6 @@ export const Receipt: TransactionGroup[] = [
       ScheduleATransactionTypes.PAC_CONDUIT_EARMARK,
       ScheduleATransactionTypes.PAC_RETURN,
       ScheduleATransactionTypes.CONTRIBUTION_FROM_CANDIDATE,
-      ScheduleATransactionTypes.IN_KIND_CONTRIBUTION_FROM_CANDIDATE,
     ]),
   },
   {

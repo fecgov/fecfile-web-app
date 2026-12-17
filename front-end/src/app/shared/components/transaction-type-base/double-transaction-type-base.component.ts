@@ -1,5 +1,6 @@
 import { afterNextRender, Directive, effect, OnDestroy, OnInit, signal, viewChildren } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { form } from '@angular/forms/signals';
 import { NavigationEvent } from 'app/shared/models/transaction-navigation-controls.model';
 import {
   TemplateMapKeyType,
@@ -20,6 +21,11 @@ import { TransactionChildFormUtils } from './transaction-child-form.utils';
 import { ContactIdMapType, TransactionContactUtils } from './transaction-contact.utils';
 import { TransactionFormUtils } from './transaction-form.utils';
 import { TransactionTypeBaseComponent } from './transaction-type-base.component';
+import {
+  buildCandidateSchema,
+  candidateOfficeFields,
+  CandidateOfficeModel,
+} from '../signal-form/candidate-office-form/candidate-office-form.component';
 
 /**
  * This component is to help manage a form that contains 2 transactions that the
@@ -43,6 +49,15 @@ export abstract class DoubleTransactionTypeBaseComponent
   childContactIdMap: ContactIdMapType = {};
   childTemplateMap: TransactionTemplateMapType = {} as TransactionTemplateMapType;
   childMemoHasOptional$ = of(false);
+  readonly childInheritedCandidateOfficeFields = signal<readonly (keyof CandidateOfficeModel)[]>([]);
+  readonly childCandidateOfficeForm = form(
+    this.candidateOfficeModel,
+    buildCandidateSchema({
+      defaultOffice: () => undefined,
+      presidentialScheduleE: this.isPresidentialScheduleE.bind(this),
+      inheritedFields: this.childInheritedCandidateOfficeFields,
+    }),
+  );
 
   scrollToError = false;
   protected readonly animationTime = 50;
@@ -90,7 +105,13 @@ export abstract class DoubleTransactionTypeBaseComponent
     if (!this.childTransaction) {
       throw new Error('FECfile+: Child transaction not found for double-entry transaction form');
     }
+    this.childTransaction.parent_transaction = this.transaction;
     this.childTransactionType = this.childTransaction?.transactionType;
+    this.childInheritedCandidateOfficeFields.set(
+      (this.childTransactionType?.getInheritedFields(this.childTransaction) ?? []).filter(
+        (field): field is keyof CandidateOfficeModel => candidateOfficeFields.has(field),
+      ),
+    );
     if (!this.childTransactionType?.templateMap) {
       throw new Error('FECfile+: Template map not found for double transaction double-entry transaction form');
     }

@@ -16,6 +16,7 @@ export interface CandidateOfficeModel {
 interface CandidateOfficeSchemaOptions {
   defaultOffice: () => CandidateOfficeTypes | undefined;
   presidentialScheduleE: () => boolean;
+  inheritedFields?: () => readonly (keyof CandidateOfficeModel)[];
 }
 
 export function blankCandidateOfficeModel(): CandidateOfficeModel {
@@ -28,16 +29,28 @@ export function blankCandidateOfficeModel(): CandidateOfficeModel {
 
 export const buildCandidateSchema = (options: CandidateOfficeSchemaOptions) =>
   schema<CandidateOfficeModel>((schema) => {
-    disabled(schema.candidate_office, () => !!options.defaultOffice());
+    disabled(
+      schema.candidate_office,
+      ({ valueOf }) =>
+        !!options.defaultOffice() ||
+        (!!valueOf(schema.candidate_office) && (options.inheritedFields?.() ?? []).includes('candidate_office')),
+    );
     disabled(schema.candidate_state, ({ valueOf }) => {
       const office = valueOf(schema.candidate_office);
-      return office === null || (office === CandidateOfficeTypes.PRESIDENTIAL && !options.presidentialScheduleE());
+      return (
+        office === null ||
+        (office === CandidateOfficeTypes.PRESIDENTIAL && !options.presidentialScheduleE()) ||
+        (!!valueOf(schema.candidate_state) && (options.inheritedFields?.() ?? []).includes('candidate_state'))
+      );
     });
     disabled(schema.candidate_district, ({ valueOf }) => {
       const office = valueOf(schema.candidate_office);
       const state = valueOf(schema.candidate_state);
       if (office !== CandidateOfficeTypes.HOUSE || !state) return true;
-      return LabelUtils.getCongressionalDistrictLabels(state).length === 1;
+      return (
+        LabelUtils.getCongressionalDistrictLabels(state).length === 1 ||
+        (!!valueOf(schema.candidate_district) && (options.inheritedFields?.() ?? []).includes('candidate_district'))
+      );
     });
 
     required(schema.candidate_office, { message: requiredMessage });

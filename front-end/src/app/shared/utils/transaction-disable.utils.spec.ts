@@ -21,6 +21,9 @@ describe('transaction disable utils', () => {
     expect(
       isTransactionTypeDisabledForReport(ReportTypes.F3, ScheduleATransactionTypes.CONTRIBUTION_FROM_CANDIDATE),
     ).toBe(false);
+    expect(
+      isTransactionTypeDisabledForReport(ReportTypes.F3, ScheduleATransactionTypes.IN_KIND_CONTRIBUTION_FROM_CANDIDATE),
+    ).toBe(false);
   });
 
   it('does not disable PAC earmark receipts for Form 3', () => {

@@ -12,7 +12,6 @@ export const DISABLED_TRANSACTION_TYPES: Partial<Record<ReportTypes, Set<Transac
     /*** RECEIPTS **********************************************/
     // CONTRIBUTIONS FROM INDIVIDUALS/PERSONS
     // CONTRIBUTIONS FROM REGISTERED FILERS
-    ScheduleATransactionTypes.IN_KIND_CONTRIBUTION_FROM_CANDIDATE,
     // TRANSFERS
     ScheduleATransactionTypes.IN_KIND_TRANSFER,
     // OTHER
