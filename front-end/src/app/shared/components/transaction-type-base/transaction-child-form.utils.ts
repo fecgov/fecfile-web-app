@@ -71,7 +71,11 @@ export class TransactionChildFormUtils {
     if (parentTriggerFields?.length && component.transaction) {
       parentTriggerFields.forEach((triggerField) => {
         const key = component.templateMap[triggerField] as keyof ScheduleTransaction;
-        ((component.transaction as ScheduleTransaction)[key] as string) = component.form.get(key)?.value;
+        const formValue = component.form.get(key)?.value;
+        const transactionValue = (component.transaction as ScheduleTransaction)[key];
+        if (formValue != null && (formValue !== '' || !transactionValue)) {
+          ((component.transaction as ScheduleTransaction)[key] as string) = formValue;
+        }
       });
       (component.transaction as ScheduleTransaction).entity_type = component.form.get('entity_type')?.value;
       updatePurposeDescription(childForm, childTransaction);
