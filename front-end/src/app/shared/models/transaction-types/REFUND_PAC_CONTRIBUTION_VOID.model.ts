@@ -4,7 +4,7 @@ import { ReportTypes } from '../reports/report.model';
 import { SchBTransactionType } from '../schb-transaction-type.model';
 import { SchBTransaction, ScheduleBTransactionTypeLabels, ScheduleBTransactionTypes } from '../schb-transaction.model';
 
-import { AggregationGroups, Transaction } from '../transaction.model';
+import { AggregationGroups } from '../transaction.model';
 import { COMMITTEE, COMMITTEE_B_FORM_FIELDS, ELECTION_FIELDS } from 'app/shared/utils/transaction-type-properties';
 
 export class REFUND_PAC_CONTRIBUTION_VOID extends SchBTransactionType {
@@ -22,12 +22,8 @@ export class REFUND_PAC_CONTRIBUTION_VOID extends SchBTransactionType {
     return report_type === ReportTypes.F3;
   }
 
-  override hasSystemGeneratedPurposeDescription(reportType?: ReportTypes): boolean {
-    return reportType === ReportTypes.F3;
-  }
-
-  override generatePurposeDescription(_transaction?: Transaction, reportType?: ReportTypes): string {
-    return reportType === ReportTypes.F3 ? 'Void' : '';
+  override generatePurposeDescription(): string {
+    return 'Void';
   }
 
   getNewTransaction() {

@@ -165,49 +165,32 @@ describe('FormUtils', () => {
     expect(component.candidateOfficeModel().candidate_district).toBe('12');
   });
 
-  it('system-generates Void purpose for REFUND_PAC_CONTRIBUTION_VOID on F3 only and preserves F3X purpose', () => {
+  it('system-generates Void purpose for REFUND_PAC_CONTRIBUTION_VOID on both F3 and F3X', () => {
     const transaction = SchBTransaction.fromJSON({
       transaction_type_identifier: ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID,
-      expenditure_purpose_descrip: 'Custom F3X reason',
+      expenditure_purpose_descrip: 'Custom reason',
     });
 
-    const f3Form = new FormGroup({
-      entity_type: new SubscriptionFormControl(),
-      aggregate_amount: new SubscriptionFormControl(),
-      memo_code: new SubscriptionFormControl(),
-      expenditure_purpose_descrip: new SubscriptionFormControl(),
-    });
-    TransactionFormUtils.resetForm(
-      f3Form,
-      transaction,
-      [{ label: 'Committee', value: ContactTypes.COMMITTEE }],
-      undefined,
-      ReportTypes.F3,
-    );
-    expect(f3Form.get('expenditure_purpose_descrip')?.value).toBe('Void');
+    for (const reportType of [ReportTypes.F3, ReportTypes.F3X]) {
+      const form = new FormGroup({
+        entity_type: new SubscriptionFormControl(),
+        aggregate_amount: new SubscriptionFormControl(),
+        memo_code: new SubscriptionFormControl(),
+        expenditure_purpose_descrip: new SubscriptionFormControl(),
+      });
+      TransactionFormUtils.resetForm(
+        form,
+        transaction,
+        [{ label: 'Committee', value: ContactTypes.COMMITTEE }],
+        undefined,
+        reportType,
+      );
+      expect(form.get('expenditure_purpose_descrip')?.value).toBe('Void');
 
-    f3Form.get('expenditure_purpose_descrip')?.setValue('Other');
-    TransactionFormUtils.patchMemoText(transaction, f3Form, ReportTypes.F3);
-    expect(f3Form.get('expenditure_purpose_descrip')?.value).toBe('Void');
-
-    const f3xForm = new FormGroup({
-      entity_type: new SubscriptionFormControl(),
-      aggregate_amount: new SubscriptionFormControl(),
-      memo_code: new SubscriptionFormControl(),
-      expenditure_purpose_descrip: new SubscriptionFormControl(),
-    });
-    TransactionFormUtils.resetForm(
-      f3xForm,
-      transaction,
-      [{ label: 'Committee', value: ContactTypes.COMMITTEE }],
-      undefined,
-      ReportTypes.F3X,
-    );
-    expect(f3xForm.get('expenditure_purpose_descrip')?.value).toBe('');
-
-    f3xForm.patchValue({ expenditure_purpose_descrip: 'Custom F3X reason' });
-    TransactionFormUtils.patchMemoText(transaction, f3xForm, ReportTypes.F3X);
-    expect(f3xForm.get('expenditure_purpose_descrip')?.value).toBe('Custom F3X reason');
+      form.get('expenditure_purpose_descrip')?.setValue('Other');
+      TransactionFormUtils.patchMemoText(transaction, form, reportType);
+      expect(form.get('expenditure_purpose_descrip')?.value).toBe('Void');
+    }
   });
 });
 

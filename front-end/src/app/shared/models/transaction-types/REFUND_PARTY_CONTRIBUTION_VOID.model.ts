@@ -17,6 +17,10 @@ export class REFUND_PARTY_CONTRIBUTION_VOID extends SchBTransactionType {
 
   override isCloneableTransactionType = true;
 
+  override generatePurposeDescription(): string {
+    return 'Void';
+  }
+
   getNewTransaction() {
     return SchBTransaction.fromJSON({
       transaction_type_identifier: ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID,
