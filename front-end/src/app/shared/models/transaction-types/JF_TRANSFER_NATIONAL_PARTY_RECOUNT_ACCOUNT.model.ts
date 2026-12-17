@@ -15,15 +15,13 @@ export class JF_TRANSFER_NATIONAL_PARTY_RECOUNT_ACCOUNT extends SchATransactionT
     ScheduleATransactionTypes.JF_TRANSFER_NATIONAL_PARTY_RECOUNT_ACCOUNT,
   );
   schema = schema;
-  override subTransactionConfig = new SubTransactionGroup(
-    'JOINT FUNDRAISING TRANSFER - NATIONAL PARTY RECOUNT/LEGAL PROCEEDINGS MEMO',
-    [
+  override subTransactionConfig = () =>
+    new SubTransactionGroup('JOINT FUNDRAISING TRANSFER - NATIONAL PARTY RECOUNT/LEGAL PROCEEDINGS MEMO', [
       ScheduleATransactionTypes.INDIVIDUAL_NATIONAL_PARTY_RECOUNT_JF_TRANSFER_MEMO,
       ScheduleATransactionTypes.PAC_NATIONAL_PARTY_RECOUNT_JF_TRANSFER_MEMO,
       ScheduleATransactionTypes.TRIBAL_NATIONAL_PARTY_RECOUNT_JF_TRANSFER_MEMO,
       ScheduleATransactionTypes.PARTNERSHIP_NATIONAL_PARTY_RECOUNT_JF_TRANSFER_MEMO,
-    ],
-  );
+    ]);
   override _navigationControls: TransactionNavigationControls = STANDARD_PARENT_CONTROLS;
 
   override generatePurposeDescription(): string {

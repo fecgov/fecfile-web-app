@@ -17,6 +17,7 @@ export class LOAN_REPAYMENT_RECEIVED extends SchATransactionType {
   contactTypeOptions = COMMITTEE;
   title = LabelUtils.get(ScheduleATransactionTypeLabels, ScheduleATransactionTypes.LOAN_REPAYMENT_RECEIVED);
   schema = schema;
+  override useParentContact = true;
 
   override inheritedFields = [...COM_FIELDS, ...ADDRESS_FIELDS] as TemplateMapKeyType[];
 

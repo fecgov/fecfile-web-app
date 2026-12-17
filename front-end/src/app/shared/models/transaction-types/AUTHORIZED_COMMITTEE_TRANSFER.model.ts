@@ -6,6 +6,7 @@ import { AggregationGroups } from '../transaction.model';
 import { COMMITTEE, COMMITTEE_WITH_CANDIDATE_FORM_FIELDS } from 'app/shared/utils/transaction-type-properties';
 import { STANDARD_PARENT_CONTROLS } from '../transaction-navigation-controls.model';
 import { STANDARD_AND_CANDIDATE } from '../contact.model';
+import { SubTransactionGroup } from '../transaction-type.model';
 
 export class AUTHORIZED_COMMITTEE_TRANSFER extends SchATransactionType {
   formFields = [...COMMITTEE_WITH_CANDIDATE_FORM_FIELDS];
@@ -17,14 +18,15 @@ export class AUTHORIZED_COMMITTEE_TRANSFER extends SchATransactionType {
   override hasCandidateCommittee = true;
   override contact2IsRequired = () => true;
 
-  override subTransactionConfig = [
-    ScheduleATransactionTypes.INDIVIDUAL_AC_TRANSFER_MEMO,
-    ScheduleATransactionTypes.PARTY_AC_TRANSFER_MEMO,
-    ScheduleATransactionTypes.PAC_AC_TRANSFER_MEMO,
-    ScheduleATransactionTypes.UNREGISTERED_ORGANIZATION_AC_TRANSFER_MEMO,
-    ScheduleATransactionTypes.TRIBAL_AC_TRANSFER_MEMO,
-    ScheduleATransactionTypes.PARTNERSHIP_AC_TRANSFER_MEMO,
-  ];
+  override subTransactionConfig = () =>
+    new SubTransactionGroup('Authorized Committee Transfer Memo', [
+      ScheduleATransactionTypes.INDIVIDUAL_AC_TRANSFER_MEMO,
+      ScheduleATransactionTypes.PARTY_AC_TRANSFER_MEMO,
+      ScheduleATransactionTypes.PAC_AC_TRANSFER_MEMO,
+      ScheduleATransactionTypes.UNREGISTERED_ORGANIZATION_AC_TRANSFER_MEMO,
+      ScheduleATransactionTypes.TRIBAL_AC_TRANSFER_MEMO,
+      ScheduleATransactionTypes.PARTNERSHIP_AC_TRANSFER_MEMO,
+    ]);
   override _navigationControls = STANDARD_PARENT_CONTROLS;
 
   override generatePurposeDescription(): string {

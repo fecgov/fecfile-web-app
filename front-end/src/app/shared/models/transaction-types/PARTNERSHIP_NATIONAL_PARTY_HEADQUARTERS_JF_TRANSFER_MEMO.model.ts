@@ -18,10 +18,10 @@ export class PARTNERSHIP_NATIONAL_PARTY_HEADQUARTERS_JF_TRANSFER_MEMO extends SC
   override shortName = 'Partnership Receipt';
   override _navigationControls: TransactionNavigationControls = STANDARD_PARENT_CONTROLS;
 
-  override subTransactionConfig = new SubTransactionGroup(
-    'PARTNERSHIP RECEIPT HEADQUARTERS BUILDINGS ACCOUNT JF TRANSFER MEMO',
-    [ScheduleATransactionTypes.PARTNERSHIP_ATTRIBUTION_NATIONAL_PARTY_HEADQUARTERS_JF_TRANSFER_MEMO],
-  );
+  override subTransactionConfig = () =>
+    new SubTransactionGroup('PARTNERSHIP RECEIPT HEADQUARTERS BUILDINGS ACCOUNT JF TRANSFER MEMO', [
+      ScheduleATransactionTypes.PARTNERSHIP_ATTRIBUTION_NATIONAL_PARTY_HEADQUARTERS_JF_TRANSFER_MEMO,
+    ]);
 
   getNewTransaction() {
     return SchATransaction.fromJSON({

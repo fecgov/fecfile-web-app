@@ -25,18 +25,20 @@
         </span>
       </ng-template>
     </app-select-input>
-    @if (!reportForm.f24().hidden()) {
+    @if (!reportForm.f24Type().hidden()) {
       <app-select-button-input
         [options]="form24Options"
         label="REPORT TYPE"
         overrideId="form24-type"
         labelStyleClass="dialog-label"
-        [formField]="reportForm.f24.type"
+        [formField]="reportForm.f24Type"
       />
+    }
+    @if (!reportForm.name().hidden()) {
       <app-input-group
-        [formField]="reportForm.f24.typelessName"
-        [pretext]="typeHour()"
-        overrideId="form24Name"
+        [formField]="reportForm.name"
+        [pretext]="namePretext()"
+        overrideId="reportName"
         label="REPORT NAME"
         labelStyleClass="dialog-label"
       />

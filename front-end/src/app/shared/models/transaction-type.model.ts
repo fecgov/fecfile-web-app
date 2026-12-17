@@ -70,7 +70,9 @@ export abstract class TransactionType {
   parentTriggerFields?: TemplateMapKeyType[]; // fields that when updated in the parent, trigger the child to regenerate its description
 
   // Navigations settings
-  subTransactionConfig?: (SubTransactionGroup | TransactionTypes)[] | SubTransactionGroup; // Configuration of Sub-TransactionTypes
+  subTransactionConfig?: (
+    report_type?: ReportTypes,
+  ) => (SubTransactionGroup | TransactionTypes)[] | SubTransactionGroup; // Configuration of Sub-TransactionTypes
   shortName?: string; // Short name for transaction. Could be used in context where most of the name can be inferred (e.g: Individual, PAC, Tribal, Partnership)
   protected readonly _navigationControls = STANDARD_LIST_CONTROLS;
 

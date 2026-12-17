@@ -19,10 +19,10 @@ export class PARTNERSHIP_NATIONAL_PARTY_CONVENTION_JF_TRANSFER_MEMO extends SCHE
   override shortName = 'Partnership Receipt';
   override _navigationControls: TransactionNavigationControls = STANDARD_PARENT_CONTROLS;
 
-  override subTransactionConfig = new SubTransactionGroup(
-    'Partnership Receipt Pres. Nominating Convention Account JF Transfer Memo',
-    [ScheduleATransactionTypes.PARTNERSHIP_ATTRIBUTION_NATIONAL_PARTY_CONVENTION_JF_TRANSFER_MEMO],
-  );
+  override subTransactionConfig = () =>
+    new SubTransactionGroup('Partnership Receipt Pres. Nominating Convention Account JF Transfer Memo', [
+      ScheduleATransactionTypes.PARTNERSHIP_ATTRIBUTION_NATIONAL_PARTY_CONVENTION_JF_TRANSFER_MEMO,
+    ]);
 
   override generatePurposeDescription(transaction: SchATransaction): string {
     const base = 'Pres. Nominating Convention Account JF Memo: ';

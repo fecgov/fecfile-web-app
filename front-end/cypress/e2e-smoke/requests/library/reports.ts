@@ -40,6 +40,17 @@ export const F3X_Q3: F3X = {
   date_of_election: null,
 };
 
+export const F3_Q1 = {
+  report_type: 'F3',
+  form_type: 'F3N',
+  report_code: 'Q1',
+  coverage_from_date: `${currentYear}-01-01`,
+  coverage_through_date: `${currentYear}-03-31`,
+  state_of_election: null,
+  date_of_election: null,
+  filing_frequency: 'Q',
+};
+
 export interface F24 {
   hasChangeOfAddress: boolean;
   submitAlertText: string;
