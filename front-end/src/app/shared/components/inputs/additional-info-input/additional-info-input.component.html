@@ -24,11 +24,13 @@
             [readonly]="isDescriptionSystemGenerated()"
             [class.font-italic]="form.controls[templateMap['purpose_description']].value === pendingCommitteeText"
           ></textarea>
-          <app-error-messages
-            [form]="form"
-            [fieldName]="templateMap['purpose_description']"
-            [formSubmitted]="formSubmitted"
-          />
+          @if (!this.purposeDescriptionPendingCommittee()) {
+            <app-error-messages
+              [form]="form"
+              [fieldName]="templateMap['purpose_description']"
+              [formSubmitted]="formSubmitted"
+            />
+          }
         </div>
       </div>
     </div>

@@ -1,4 +1,4 @@
-import { Component, computed, effect, input, OnInit, output } from '@angular/core';
+import { Component, computed, effect, OnInit, output, input, Signal } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { Contact } from 'app/shared/models';
 import { ReportTypes } from 'app/shared/models/reports/report.model';
@@ -46,6 +46,7 @@ export class AdditionalInfoInputComponent extends BaseInputComponent implements 
 Add additional information as needed in the following Note or Memo Text box.`;
 
   private disabledBySystemGenerated = false;
+  readonly purposeDescriptionPendingCommittee: Signal<boolean>;
 
   constructor() {
     super();
@@ -60,6 +61,11 @@ Add additional information as needed in the following Note or Memo Text box.`;
         purposeDescriptionControl?.enable({ emitEvent: false });
         this.disabledBySystemGenerated = false;
       }
+    });
+
+    this.purposeDescriptionPendingCommittee = computed(() => {
+      const purposeDescriptionControl = this.form.get(this.templateMap.purpose_description);
+      return this.isDescriptionSystemGenerated() && purposeDescriptionControl?.value === this.pendingCommitteeText;
     });
   }
 
