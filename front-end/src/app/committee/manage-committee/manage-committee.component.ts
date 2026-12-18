@@ -142,7 +142,7 @@ export class ManageCommitteeComponent extends TableListBaseComponent<CommitteeMe
 
   isCurrentUser(member?: CommitteeMember): boolean {
     if (!member) return false;
-    return member.email.toLowerCase() === this.currentUserEmail().toLowerCase();
+    return member.email?.toLowerCase() === this.currentUserEmail().toLowerCase();
   }
 
   override async deleteItem(member: CommitteeMember) {

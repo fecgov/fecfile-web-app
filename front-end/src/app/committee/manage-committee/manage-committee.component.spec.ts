@@ -211,4 +211,17 @@ describe('ManageCommitteeComponent', () => {
       life: 3000,
     });
   });
+
+  it('should not error if member is missing email', async () => {
+    const isCurrentUser = component.isCurrentUser(
+      CommitteeMember.fromJSON({
+        first_name: 'No',
+        last_name: 'Email',
+        email: undefined,
+        role: 'COMMITTEE_ADMINISTRATOR',
+        is_active: true,
+      }),
+    );
+    expect(isCurrentUser).toBe(false);
+  });
 });
