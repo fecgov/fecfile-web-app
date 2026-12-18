@@ -6,7 +6,7 @@ import { TripleTransactionTypeBaseComponent } from './triple-transaction-type-ba
 import { SubscriptionFormControl } from 'app/shared/utils/subscription-form-control';
 
 function updatePurposeDescription(form: FormGroup, transaction: Transaction, reportType?: ReportTypes) {
-  if (transaction?.transactionType?.generatePurposeDescription) {
+  if (transaction?.transactionType?.hasSystemGeneratedPurposeDescription(reportType)) {
     form.patchValue({
       [transaction.transactionType.templateMap.purpose_description]:
         transaction.transactionType.generatePurposeDescriptionWrapper(transaction, reportType),

@@ -1,5 +1,5 @@
-import { SchBTransaction, ScheduleBTransactionTypes } from '../schb-transaction.model';
 import { REFUND_PARTY_CONTRIBUTION_VOID } from './REFUND_PARTY_CONTRIBUTION_VOID.model';
+import { SchBTransaction, ScheduleBTransactionTypes } from '../schb-transaction.model';
 
 describe('REFUND_PARTY_CONTRIBUTION_VOID', () => {
   let transactionType: REFUND_PARTY_CONTRIBUTION_VOID;
@@ -18,8 +18,7 @@ describe('REFUND_PARTY_CONTRIBUTION_VOID', () => {
     expect(txn.transaction_type_identifier).toBe(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID);
   });
 
-  it('#generatePurposeDescription() should return constant', () => {
-    const descrip = transactionType.generatePurposeDescription;
-    expect(descrip).toBe(undefined);
+  it('#generatePurposeDescription() should return Void', () => {
+    expect(transactionType.generatePurposeDescription()).toBe('Void');
   });
 });

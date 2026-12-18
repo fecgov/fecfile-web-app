@@ -8,7 +8,7 @@ import { ErrorMessagesComponent } from '../../error-messages/error-messages.comp
 import { DesignatedSubordinateInputComponent } from '../designated-subordinate-input/designated-subordinate-input.component';
 import { AdditionalInfoInputComponent } from './additional-info-input.component';
 import { Component, provideZoneChangeDetection, viewChild } from '@angular/core';
-import { Contact, Transaction } from 'app/shared/models';
+import { Contact, ReportTypes, Transaction } from 'app/shared/models';
 import { SelectItem } from 'primeng/api';
 
 @Component({
@@ -19,6 +19,7 @@ import { SelectItem } from 'primeng/api';
     [formSubmitted]="formSubmitted"
     [templateMap]="templateMap"
     [transaction]="transaction"
+    [reportType]="reportType"
     (designatingCommitteeSelect)="updateFormWithQuaternaryContact($event)"
     (designatingCommitteeClear)="clearFormQuaternaryContact()"
     (subordinateCommitteeSelect)="updateFormWithQuinaryContact($event)"
@@ -37,6 +38,7 @@ class TestHostComponent {
   formSubmitted = false;
   templateMap = testTemplateMap();
   transaction: Transaction = testScheduleATransaction();
+  reportType?: ReportTypes;
   designatingCommitteeSelection?: SelectItem<Contact>;
   subordinateCommitteeSelection?: SelectItem<Contact>;
   component = viewChild.required(AdditionalInfoInputComponent);
@@ -152,5 +154,19 @@ describe('AdditionalInfoInputComponent', () => {
     });
     fixture.detectChanges();
     expect(component.form.get(host.templateMap.text4000)?.value).toBe(host.transaction?.memo_text?.text_prefix + ' ');
+  });
+
+  it('should disable cpd based on reportType when hasSystemGeneratedPurposeDescription depends on reportType', () => {
+    host.transaction.transactionType.hasSystemGeneratedPurposeDescription = (reportType?: ReportTypes) =>
+      reportType === ReportTypes.F3;
+    host.reportType = ReportTypes.F3;
+    fixture.detectChanges();
+    expect(component.isDescriptionSystemGenerated()).toBe(true);
+    expect(component.form.get(host.templateMap.purpose_description)?.disabled).toBe(true);
+
+    host.reportType = ReportTypes.F3X;
+    fixture.detectChanges();
+    expect(component.isDescriptionSystemGenerated()).toBe(false);
+    expect(component.form.get(host.templateMap.purpose_description)?.enabled).toBe(true);
   });
 });

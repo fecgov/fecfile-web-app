@@ -2,6 +2,7 @@
 import { FormGroup } from '@angular/forms';
 import { CommitteeAccount } from 'app/shared/models/committee-account.model';
 import { MemoText } from 'app/shared/models/memo-text.model';
+import { ReportTypes } from 'app/shared/models/reports/report.model';
 import { SchATransaction } from 'app/shared/models/scha-transaction.model';
 import { SchETransaction } from 'app/shared/models/sche-transaction.model';
 import {
@@ -34,7 +35,6 @@ import {
   takeUntil,
 } from 'rxjs';
 import { Contact, ContactTypes } from '../../models/contact.model';
-import { ReportTypes } from '../../models/reports/report.model';
 import { ContactIdMapType, TransactionContactUtils } from './transaction-contact.utils';
 import { TransactionTypeBaseComponent } from './transaction-type-base.component';
 import { CandidateOfficeModel } from '../signal-form/candidate-office-form/candidate-office-form.component';
@@ -76,20 +76,21 @@ export class TransactionFormUtils {
     contactIdMap: ContactIdMapType,
     contactService: ContactService,
     isF3: boolean,
+    reportType?: ReportTypes,
   ) {
+    const resolvedReportType = reportType ?? (isF3 ? ReportTypes.F3 : undefined);
     const shouldPatchFromTransaction =
       !!transaction && TransactionFormUtils.shouldInitializeFromTransaction(transaction);
 
-    const reportType = isF3 ? ReportTypes.F3 : undefined;
     if (transaction?.id) {
       form.patchValue({ ...transaction });
 
-      TransactionFormUtils.patchMemoText(transaction, form, reportType);
+      TransactionFormUtils.patchMemoText(transaction, form, resolvedReportType);
       form.get('entity_type')?.disable();
     } else if (shouldPatchFromTransaction && transaction) {
       component.resetForm();
       form.patchValue(TransactionFormUtils.getDefinedTransactionValues(transaction));
-      TransactionFormUtils.patchMemoText(transaction, form, reportType);
+      TransactionFormUtils.patchMemoText(transaction, form, resolvedReportType);
       form.get('entity_type')?.enable();
     } else {
       component.resetForm();
@@ -499,7 +500,7 @@ export class TransactionFormUtils {
     if (memo_text?.text4000) {
       form.patchValue({ text4000: memo_text.text4000 });
     }
-    if (transaction.transactionType.generatePurposeDescription !== undefined) {
+    if (transaction.transactionType.hasSystemGeneratedPurposeDescription(reportType)) {
       form.controls[transaction.transactionType.templateMap.purpose_description]?.setValue(
         transaction.transactionType.generatePurposeDescriptionWrapper(transaction, reportType),
       );

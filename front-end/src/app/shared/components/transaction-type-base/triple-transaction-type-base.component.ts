@@ -92,8 +92,14 @@ export abstract class TripleTransactionTypeBaseComponent
       this.childContactIdMap_2,
       this.contactService,
       this.activeReport().isF3,
+      this.activeReport().report_type,
     );
-    TransactionChildFormUtils.childOnInit(this, this.childForm_2, this.childTransaction_2);
+    TransactionChildFormUtils.childOnInit(
+      this,
+      this.childForm_2,
+      this.childTransaction_2,
+      this.activeReport().report_type,
+    );
     this.forms = [this.form, this.childForm, this.childForm_2];
   }
 
@@ -170,6 +176,7 @@ export abstract class TripleTransactionTypeBaseComponent
       this.childTransaction_2,
       this.childContactTypeOptions_2,
       this.committeeStore.committee()!,
+      this.activeReport().report_type,
     );
   }
 
