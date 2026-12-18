@@ -41,6 +41,7 @@ commands:
             FEC_API_KEY=${E2E_FEC_API_KEY} \
             MOCK_EFO="True" \
             E2E_TEST="True" \
+            DISABLE_FEEDBACK_ISSUES="True" \
             docker-compose up --build -d
 
             docker container run --network container:fecfile-api-proxy \

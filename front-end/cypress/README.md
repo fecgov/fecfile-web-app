@@ -21,7 +21,7 @@
    cd fecfile-web-api
    docker compose up
    ```
-   Note: `E2E_TEST` must be `True` for the contacts purge endpoint. You can create `fecfile-web-api/.env`, add the environment variable in, save it, source it in the terminal, and docker-compose passes it into services. If you don't want to edit `.env`, you can start with:
+   Note: `E2E_TEST` must be `True` for the contacts purge endpoint (this also automatically sets `DISABLE_FEEDBACK_ISSUES` to `True` so feedback submissions do not open GitHub issues). You can create `fecfile-web-api/.env`, add the environment variable in, save it, source it in the terminal, and docker-compose passes it into services. If you don't want to edit `.env`, you can start with:
    ```bash
    # from fecfile-web-api
    E2E_TEST=True docker compose up
@@ -175,7 +175,7 @@ npm run e2e:smoke:headless
 - CircleCI setup info found at `fecfile-web-app/.circleci/README.md`
 - CircleCI config lives at `fecfile-web-app/.circleci/config.yml`.
 - The `e2e-smoke` and `e2e-extended` jobs:
-  - Spin up the API with docker-compose using the E2E Dockerfiles and `E2E_TEST=True`.
+  - Spin up the API with docker-compose using the E2E Dockerfiles with `E2E_TEST=True` and `DISABLE_FEEDBACK_ISSUES=True`.
   - Run `ng e2e` headless from `fecfile-web-app/front-end` inside a `cypress/browsers:latest` container with `--spec` targeting either `e2e-smoke` or `e2e-extended`, `--watch=false`, and `--browser chrome`.
   - Pass Cypress env vars into the container (`CYPRESS_EMAIL`, `CYPRESS_COMMITTEE_ID`, and `CYPRESS_PASSWORD`) along with `CIRCLE_BRANCH`.
   - Store test results/artifacts like videos, and/or screenshots from `cypress/results`.
