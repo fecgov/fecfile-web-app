@@ -70,11 +70,17 @@ export class ElectionCyclesListComponent extends ElectionCycleTableComponent {
   private readonly cookieService = inject(CookieService);
 
   readonly coverageRequest = computed(() => {
-    const cycles = this.model().filter((cycle) => cycle.coverage.startDate && cycle.coverage.endDate);
-    if (cycles.length === 0) return undefined;
+    const form = this.form();
+    const cycles = form.value();
+
+    const validCycles = cycles.filter(
+      (cycle) => cycle.coverage.startDate instanceof Date && cycle.coverage.endDate instanceof Date,
+    );
+
+    if (validCycles.length === 0) return undefined;
 
     return {
-      cycles: cycles.map((cycle) => ({
+      cycles: validCycles.map((cycle) => ({
         id: cycle.id,
         start_date: DateUtils.convertDateToFecFormat(cycle.coverage.startDate),
         end_date: DateUtils.convertDateToFecFormat(cycle.coverage.endDate),
@@ -161,13 +167,13 @@ export class ElectionCyclesListComponent extends ElectionCycleTableComponent {
   addItem() {
     const newItem = ElectionCycle.createEmpty();
     this.newItems.update((items) => [...items, newItem]);
-    this.model.update((cycles) => [...cycles, FormConfig.createInitialFormValue(newItem.id)]);
+    this.form().value.update((cycles) => [...cycles, FormConfig.createInitialFormValue(newItem.id)]);
     this.editingRowKeys.update((ids) => ({ ...ids, [newItem.id]: true }));
   }
 
   editItem(cycle: ElectionCycle) {
     this.editingRowKeys.update((ids) => ({ ...ids, [cycle.id]: true }));
-    this.model.update((cycles) => [
+    this.form().value.update((cycles) => [
       ...cycles,
       {
         id: cycle.id,
@@ -196,6 +202,8 @@ export class ElectionCyclesListComponent extends ElectionCycleTableComponent {
   }
 
   getFormIndex(id: string): number {
-    return this.model().findIndex((cycle) => cycle.id === id);
+    return this.form()
+      .value()
+      .findIndex((cycle) => cycle.id === id);
   }
 }
