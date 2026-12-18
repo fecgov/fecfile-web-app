@@ -21,10 +21,10 @@
    cd fecfile-web-api
    docker compose up
    ```
-   Note: `E2E_TEST` must be `True` for the contacts purge endpoint, and `DISABLE_FEEDBACK_ISSUES` should be `True` so feedback submissions do not open GitHub issues. You can create `fecfile-web-api/.env`, add the environment variables in, save it, source it in the terminal, and docker-compose passes them into services. If you don't want to edit `.env`, you can start with:
+   Note: `E2E_TEST` must be `True` for the contacts purge endpoint (this also automatically sets `DISABLE_FEEDBACK_ISSUES` to `True` so feedback submissions do not open GitHub issues). You can create `fecfile-web-api/.env`, add the environment variable in, save it, source it in the terminal, and docker-compose passes it into services. If you don't want to edit `.env`, you can start with:
    ```bash
    # from fecfile-web-api
-   E2E_TEST=True DISABLE_FEEDBACK_ISSUES=True docker compose up
+   E2E_TEST=True docker compose up
    ```
 
 2) Start the front-end (from `fecfile-web-app/front-end`):
@@ -71,7 +71,6 @@
   REDIS_URL=redis://localhost:<port>>
   DATABASE_URL=postgres://postgres:postgres@localhost:<port>>/postgres
   E2E_TEST=True
-  DISABLE_FEEDBACK_ISSUES=True
   MOCK_OIDC_PROVIDER=True
   FECFILE_API_ROOT=/home/<user>/dev/fecfile-web-api
   FECFILE_API_PYTHON=/home/<user>/dev/.venv/bin/python
