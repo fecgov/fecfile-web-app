@@ -1,6 +1,7 @@
-import { Component, computed, effect, OnInit, output } from '@angular/core';
+import { Component, computed, effect, OnInit, output, input, Signal } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { Contact } from 'app/shared/models';
+import { ReportTypes } from 'app/shared/models/reports/report.model';
 import { CategoryCodeLabels, LabelUtils, PrimeOptions } from 'app/shared/utils/label.utils';
 import { SchemaUtils } from 'app/shared/utils/schema.utils';
 import { SubscriptionFormControl } from 'app/shared/utils/subscription-form-control';
@@ -30,8 +31,12 @@ export class AdditionalInfoInputComponent extends BaseInputComponent implements 
   readonly subordinateCommitteeSelect = output<SelectItem<Contact>>();
   readonly subordinateCommitteeClear = output<void>();
 
+  readonly reportType = input<ReportTypes>();
   readonly categoryCodeOptions: PrimeOptions = LabelUtils.getPrimeOptions(CategoryCodeLabels);
   readonly purposeDescriptionPrefix = computed(() => this.transactionType()?.purposeDescriptionPrefix);
+  readonly purposeDescriptionLabelNotice = computed(() =>
+    this.transactionType()?.getPurposeDescriptionLabelNotice(this.reportType()),
+  );
   readonly isDescriptionSystemGenerated = computed(
     () => this.transactionType()?.generatePurposeDescription !== undefined,
   );
@@ -41,6 +46,7 @@ export class AdditionalInfoInputComponent extends BaseInputComponent implements 
 Add additional information as needed in the following Note or Memo Text box.`;
 
   private disabledBySystemGenerated = false;
+  readonly purposeDescriptionPendingCommittee: Signal<boolean>;
 
   constructor() {
     super();
@@ -55,6 +61,11 @@ Add additional information as needed in the following Note or Memo Text box.`;
         purposeDescriptionControl?.enable({ emitEvent: false });
         this.disabledBySystemGenerated = false;
       }
+    });
+
+    this.purposeDescriptionPendingCommittee = computed(() => {
+      const purposeDescriptionControl = this.form.get(this.templateMap.purpose_description);
+      return this.isDescriptionSystemGenerated() && purposeDescriptionControl?.value === this.pendingCommitteeText;
     });
   }
 
