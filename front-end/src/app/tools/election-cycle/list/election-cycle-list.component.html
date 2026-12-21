@@ -69,6 +69,28 @@
     </p-accordion>
   </section>
 
+  @if (invalidReports().length > 0) {
+    <section id="form-3-errors">
+      <h2>Form 3 errors</h2>
+      <p>
+        Your edits have caused the following reports to no longer have a valid election cycle. Please create a new
+        election cycle and verify or edit your existing cycle dates. If the covering period does not fall completely
+        within an election cycle, the next election cycle is needed to cover the remaining dates.
+      </p>
+      <p class="pt-3">
+        You will not not be able to save changes to your election cycles until all reports have a valid election cycle.
+      </p>
+      <ul>
+        @for (invalidReport of invalidReports(); track invalidReport) {
+          <li class="karla-bold">
+            {{ invalidReport.report_code_label }} ({{ invalidReport.coverage_from_date }} -
+            {{ invalidReport.coverage_through_date }})
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
   <section id="manage-election-cycles" aria-labelledby="manage-cycles-heading">
     <header class="flex mb-2 justify-content-between align-items-center">
       <h2 id="manage-cycles-heading">Manage election cycles</h2>
@@ -80,7 +102,6 @@
         icon="pi pi-plus"
         class="add-button"
         (click)="addItem()"
-        [disabled]="isEditing()"
       ></button>
     </header>
     <form [formRoot]="form">
@@ -102,6 +123,7 @@
         showGridlines
         [pt]="{ root: 'standard-container' }"
         editMode="row"
+        [editingRowKeys]="editingRowKeys()"
       >
         <ng-template pTemplate="header">
           <tr role="row">
@@ -123,7 +145,7 @@
                 <ng-template #input>
                   <app-select-input
                     [options]="officeOptions"
-                    [formField]="form.office"
+                    [formField]="form[getFormIndex(item.id)].office"
                     label="Office"
                     labelStyleClass="sr-only"
                     appendTo="body"
@@ -139,7 +161,7 @@
                 <ng-template #input>
                   <app-select-input
                     [options]="electionTypeOptions"
-                    [formField]="form.electionType"
+                    [formField]="form[getFormIndex(item.id)].electionType"
                     label="Cycle Type"
                     labelStyleClass="sr-only"
                     appendTo="body"
@@ -154,7 +176,7 @@
               <p-cellEditor>
                 <ng-template #input>
                   <app-number-input
-                    [formField]="form.electionYear"
+                    [formField]="form[getFormIndex(item.id)].electionYear"
                     label="Election Year"
                     labelStyleClass="sr-only"
                     [minlength]="4"
@@ -170,7 +192,11 @@
             <td [class.vertical-align-top]="editing">
               <p-cellEditor>
                 <ng-template #input>
-                  <app-date-input [formField]="form.coverage.startDate" label="Start Date" labelStyleClass="sr-only" />
+                  <app-date-input
+                    [formField]="form[getFormIndex(item.id)].coverage.startDate"
+                    label="Start Date"
+                    labelStyleClass="sr-only"
+                  />
                 </ng-template>
                 <ng-template #output>
                   <span>{{ item.coverage.startDate | fecDate }}</span>
@@ -180,7 +206,11 @@
             <td [class.vertical-align-top]="editing">
               <p-cellEditor>
                 <ng-template #input>
-                  <app-date-input [formField]="form.coverage.endDate" label="End Date" labelStyleClass="sr-only" />
+                  <app-date-input
+                    [formField]="form[getFormIndex(item.id)].coverage.endDate"
+                    label="End Date"
+                    labelStyleClass="sr-only"
+                  />
                 </ng-template>
                 <ng-template #output>
                   <span>{{ item.coverage.endDate | fecDate }}</span>
@@ -188,12 +218,11 @@
               </p-cellEditor>
             </td>
             <td>
-              @if (!editing && !item.hasForm3) {
+              @if (!editing) {
                 <app-table-actions-button
                   [tableActions]="rowActions"
                   [actionItem]="item"
                   (tableActionClick)="$event.action.action($event.actionItem)"
-                  [disabled]="isEditing()"
                   buttonIcon="pi pi-ellipsis-v"
                   buttonStyleClass="p-button-text"
                   buttonAriaLabel="action"
@@ -226,8 +255,8 @@
             pButton
             pRipple
             class="p-button-secondary"
-            aria-label="add new cycle-cancel-button"
-            (click)="cancelEdit()"
+            aria-label="add/edit cycle-cancel-button"
+            (click)="resetForm()"
           >
             Cancel
           </button>
@@ -237,7 +266,7 @@
             [disabled]="disableSubmission()"
             type="submit"
             class="p-button-primary"
-            aria-label="add new cycle-save-button"
+            aria-label="add/edit cycle-save-button"
           >
             Save
           </button>
