@@ -85,8 +85,12 @@ describe('TransactionTypePickerComponent', () => {
       const refundTypes = component.transactionTypes().get(Disbursement[3]);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID);
       expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION)).toBe(false);
       expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID)).toBe(false);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION)).toBe(false);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID)).toBe(false);
     });
 
     it('should change for loans and debts category', () => {
@@ -189,11 +193,15 @@ describe('TransactionTypePickerComponent', () => {
       const refundTypes = transTypes.get(Disbursement[3]);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID);
       expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION)).toBe(false);
       expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID)).toBe(false);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION)).toBe(false);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID)).toBe(false);
     });
 
-    it('should show Form 3 PAC refunds regardless of PAC/PTY committee type', () => {
+    it('should show Form 3 PAC and Party refunds regardless of PAC/PTY committee type', () => {
       const committeeStore = TestBed.inject(CommitteeStore);
       committeeStore.setCommittee(testPAC());
       routeParams$.next({ category: 'disbursement' });
@@ -202,6 +210,8 @@ describe('TransactionTypePickerComponent', () => {
       const refundTypes = component.transactionTypes().get(Disbursement[3]);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID);
     });
   });
 });

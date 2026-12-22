@@ -15,6 +15,11 @@ export class Disbursements {
     PageUtils.clickAccordion('OTHER EXPENDITURES');
     return Other;
   }
+
+  static Refunds() {
+    PageUtils.clickAccordion('REFUNDS');
+    return Refunds;
+  }
 }
 
 export class Contributions {
@@ -51,5 +56,23 @@ class Federal {
 class Other {
   static Other() {
     PageUtils.clickLink('Other Disbursement');
+  }
+}
+
+class Refunds {
+  static RefundOfPacContribution() {
+    PageUtils.clickLink('Refund of PAC Contribution');
+  }
+
+  static RefundOfPacContributionVoid() {
+    PageUtils.clickLink('Refund of PAC Contribution - Void');
+  }
+
+  static RefundOfPartyContribution() {
+    PageUtils.clickLink('Refund of Party Contribution');
+  }
+
+  static RefundOfPartyContributionVoid() {
+    PageUtils.clickLink('Refund of Party Contribution - Void');
   }
 }
