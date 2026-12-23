@@ -5,7 +5,6 @@ import { SchATransaction, ScheduleATransactionTypeLabels, ScheduleATransactionTy
 import { TransactionNavigationControls, STANDARD_PARENT_CONTROLS } from '../transaction-navigation-controls.model';
 import { SubTransactionGroup } from '../transaction-type.model';
 import { ELECTION_FIELDS, ORGANIZATION_FORM_FIELDS, ORGANIZATION } from 'app/shared/utils/transaction-type-properties';
-import { shortenClause } from '../clause';
 import { SCHEDULE_A_MEMO } from './common-types/SCHEDULE_A_MEMO.model';
 import { ReportTypes } from '../reports/report.model';
 
@@ -37,32 +36,13 @@ export class PARTNERSHIP_JF_TRANSFER_MEMO extends SCHEDULE_A_MEMO {
     });
   }
 
-  override generatePurposeDescription(transaction: SchATransaction, reportType?: ReportTypes): string {
-    const hasItemizedChildren = transaction.children.some((child) => child.itemized === true);
-    if (reportType === ReportTypes.F3) {
-      return hasItemizedChildren
-        ? 'See Partnership Attribution(s) below'
-        : 'Partnership attributions do not meet itemization threshold';
+  override generatePurposeDescription(transaction: SchATransaction): string {
+    if (transaction.children.some((child) => child.itemized === true)) {
+      return 'See Partnership Attribution(s) below';
     }
-    const parent = transaction.parent_transaction as SchATransaction | undefined;
-    const committeeName = parent?.contributor_organization_name ?? parent?.contact_1?.name;
-    if (!committeeName && transaction.contribution_purpose_descrip) {
-      return transaction.contribution_purpose_descrip;
-    }
-    const committeeClause = `JF Memo: ${committeeName ?? ''}`;
-    const parenthetical = hasItemizedChildren
-      ? ' (See Partnership Attribution(s) below)'
-      : ' (Partnership attributions do not meet itemization threshold)';
-    return shortenClause(committeeClause, parenthetical);
+    return 'Partnership attributions do not meet itemization threshold';
   }
 
   override purposeDescriptionLabelNotice =
-    'If transaction has no associated Partnership memos, reads "JF Memo: XX (Partnership attributions do not meet itemization threshold)". Otherwise, reads "JF Memo: XX (See Partnership Attribution(s) below)"';
-
-  override getPurposeDescriptionLabelNotice(reportType?: ReportTypes): string | undefined {
-    if (reportType === ReportTypes.F3) {
-      return 'If Partnership Receipt Joint Fundraising Transfer Memo is saved without an itemized Partnership Attribution Memo, this will read "Partnership attributions do not meet itemization threshold". If an itemized Partnership Attribution Memo is added, it will read "See Partnership Attribution(s) below".';
-    }
-    return this.purposeDescriptionLabelNotice;
-  }
+    'If Partnership Receipt Joint Fundraising Transfer Memo is saved without an itemized Partnership Attribution Memo, this will read "Partnership attributions do not meet itemization threshold". If an itemized Partnership Attribution Memo is added, it will read "See Partnership Attribution(s) below".';
 }

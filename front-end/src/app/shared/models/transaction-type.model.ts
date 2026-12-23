@@ -93,11 +93,8 @@ export abstract class TransactionType {
   doMemoCodeDateCheck = true; // Flag activates the "Just checking..." pop-up check if the input transaction date is outside of the report date range.
 
   // Pupose description settings
-  generatePurposeDescription?(transaction: Transaction, reportType?: ReportTypes): string; // Dynamically generates the text in the CPD or EPD field
+  generatePurposeDescription?(transaction: Transaction): string; // Dynamically generates the text in the CPD or EPD field
   purposeDescriptionLabelNotice?: string; // Additional italicized text that appears beneath the form input label
-  getPurposeDescriptionLabelNotice(reportType?: ReportTypes): string | undefined {
-    return this.purposeDescriptionLabelNotice;
-  }
   purposeDescriptionLabelSuffix?: string; // Additional text that will appear after the purpose_description input label. If this is not set, '(SYSTEM-GENERATED)', '(REQUIRED)', or '(OPTIONAL)' will be diplayed
   purposeDescriptionPrefix?: string; // Additional text that appears at the start of the start of the purpose description field
 
@@ -163,8 +160,8 @@ export abstract class TransactionType {
     return PurposeDescriptionLabelSuffix.OPTIONAL;
   }
 
-  public generatePurposeDescriptionWrapper(transaction: Transaction, reportType?: ReportTypes): string {
-    const purpose = this.generatePurposeDescription?.(transaction, reportType);
+  public generatePurposeDescriptionWrapper(transaction: Transaction): string {
+    const purpose = this.generatePurposeDescription?.(transaction);
     if (purpose) {
       if (purpose.length > 100) {
         return purpose.slice(0, 97) + '...';
