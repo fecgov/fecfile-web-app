@@ -15,6 +15,11 @@ export class Disbursements {
     PageUtils.clickAccordion('OTHER EXPENDITURES');
     return Other;
   }
+
+  static Refunds() {
+    PageUtils.clickAccordion('REFUNDS');
+    return Refunds;
+  }
 }
 
 export class Contributions {
@@ -51,5 +56,15 @@ class Federal {
 class Other {
   static Other() {
     PageUtils.clickLink('Other Disbursement');
+  }
+}
+
+class Refunds {
+  static RefundOfReceiptFromUnregisteredOrganization() {
+    PageUtils.clickLink('Refund of Receipt from Unregistered Organization');
+  }
+
+  static RefundOfReceiptFromUnregisteredOrganizationVoid() {
+    PageUtils.clickLink('Refund of Receipt from Unregistered Organization - Void');
   }
 }
