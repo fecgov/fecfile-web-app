@@ -7,7 +7,7 @@ import { FormBuilder } from '@angular/forms';
 import { provideRouter, Router } from '@angular/router';
 import { provideMockStore } from '@ngrx/store/testing';
 import { ROUTES } from 'app/routes';
-import { Contact, ContactTypes } from 'app/shared/models/contact.model';
+import { CandidateOfficeTypes, Contact, ContactTypes } from 'app/shared/models/contact.model';
 import { SchATransaction, ScheduleATransactionTypes } from 'app/shared/models/scha-transaction.model';
 import { ScheduleBTransactionTypes } from 'app/shared/models/schb-transaction.model';
 import {
@@ -210,6 +210,26 @@ describe('DoubleTransactionTypeBaseComponent', () => {
     expect(component.childForm.get(component.childTemplateMap.purpose_description)?.value).toBe(
       'Candidate In-kind: Community fundraiser (Memo entries do not meet itemization threshold)',
     );
+  });
+
+  it('preserves the selected candidate office on both contacts sent to the API', async () => {
+    const parent = getTestTransactionByType(ScheduleATransactionTypes.IN_KIND_CONTRIBUTION_FROM_CANDIDATE);
+    parent.id = undefined;
+    parent.children = [getTestTransactionByType(ScheduleBTransactionTypes.IN_KIND_OUT_CONTRIBUTION_FROM_CANDIDATE)];
+    component.transaction = parent;
+    component.ngOnInit();
+
+    const office = { candidate_office: CandidateOfficeTypes.HOUSE, candidate_state: 'VA', candidate_district: '07' };
+    const contact = Object.assign(new Contact(), office, { type: ContactTypes.CANDIDATE, candidate_id: 'H0VA07000' });
+    component.updateFormWithPrimaryContact({ value: contact });
+    const create = vi.spyOn(transactionService, 'create').mockResolvedValue(parent);
+    vi.spyOn(testRouter, 'navigateByUrl').mockResolvedValue(true);
+
+    await component.submit(new NavigationEvent(NavigationAction.SAVE, NavigationDestination.LIST, parent));
+
+    const [payload] = create.mock.calls[0];
+    expect(payload.contact_1).toMatchObject(office);
+    expect(payload.children[0].contact_1).toMatchObject(office);
   });
 
   it('should save a parent and child transaction', async () => {
