@@ -290,20 +290,20 @@ describe('Date Validators (Integration via Signal Form)', () => {
       expect(form.coverage.endDate().errors()).toEqual([]);
     });
 
-    it('should include exclude_id when excludeId is provided', async () => {
+    it('should include exclude_ids when excludeIds is provided', async () => {
       createOverlapTestForm(
         {
           startDate: new Date('2020-01-01'),
           endDate: new Date('2020-01-10'),
         },
-        { excludeId: 'cycle-123' },
+        { excludeIds: 'cycle-123' },
       );
 
       await detectChangesAndWait();
 
       const request = httpTestingController.expectOne((req) => req.url === '/api/check-overlap');
 
-      expect(request.request.params.get('exclude_id')).toBe('cycle-123');
+      expect(request.request.params.get('exclude_ids')).toBe('cycle-123');
       expect(request.request.params.get('start_date')).toBeTruthy();
       expect(request.request.params.get('end_date')).toBeTruthy();
 
@@ -316,7 +316,7 @@ describe('Date Validators (Integration via Signal Form)', () => {
           startDate: new Date('2020-01-01'),
           endDate: new Date('2020-01-10'),
         },
-        { excludeId: 'initial' },
+        { excludeIds: 'initial' },
       );
 
       await detectChangesAndWait();

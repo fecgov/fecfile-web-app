@@ -14,6 +14,10 @@ describe('EARMARK_MEMO', () => {
     expect(transactionType.scheduleId).toBe('A');
   });
 
+  it('should use the conduit-specific date label', () => {
+    expect(transactionType.dateLabel).toBe('DATE RECEIVED<br>FROM CONDUIT');
+  });
+
   it('#factory() should return a SchATransaction', () => {
     const txn: SchATransaction = transactionType.getNewTransaction();
     expect(txn.transaction_type_identifier).toBe(ScheduleATransactionTypes.EARMARK_MEMO);

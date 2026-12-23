@@ -18,6 +18,7 @@ export abstract class EARMARK extends SchATransactionType {
   override accordionTitle = 'STEP ONE';
   override accordionSubText = 'Add receipt and contributor information';
   override formTitle = undefined;
+  override dateLabel = 'DATE RECEIVED FROM<br><span class="date-label-nowrap">CONTRIBUTOR BY CONDUIT</span>';
   override footer = undefined;
   override contactTitle = 'Contact';
 }
