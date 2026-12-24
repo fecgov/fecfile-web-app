@@ -1,5 +1,6 @@
 import { ReportTypes } from 'app/shared/models/reports/report.model';
 import { ScheduleATransactionTypes } from 'app/shared/models/scha-transaction.model';
+import { ScheduleBTransactionTypes } from 'app/shared/models/schb-transaction.model';
 import { isTransactionTypeDisabledForReport } from './transaction-disable.utils';
 
 describe('transaction disable utils', () => {
@@ -64,5 +65,35 @@ describe('transaction disable utils', () => {
     expect(isTransactionTypeDisabledForReport(ReportTypes.F3, ScheduleATransactionTypes.PAC_AC_TRANSFER_MEMO)).toBe(
       false,
     );
+  });
+
+  it('does not disable REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION and VOID for Form 3', () => {
+    expect(
+      isTransactionTypeDisabledForReport(
+        ReportTypes.F3,
+        ScheduleBTransactionTypes.REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION,
+      ),
+    ).toBe(false);
+    expect(
+      isTransactionTypeDisabledForReport(
+        ReportTypes.F3,
+        ScheduleBTransactionTypes.REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION_VOID,
+      ),
+    ).toBe(false);
+  });
+
+  it('does not disable REFUND_TRIBAL_CONTRIBUTION and VOID for Form 3 or Form 3X', () => {
+    expect(
+      isTransactionTypeDisabledForReport(ReportTypes.F3, ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION),
+    ).toBe(false);
+    expect(
+      isTransactionTypeDisabledForReport(ReportTypes.F3, ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION_VOID),
+    ).toBe(false);
+    expect(
+      isTransactionTypeDisabledForReport(ReportTypes.F3X, ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION),
+    ).toBe(false);
+    expect(
+      isTransactionTypeDisabledForReport(ReportTypes.F3X, ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION_VOID),
+    ).toBe(false);
   });
 });
