@@ -29,8 +29,6 @@ export const DISABLED_TRANSACTION_TYPES: Partial<Record<ReportTypes, Set<Transac
     // REFUNDS
     ScheduleBTransactionTypes.REFUND_INDIVIDUAL_CONTRIBUTION,
     ScheduleBTransactionTypes.REFUND_INDIVIDUAL_CONTRIBUTION_VOID,
-    ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION,
-    ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID,
     ScheduleBTransactionTypes.REFUND_UNREGISTERED_RECEIPT_ORGANIZATION,
     ScheduleBTransactionTypes.REFUND_UNREGISTERED_RECEIPT_ORGANIZATION_VOID,
     ScheduleBTransactionTypes.REFUND_FEDERAL_COMMITTEE_CONTRIBUTION,

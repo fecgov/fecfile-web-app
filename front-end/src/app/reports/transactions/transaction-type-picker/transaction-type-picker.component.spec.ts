@@ -17,6 +17,7 @@ import { ScheduleCTransactionTypes } from 'app/shared/models/schc-transaction.mo
 import { ScheduleDTransactionTypes } from 'app/shared/models/schd-transaction.model';
 import { ReportTypes } from 'app/shared/models/reports/report.model';
 import { ScheduleATransactionTypes } from 'app/shared/models/scha-transaction.model';
+import { ScheduleBTransactionTypes } from 'app/shared/models/schb-transaction.model';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { Disbursement, LoansAndDebts, Receipt } from 'app/shared/models/transaction-group';
@@ -80,6 +81,16 @@ describe('TransactionTypePickerComponent', () => {
 
       const groups = component.transactionGroups();
       expect(groups[0]).toBe(Disbursement[0]);
+
+      const refundTypes = component.transactionTypes().get(Disbursement[3]);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION)).toBe(false);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID)).toBe(false);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION)).toBe(false);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID)).toBe(false);
     });
 
     it('should change for loans and debts category', () => {
@@ -178,6 +189,29 @@ describe('TransactionTypePickerComponent', () => {
       const transTypes = component.transactionTypes();
       const registeredFilerTypes = transTypes.get(Disbursement[1]);
       expect(registeredFilerTypes?.length).toBe(4);
+
+      const refundTypes = transTypes.get(Disbursement[3]);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION)).toBe(false);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID)).toBe(false);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION)).toBe(false);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID)).toBe(false);
+    });
+
+    it('should show Form 3 PAC and Party refunds regardless of PAC/PTY committee type', () => {
+      const committeeStore = TestBed.inject(CommitteeStore);
+      committeeStore.setCommittee(testPAC());
+      routeParams$.next({ category: 'disbursement' });
+      fixture.detectChanges();
+
+      const refundTypes = component.transactionTypes().get(Disbursement[3]);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID);
     });
   });
 });

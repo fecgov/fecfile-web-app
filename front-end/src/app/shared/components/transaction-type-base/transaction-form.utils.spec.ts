@@ -163,6 +163,36 @@ describe('FormUtils', () => {
     expect(component.candidateOfficeModel().candidate_state).toBe('NY');
     expect(component.candidateOfficeModel().candidate_district).toBe('12');
   });
+
+  it('system-generates Void purpose for REFUND_PAC_CONTRIBUTION_VOID and REFUND_PARTY_CONTRIBUTION_VOID', () => {
+    for (const txnType of [
+      ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID,
+      ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID,
+    ]) {
+      const transaction = SchBTransaction.fromJSON({
+        transaction_type_identifier: txnType,
+        expenditure_purpose_descrip: 'Custom reason',
+      });
+
+      const form = new FormGroup({
+        entity_type: new SubscriptionFormControl(),
+        aggregate_amount: new SubscriptionFormControl(),
+        memo_code: new SubscriptionFormControl(),
+        expenditure_purpose_descrip: new SubscriptionFormControl(),
+      });
+      TransactionFormUtils.resetForm(
+        form,
+        transaction,
+        [{ label: 'Committee', value: ContactTypes.COMMITTEE }],
+        undefined,
+      );
+      expect(form.get('expenditure_purpose_descrip')?.value).toBe('Void');
+
+      form.get('expenditure_purpose_descrip')?.setValue('Other');
+      TransactionFormUtils.patchMemoText(transaction, form);
+      expect(form.get('expenditure_purpose_descrip')?.value).toBe('Void');
+    }
+  });
 });
 
 it('should add the amount for calendar YTD', () => {

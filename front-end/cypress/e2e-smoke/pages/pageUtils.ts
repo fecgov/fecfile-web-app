@@ -69,6 +69,7 @@ export class PageUtils {
     if (value) {
       cy.get('.p-select-overlay:visible')
         .find(`[role="option"][aria-label="${value}"]`)
+        .scrollIntoView()
         .should('be.visible')
         .click();
     } else {
