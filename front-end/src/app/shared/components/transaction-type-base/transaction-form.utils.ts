@@ -2,7 +2,6 @@
 import { FormGroup } from '@angular/forms';
 import { CommitteeAccount } from 'app/shared/models/committee-account.model';
 import { MemoText } from 'app/shared/models/memo-text.model';
-import { ReportTypes } from 'app/shared/models/reports/report.model';
 import { SchATransaction } from 'app/shared/models/scha-transaction.model';
 import { SchETransaction } from 'app/shared/models/sche-transaction.model';
 import {
@@ -76,9 +75,7 @@ export class TransactionFormUtils {
     contactIdMap: ContactIdMapType,
     contactService: ContactService,
     isF3: boolean,
-    reportType?: ReportTypes,
   ) {
-    const resolvedReportType = reportType ?? (isF3 ? ReportTypes.F3 : undefined);
     const shouldPatchFromTransaction =
       !!transaction && TransactionFormUtils.shouldInitializeFromTransaction(transaction);
 
@@ -499,7 +496,7 @@ export class TransactionFormUtils {
     if (memo_text?.text4000) {
       form.patchValue({ text4000: memo_text.text4000 });
     }
-    if (transaction.transactionType.hasSystemGeneratedPurposeDescription(reportType)) {
+    if (transaction.transactionType.generatePurposeDescription !== undefined) {
       form.controls[transaction.transactionType.templateMap.purpose_description]?.setValue(
         transaction.transactionType.generatePurposeDescriptionWrapper(transaction),
       );

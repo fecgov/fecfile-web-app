@@ -5,7 +5,7 @@
         <div class="field">
           <span class="span-label" id="purpose_description_label">
             {{ transactionType()?.purposeDescripLabel }}
-            <span class="paren-label">{{ transactionType()?.generatePurposeDescriptionLabel(reportType()) }}</span>
+            <span class="paren-label">{{ transactionType()?.generatePurposeDescriptionLabel() }}</span>
           </span>
           @if (transactionType()?.purposeDescriptionLabelNotice) {
             <em>

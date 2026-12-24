@@ -27,10 +27,7 @@ describe('REFUND_PAC_CONTRIBUTION', () => {
   it('#generatePurposeDescription() should be undefined and label optional', () => {
     const descrip = transactionType.generatePurposeDescription;
     expect(descrip).toBe(undefined);
-    expect(transactionType.hasSystemGeneratedPurposeDescription(ReportTypes.F3)).toBe(false);
-    expect(transactionType.generatePurposeDescriptionLabel(ReportTypes.F3)).toBe(
-      PurposeDescriptionLabelSuffix.OPTIONAL,
-    );
+    expect(transactionType.generatePurposeDescriptionLabel()).toBe(PurposeDescriptionLabelSuffix.OPTIONAL);
   });
 
   it('#hasElectionInformation() should return true only for F3', () => {

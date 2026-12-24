@@ -122,7 +122,6 @@ export abstract class DoubleTransactionTypeBaseComponent
       this.childContactIdMap,
       this.contactService,
       this.activeReport().isF3,
-      this.activeReport().report_type,
     );
     TransactionChildFormUtils.childOnInit(this, this.childForm, this.childTransaction);
     // Determine which accordion pane to open initially based on transaction id in page URL

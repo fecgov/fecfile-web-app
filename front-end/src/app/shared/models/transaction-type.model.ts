@@ -98,10 +98,6 @@ export abstract class TransactionType {
   purposeDescriptionLabelSuffix?: string; // Additional text that will appear after the purpose_description input label. If this is not set, '(SYSTEM-GENERATED)', '(REQUIRED)', or '(OPTIONAL)' will be diplayed
   purposeDescriptionPrefix?: string; // Additional text that appears at the start of the start of the purpose description field
 
-  hasSystemGeneratedPurposeDescription(reportType?: ReportTypes): boolean {
-    return this.generatePurposeDescription !== undefined;
-  }
-
   // Memo Text settings
   memoTextRequired = false; // Set to true to make Memo Text required
   memoTextPrefix?: string; // The string will be a read-only prefix in the Memo Text input textarea
@@ -153,10 +149,10 @@ export abstract class TransactionType {
     return schema_name;
   }
 
-  generatePurposeDescriptionLabel(reportType?: ReportTypes): string {
+  generatePurposeDescriptionLabel(): string {
     if (this.purposeDescriptionLabelSuffix) {
       return this.purposeDescriptionLabelSuffix;
-    } else if (this.hasSystemGeneratedPurposeDescription(reportType)) {
+    } else if (this.generatePurposeDescription !== undefined) {
       return PurposeDescriptionLabelSuffix.SYSTEM_GENERATED;
     } else if (this.schema.required.includes(this.templateMap.purpose_description)) {
       return PurposeDescriptionLabelSuffix.REQUIRED;

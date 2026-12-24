@@ -1,5 +1,4 @@
 import { FormGroup } from '@angular/forms';
-import { ReportTypes } from 'app/shared/models/reports/report.model';
 import { SchATransaction, ScheduleATransactionTypes } from 'app/shared/models/scha-transaction.model';
 import { SchBTransaction, ScheduleBTransactionTypes } from 'app/shared/models/schb-transaction.model';
 import { AggregationGroups } from 'app/shared/models/transaction.model';
@@ -165,7 +164,7 @@ describe('FormUtils', () => {
     expect(component.candidateOfficeModel().candidate_district).toBe('12');
   });
 
-  it('system-generates Void purpose for REFUND_PAC_CONTRIBUTION_VOID and REFUND_PARTY_CONTRIBUTION_VOID on both F3 and F3X', () => {
+  it('system-generates Void purpose for REFUND_PAC_CONTRIBUTION_VOID and REFUND_PARTY_CONTRIBUTION_VOID', () => {
     for (const txnType of [
       ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID,
       ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID,
@@ -175,26 +174,23 @@ describe('FormUtils', () => {
         expenditure_purpose_descrip: 'Custom reason',
       });
 
-      for (const reportType of [ReportTypes.F3, ReportTypes.F3X]) {
-        const form = new FormGroup({
-          entity_type: new SubscriptionFormControl(),
-          aggregate_amount: new SubscriptionFormControl(),
-          memo_code: new SubscriptionFormControl(),
-          expenditure_purpose_descrip: new SubscriptionFormControl(),
-        });
-        TransactionFormUtils.resetForm(
-          form,
-          transaction,
-          [{ label: 'Committee', value: ContactTypes.COMMITTEE }],
-          undefined,
-          reportType,
-        );
-        expect(form.get('expenditure_purpose_descrip')?.value).toBe('Void');
+      const form = new FormGroup({
+        entity_type: new SubscriptionFormControl(),
+        aggregate_amount: new SubscriptionFormControl(),
+        memo_code: new SubscriptionFormControl(),
+        expenditure_purpose_descrip: new SubscriptionFormControl(),
+      });
+      TransactionFormUtils.resetForm(
+        form,
+        transaction,
+        [{ label: 'Committee', value: ContactTypes.COMMITTEE }],
+        undefined,
+      );
+      expect(form.get('expenditure_purpose_descrip')?.value).toBe('Void');
 
-        form.get('expenditure_purpose_descrip')?.setValue('Other');
-        TransactionFormUtils.patchMemoText(transaction, form, reportType);
-        expect(form.get('expenditure_purpose_descrip')?.value).toBe('Void');
-      }
+      form.get('expenditure_purpose_descrip')?.setValue('Other');
+      TransactionFormUtils.patchMemoText(transaction, form);
+      expect(form.get('expenditure_purpose_descrip')?.value).toBe('Void');
     }
   });
 });

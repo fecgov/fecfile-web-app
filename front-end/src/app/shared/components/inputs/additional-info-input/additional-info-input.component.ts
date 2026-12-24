@@ -33,7 +33,7 @@ export class AdditionalInfoInputComponent extends BaseInputComponent implements 
   readonly categoryCodeOptions: PrimeOptions = LabelUtils.getPrimeOptions(CategoryCodeLabels);
   readonly purposeDescriptionPrefix = computed(() => this.transactionType()?.purposeDescriptionPrefix);
   readonly isDescriptionSystemGenerated = computed(
-    () => !!this.transactionType()?.hasSystemGeneratedPurposeDescription(this.reportType()),
+    () => this.transactionType()?.generatePurposeDescription !== undefined,
   );
 
   readonly pendingCommitteeText = `This information is system-generated based on the committee details provided in step two.
