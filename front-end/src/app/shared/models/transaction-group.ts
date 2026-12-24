@@ -96,6 +96,8 @@ export const Disbursement: TransactionGroup[] = [
       ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID,
       ScheduleBTransactionTypes.REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION,
       ScheduleBTransactionTypes.REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION_VOID,
+      ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION,
+      ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION_VOID,
     ]),
   },
   {

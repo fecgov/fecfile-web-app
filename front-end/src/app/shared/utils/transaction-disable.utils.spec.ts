@@ -81,4 +81,19 @@ describe('transaction disable utils', () => {
       ),
     ).toBe(false);
   });
+
+  it('does not disable REFUND_TRIBAL_CONTRIBUTION and VOID for Form 3 or Form 3X', () => {
+    expect(
+      isTransactionTypeDisabledForReport(ReportTypes.F3, ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION),
+    ).toBe(false);
+    expect(
+      isTransactionTypeDisabledForReport(ReportTypes.F3, ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION_VOID),
+    ).toBe(false);
+    expect(
+      isTransactionTypeDisabledForReport(ReportTypes.F3X, ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION),
+    ).toBe(false);
+    expect(
+      isTransactionTypeDisabledForReport(ReportTypes.F3X, ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION_VOID),
+    ).toBe(false);
+  });
 });

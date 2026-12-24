@@ -217,6 +217,8 @@ export class Form3 extends BaseForm3 {
     ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID,
     ScheduleBTransactionTypes.REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION,
     ScheduleBTransactionTypes.REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION_VOID,
+    ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION,
+    ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION_VOID,
     ScheduleBTransactionTypes.REFUND_FEDERAL_COMMITTEE_CONTRIBUTION,
     ScheduleBTransactionTypes.REFUND_FEDERAL_COMMITTEE_CONTRIBUTION_VOID,
   ];

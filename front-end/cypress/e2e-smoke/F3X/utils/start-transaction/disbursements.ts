@@ -67,4 +67,12 @@ class Refunds {
   static RefundOfReceiptFromUnregisteredOrganizationVoid() {
     PageUtils.clickLink('Refund of Receipt from Unregistered Organization - Void');
   }
+
+  static RefundOfTribalContribution() {
+    PageUtils.clickLink('Refund of Tribal Contribution');
+  }
+
+  static RefundOfTribalContributionVoid() {
+    PageUtils.clickLink('Refund of Tribal Contribution - Void');
+  }
 }
