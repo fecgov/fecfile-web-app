@@ -1,15 +1,14 @@
 import { FormGroup } from '@angular/forms';
-import { ReportTypes } from 'app/shared/models/reports/report.model';
 import { ScheduleTransaction, Transaction } from 'app/shared/models/transaction.model';
 import { DoubleTransactionTypeBaseComponent } from './double-transaction-type-base.component';
 import { TripleTransactionTypeBaseComponent } from './triple-transaction-type-base.component';
 import { SubscriptionFormControl } from 'app/shared/utils/subscription-form-control';
 
-function updatePurposeDescription(form: FormGroup, transaction: Transaction, reportType?: ReportTypes) {
-  if (transaction?.transactionType?.hasSystemGeneratedPurposeDescription(reportType)) {
+function updatePurposeDescription(form: FormGroup, transaction: Transaction) {
+  if (transaction?.transactionType?.generatePurposeDescription) {
     form.patchValue({
       [transaction.transactionType.templateMap.purpose_description]:
-        transaction.transactionType.generatePurposeDescriptionWrapper(transaction, reportType),
+        transaction.transactionType.generatePurposeDescriptionWrapper(transaction),
     });
   }
 }
@@ -19,7 +18,6 @@ export class TransactionChildFormUtils {
     component: DoubleTransactionTypeBaseComponent | TripleTransactionTypeBaseComponent,
     childForm: FormGroup,
     childTransaction: Transaction,
-    reportType?: ReportTypes,
   ) {
     // Determine if amount should always be negative and then force it to be so if needed
     if (
@@ -48,7 +46,7 @@ export class TransactionChildFormUtils {
           ((childTransaction as ScheduleTransaction)[key] as string) = value;
           (childTransaction as ScheduleTransaction).entity_type = childForm.get('entity_type')?.value;
           if (component.transaction) {
-            updatePurposeDescription(component.form, component.transaction, reportType);
+            updatePurposeDescription(component.form, component.transaction);
           } else {
             throw new Error('FECfile+: Parent transaction not found for component');
           }
@@ -66,7 +64,7 @@ export class TransactionChildFormUtils {
          **/
         ((component.transaction as ScheduleTransaction)[key] as string) = value;
         (component.transaction as ScheduleTransaction).entity_type = component.form.get('entity_type')?.value;
-        updatePurposeDescription(childForm, childTransaction, reportType);
+        updatePurposeDescription(childForm, childTransaction);
       }, component.destroy$);
     });
 

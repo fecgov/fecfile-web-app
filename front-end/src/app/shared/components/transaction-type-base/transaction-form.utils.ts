@@ -85,12 +85,12 @@ export class TransactionFormUtils {
     if (transaction?.id) {
       form.patchValue({ ...transaction });
 
-      TransactionFormUtils.patchMemoText(transaction, form, resolvedReportType);
+      TransactionFormUtils.patchMemoText(transaction, form);
       form.get('entity_type')?.disable();
     } else if (shouldPatchFromTransaction && transaction) {
       component.resetForm();
       form.patchValue(TransactionFormUtils.getDefinedTransactionValues(transaction));
-      TransactionFormUtils.patchMemoText(transaction, form, resolvedReportType);
+      TransactionFormUtils.patchMemoText(transaction, form);
       form.get('entity_type')?.enable();
     } else {
       component.resetForm();
@@ -429,7 +429,6 @@ export class TransactionFormUtils {
     transaction: Transaction | undefined,
     contactTypeOptions: PrimeOptions,
     committeeAccount?: CommitteeAccount,
-    reportType?: ReportTypes,
   ) {
     form.reset();
     form.markAsPristine();
@@ -443,7 +442,7 @@ export class TransactionFormUtils {
         [transaction.transactionType.templateMap.aggregate]: transaction.transactionType.showAggregate ? null : 0,
         memo_code: this.getMemoCodeConstant(transaction?.transactionType),
         [transaction.transactionType.templateMap.purpose_description]:
-          transaction?.transactionType?.generatePurposeDescriptionWrapper(transaction, reportType),
+          transaction?.transactionType?.generatePurposeDescriptionWrapper(transaction),
       });
 
       if (transaction?.transactionType?.populateSignatoryOneWithTreasurer && committeeAccount) {
@@ -495,14 +494,14 @@ export class TransactionFormUtils {
     return formValues;
   }
 
-  static patchMemoText(transaction: Transaction, form: FormGroup, reportType?: ReportTypes) {
+  static patchMemoText(transaction: Transaction, form: FormGroup) {
     const memo_text = transaction?.memo_text;
     if (memo_text?.text4000) {
       form.patchValue({ text4000: memo_text.text4000 });
     }
     if (transaction.transactionType.hasSystemGeneratedPurposeDescription(reportType)) {
       form.controls[transaction.transactionType.templateMap.purpose_description]?.setValue(
-        transaction.transactionType.generatePurposeDescriptionWrapper(transaction, reportType),
+        transaction.transactionType.generatePurposeDescriptionWrapper(transaction),
       );
     }
   }
