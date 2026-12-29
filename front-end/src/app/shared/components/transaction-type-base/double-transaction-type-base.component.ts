@@ -205,8 +205,14 @@ export abstract class DoubleTransactionTypeBaseComponent
    */
   protected updateContactData() {
     if (this.transaction && this.childTransaction) {
-      TransactionContactUtils.updateContactsWithForm(this.transaction, this.templateMap, this.form);
-      TransactionContactUtils.updateContactsWithForm(this.childTransaction, this.childTemplateMap, this.childForm);
+      const candidateOffice = this.candidateOfficeModel();
+      TransactionContactUtils.updateContactsWithForm(this.transaction, this.templateMap, this.form, candidateOffice);
+      TransactionContactUtils.updateContactsWithForm(
+        this.childTransaction,
+        this.childTemplateMap,
+        this.childForm,
+        candidateOffice,
+      );
     } else {
       this.store.dispatch(singleClickEnableAction());
       throw new Error('FECfile+: No transactions submitted for double-entry transaction form.');
