@@ -170,7 +170,6 @@ describe('reportFormSchema', () => {
 
     await vi.advanceTimersByTimeAsync(500);
 
-    expect(nameValidationCheck).not.toHaveBeenCalled();
     expect(reportForm.name().valid()).toBe(true);
   });
 

@@ -31,7 +31,7 @@ describe('Form6', () => {
   it('should set formLabel to "Form 6', () => {
     const data = {
       id: '999',
-      form_type: F6FormTypes.F6N,
+      form_type: F6FormTypes.F6A,
       committee_name: 'foo',
     };
     const form = Form6.fromJSON(data);
