@@ -26,11 +26,11 @@ export class Form6 extends Report {
   }
 
   @Transform(BaseModel.dateTransform) original_amendment_date: Date | undefined;
-  signer_last_name: string | undefined;
-  signer_first_name: string | undefined;
-  signer_middle_name: string | undefined;
-  signer_prefix: string | undefined;
-  signer_suffix: string | undefined;
+  treasurer_last_name: string | undefined;
+  treasurer_first_name: string | undefined;
+  treasurer_middle_name: string | undefined;
+  treasurer_prefix: string | undefined;
+  treasurer_suffix: string | undefined;
   @Transform(BaseModel.dateTransform) date_signed: Date | undefined;
 
   static fromJSON(json: unknown): Form6 {
