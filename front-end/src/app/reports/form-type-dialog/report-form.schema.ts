@@ -68,7 +68,7 @@ const validateName = (
     if (type === ReportTypes.F24) {
       return form24Service.nameValidationCheck(name, excludeReportIds);
     } else if (type === ReportTypes.F6) {
-      return form6Service.nameValidationCheck(name, excludeReportIds);
+      return form6Service.nameValidationCheck(`Form 6: ${name}`, excludeReportIds);
     } else {
       return Promise.resolve({ valid: true });
     }
@@ -105,9 +105,9 @@ const validateName = (
       response.valid
         ? null
         : {
-            kind: 'exists',
-            message: 'This name is already in use. Please choose a different name.',
-          },
+          kind: 'exists',
+          message: 'This name is already in use. Please choose a different name.',
+        },
     onError: () => ({
       kind: 'requestFailed',
       message: 'Unable to reach server to validate.',
