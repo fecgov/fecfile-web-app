@@ -10,6 +10,7 @@ import { SelectButtonInput } from 'app/shared/components/signal-inputs/select-bu
 import { Form24 } from 'app/shared/models/reports/form-24.model';
 import { ReportTypes } from 'app/shared/models/reports/report.model';
 import { Form24Service } from 'app/shared/services/form-24.service';
+import { Form6Service } from 'app/shared/services/form-6.service';
 import { form24Options } from 'app/shared/utils/label.utils';
 import { selectActiveReport } from 'app/store/active-report.selectors';
 import { effectOnceIf } from 'ngxtension/effect-once-if';
@@ -26,6 +27,7 @@ export class Form24EditComponent extends SignalFormComponent<ReportFormData> {
   protected readonly router = inject(Router);
   private readonly messageService = inject(MessageService);
   private readonly form24Service = inject(Form24Service);
+  private readonly form6Service = inject(Form6Service);
   private readonly store = inject(Store);
 
   private readonly activeReport = this.store.selectSignal(selectActiveReport);
@@ -37,7 +39,7 @@ export class Form24EditComponent extends SignalFormComponent<ReportFormData> {
 
   readonly model = signal<ReportFormData>({ type: ReportTypes.F24, f24Type: null, name: '' });
   readonly form = form(this.model, (schemaPath) => {
-    apply(schemaPath, reportFormSchema(this.form24Service, this.report().id));
+    apply(schemaPath, reportFormSchema(this.form24Service, this.form6Service, this.report().id));
   });
 
   constructor() {
