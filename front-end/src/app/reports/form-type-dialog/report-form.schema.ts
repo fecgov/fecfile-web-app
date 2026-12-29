@@ -105,9 +105,9 @@ const validateName = (
       response.valid
         ? null
         : {
-          kind: 'exists',
-          message: 'This name is already in use. Please choose a different name.',
-        },
+            kind: 'exists',
+            message: 'This name is already in use. Please choose a different name.',
+          },
     onError: () => ({
       kind: 'requestFailed',
       message: 'Unable to reach server to validate.',
