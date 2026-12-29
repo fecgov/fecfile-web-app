@@ -132,7 +132,7 @@ export class CreateSharedF3Component extends SignalFormComponent<SharedForm3Mode
       validateDate(schema.coverage.endDate);
       validateDateAfter(schema.coverage);
       validateDateOverlap(schema.coverage, `${environment.apiUrl}/reports/check-overlap/`, this.cookieService, {
-        excludeId: this.reportStore.report()?.id ?? undefined,
+        excludeIds: this.reportStore.report()?.id ?? undefined,
         mapResponseToErrors,
       });
     },

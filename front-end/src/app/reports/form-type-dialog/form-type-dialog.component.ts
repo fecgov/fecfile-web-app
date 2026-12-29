@@ -42,7 +42,7 @@ export class FormTypeDialogComponent {
 
   readonly dialogVisible = model(false);
 
-  readonly reportFormModel = signal<ReportFormData>({ type: '', f24Type: null, name: null });
+  readonly reportFormModel = signal<ReportFormData>({ type: '', f24Type: null, name: '' });
   readonly reportForm = form(this.reportFormModel, (schemaPath) => {
     apply(schemaPath, reportFormSchema(this.form24Service));
   });
@@ -77,9 +77,9 @@ export class FormTypeDialogComponent {
               committee_name: committee?.name,
             });
             const report = await this.form24Service.create(form24, ['report_type_24_48']);
-            this.router.navigateByUrl(`/reports/transactions/report/${report.id}/list`);
+            await this.router.navigateByUrl(`/reports/transactions/report/${report.id}/list`);
           } else {
-            this.router.navigateByUrl(`/reports/${type.toLowerCase()}/create`);
+            await this.router.navigateByUrl(`/reports/${type.toLowerCase()}/create`);
           }
         } catch {
           this.messageService.add({

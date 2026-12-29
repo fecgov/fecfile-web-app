@@ -1,24 +1,24 @@
-import { ElectionCycleService } from '../election-cycle.service';
-import { BreakpointStore, ScreenSize } from '../../../store/breakpoint.store';
+import { signal, WritableSignal } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MessageService } from 'primeng/api';
 import { CookieService } from 'ngx-cookie-service';
+
+import { ElectionCycleService } from '../election-cycle.service';
+import { BreakpointStore, ScreenSize } from '../../../store/breakpoint.store';
 import { ElectionCycle } from '../election-cycle.model';
-import { INITIAL_FORM_VALUE } from './election-cycle-form.config';
-import { signal, WritableSignal } from '@angular/core';
-import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ElectionCyclesListComponent } from './election-cycle-list.component';
 import { MessageWrapperService } from 'app/shared/services/message-wrapper.service';
+import { ElectionCyclesListComponent } from './election-cycle-list.component';
 
 describe('ElectionCyclesListComponent', () => {
   let component: ElectionCyclesListComponent;
   let fixture: ComponentFixture<ElectionCyclesListComponent>;
   let mockElectionCycleService: Partial<ElectionCycleService>;
-  const mockCookieService: Partial<CookieService> = { get: vi.fn().mockReturnValue('mock-cookie') };
+  let mockBreakpointStore: Partial<BreakpointStore>;
   let messageService: MessageWrapperService;
-  const mockBreakpointStore: Partial<Omit<BreakpointStore, 'screenSize'>> & Pick<BreakpointStore, 'screenSize'> = {
-    screenSize: signal<ScreenSize>('lg'),
-    getColumnWidths: vi.fn().mockImplementation((config) => config.lg || config.sm),
+
+  const mockCookieService: Partial<CookieService> = {
+    get: vi.fn().mockReturnValue('mock-cookie'),
   };
 
   const mockDataResponse = {
@@ -48,8 +48,13 @@ describe('ElectionCyclesListComponent', () => {
   beforeEach(async () => {
     mockElectionCycleService = {
       getTableData: vi.fn().mockResolvedValue(mockDataResponse),
-      create: vi.fn().mockResolvedValue({}),
-      update: vi.fn().mockResolvedValue({}),
+      multiSave: vi.fn().mockResolvedValue([]),
+      delete: vi.fn().mockResolvedValue(undefined),
+    };
+
+    mockBreakpointStore = {
+      screenSize: signal<ScreenSize>('lg'),
+      getColumnWidths: vi.fn().mockImplementation((config) => config.lg || config.sm),
     };
 
     await TestBed.configureTestingModule({
@@ -67,6 +72,7 @@ describe('ElectionCyclesListComponent', () => {
       .compileComponents();
 
     messageService = TestBed.inject(MessageWrapperService);
+
     fixture = TestBed.createComponent(ElectionCyclesListComponent);
     component = fixture.componentInstance;
 
@@ -74,21 +80,31 @@ describe('ElectionCyclesListComponent', () => {
     await fixture.whenStable();
   });
 
-  it('should create the component', () => {
-    expect(component).toBeTruthy();
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
   });
 
-  it('should hide actions for cycles associated with a Form 3', async () => {
-    await fixture.whenStable();
-    fixture.detectChanges();
+  describe('Initialization', () => {
+    it('should create the component', () => {
+      expect(component).toBeTruthy();
+    });
 
-    expect(component.items().map((cycle) => cycle.hasForm3)).toEqual([true, false]);
-    const actions = fixture.nativeElement.querySelectorAll('app-table-actions-button');
+    it('should load election cycles', () => {
+      expect(mockElectionCycleService.getTableData).toHaveBeenCalledWith({
+        page_size: 5,
+        page: 1,
+        ordering: '-election_year,-start_date',
+      });
+    });
 
-    expect(actions).toHaveLength(1);
+    it('should display the fetched election cycles', () => {
+      expect(component.items()).toEqual(mockDataResponse.results);
+      expect(component.totalItems()).toBe(2);
+    });
   });
 
-  describe('Initial State & Computing Values', () => {
+  describe('Pagination', () => {
     it('should compute initial pagination parameters correctly', () => {
       expect(component.params()).toEqual({
         page_size: 5,
@@ -108,137 +124,220 @@ describe('ElectionCyclesListComponent', () => {
       });
     });
 
+    it('should reset the first row when the page size changes', () => {
+      component.first.set(10);
+      component.rowsPerPage.set(10);
+
+      expect(component.first()).toBe(0);
+    });
+  });
+
+  describe('Columns', () => {
     it('should compute columns based on BreakpointStore', () => {
-      const cols = component.columns();
-      expect(cols).toHaveLength(6);
-      expect(cols[0].field).toBe('office');
-      expect(cols.find((col) => col.field === 'electionType')?.header).toBe('Cycle type');
+      const columns = component.columns();
+
+      expect(columns).toHaveLength(6);
+      expect(columns[0].field).toBe('office');
+      expect(columns.find((column) => column.field === 'electionType')?.header).toBe('Cycle type');
       expect(mockBreakpointStore.getColumnWidths).toHaveBeenCalled();
     });
 
-    it('should shorten header labels on small screen sizes', () => {
+    it('should shorten header labels on small screens', () => {
       (mockBreakpointStore.screenSize as WritableSignal<ScreenSize>).set('sm');
 
-      const cols = component.columns();
-      const typeCol = cols.find((c) => c.field === 'electionType');
-      const yearCol = cols.find((c) => c.field === 'electionYear');
+      const columns = component.columns();
 
-      expect(typeCol?.header).toBe('Type');
-      expect(yearCol?.header).toBe('Year');
+      expect(columns.find((column) => column.field === 'electionType')?.header).toBe('Type');
+      expect(columns.find((column) => column.field === 'electionYear')?.header).toBe('Year');
     });
   });
 
-  describe('Adding and Editing Draft Items', () => {
-    it('should add a new empty item and set row to editing mode', () => {
+  describe('Editing State', () => {
+    it('should initially have no items being edited', () => {
+      expect(component.isEditing()).toBe(false);
+      expect(component.existingIds()).toBe('');
+      expect(component.editingRowKeys()).toEqual({});
+    });
+
+    it('should add a new empty item and set its row to editing mode', () => {
       component.addItem();
 
-      expect(component.newItem()).not.toBeNull();
-      expect(component.newItem()?.id).toBe('initial');
-      expect(component.editingId()).toBe('initial');
+      const newItems = component.newItems();
+      const newItem = newItems[0];
+
+      expect(newItems).toHaveLength(1);
+      expect(newItem.id).toContain('temp');
+      expect(component.editingRowKeys()[newItem.id]).toBe(true);
       expect(component.isEditing()).toBe(true);
+      expect(component.existingIds()).toBe('');
     });
 
-    it('should prepend the new draft item to the items array', () => {
+    it('should prepend new draft items to the fetched items', () => {
       component.addItem();
-      const currentItems = component.items();
 
-      expect(currentItems).toHaveLength(3);
-      expect(currentItems[0].id).toBe('initial');
+      expect(component.items()).toHaveLength(3);
+      expect(component.items()[0].id).toContain('temp');
     });
 
-    it('should populate form when row editing is initiated', () => {
+    it('should populate the form when editing an existing cycle', () => {
       const existingCycle = mockDataResponse.results[0];
 
-      component['editItem'](existingCycle);
+      component.editItem(existingCycle);
 
-      expect(component.editingId()).toBe('1');
-      expect(component.form().value()).toEqual({
-        office: 'House',
-        electionType: 'General',
-        electionYear: 2024,
-        coverage: existingCycle.coverage,
-      });
+      expect(component.existingIds()).toBe('1');
+      expect(component.editingRowKeys()).toEqual({ '1': true });
+      expect(component.form().value()).toEqual(
+        expect.arrayContaining([
+          {
+            id: '1',
+            office: 'House',
+            electionType: 'General',
+            electionYear: 2024,
+            coverage: existingCycle.coverage,
+          },
+        ]),
+      );
     });
 
-    it('should clear editing state and reset form on cancelEdit', () => {
+    it('should exclude temporary IDs from existingIds', () => {
       component.addItem();
-      expect(component.isEditing()).toBe(true);
+      component.editItem(mockDataResponse.results[0]);
 
-      component.cancelEdit();
+      expect(component.existingIds()).toBe('1');
+    });
 
-      expect(component.newItem()).toBeNull();
-      expect(component.editingId()).toBeNull();
+    it('should return the correct form index for an item', () => {
+      component.addItem();
+      component.editItem(mockDataResponse.results[0]);
+
+      expect(component.getFormIndex('1')).toBe(1);
+      expect(component.getFormIndex('missing')).toBe(-1);
+    });
+
+    it('should clear editing state and reset the form', () => {
+      component.addItem();
+      component.editItem(mockDataResponse.results[0]);
+
+      component.resetForm();
+
+      expect(component.newItems()).toHaveLength(0);
+      expect(component.existingIds()).toBe('');
+      expect(component.editingRowKeys()).toEqual({});
       expect(component.isEditing()).toBe(false);
-      expect(component.model()).toEqual(INITIAL_FORM_VALUE);
+      expect(component.model()).toEqual([]);
+      expect(component.form().value()).toEqual([]);
     });
   });
 
-  describe('Create Operations', () => {
-    beforeEach(() => {
-      component.model.set({
-        office: 'Senate',
-        electionType: 'General',
-        electionYear: 2026,
-        coverage: {
-          startDate: new Date('2025-01-01'),
-          endDate: new Date('2026-11-03'),
-        },
-      });
-    });
+  describe('Save Operations', () => {
+    it('should save new cycles and display a success notification', async () => {
+      component.addItem();
 
-    it('should call service.create and trigger a success notification on successful save', async () => {
       const reloadSpy = vi.spyOn(component.electionCycleData, 'reload');
       const successSpy = vi.spyOn(messageService, 'success');
 
-      await component['create']();
+      await component['handleFormSubmit']();
 
-      expect(mockElectionCycleService.create).toHaveBeenCalled();
-      expect(component.newItem()).toBeNull();
-      expect(reloadSpy).toHaveBeenCalled();
-      expect(successSpy).toHaveBeenCalled();
+      expect(mockElectionCycleService.multiSave).toHaveBeenCalledOnce();
+      expect(reloadSpy).toHaveBeenCalledOnce();
+      expect(successSpy).toHaveBeenCalledWith('New election cycle added');
+      expect(component.model()).toEqual([]);
+      expect(component.newItems()).toEqual([]);
     });
 
-    it('should display error message when service.create fails', async () => {
-      vi.spyOn(console, 'log').mockImplementation(() => {});
-      vi.mocked(mockElectionCycleService.create!).mockRejectedValueOnce(new Error('Network Error'));
+    it('should save multiple new cycles and use the plural success message', async () => {
+      component.addItem();
+      component.addItem();
+
+      const successSpy = vi.spyOn(messageService, 'success');
+
+      await component['handleFormSubmit']();
+
+      expect(mockElectionCycleService.multiSave).toHaveBeenCalledOnce();
+      expect(successSpy).toHaveBeenCalledWith('New election cycles added');
+    });
+
+    it('should save edited cycles and display a success notification', async () => {
+      component.editItem(mockDataResponse.results[0]);
+
+      const successSpy = vi.spyOn(messageService, 'success');
+
+      await component['handleFormSubmit']();
+
+      expect(mockElectionCycleService.multiSave).toHaveBeenCalledOnce();
+      expect(successSpy).toHaveBeenCalledWith('Election cycle updated');
+    });
+
+    it('should use the plural success message when updating multiple cycles', async () => {
+      component.editItem(mockDataResponse.results[0]);
+      component.editItem(mockDataResponse.results[1]);
+
+      const successSpy = vi.spyOn(messageService, 'success');
+
+      await component['handleFormSubmit']();
+
+      expect(successSpy).toHaveBeenCalledWith('Election cycles updated');
+    });
+
+    it('should display separate success notifications when creating and updating cycles', async () => {
+      component.addItem();
+      component.editItem(mockDataResponse.results[0]);
+
+      const successSpy = vi.spyOn(messageService, 'success');
+
+      await component['handleFormSubmit']();
+
+      expect(successSpy).toHaveBeenCalledTimes(2);
+      expect(successSpy).toHaveBeenNthCalledWith(1, 'New election cycle added');
+      expect(successSpy).toHaveBeenNthCalledWith(2, 'Election cycle updated');
+    });
+
+    it('should display an error notification when saving fails', async () => {
+      component.addItem();
+
+      vi.mocked(mockElectionCycleService.multiSave!).mockRejectedValueOnce(new Error('Network Error'));
+
       const errorSpy = vi.spyOn(messageService, 'error');
-      await component['create']();
-      expect(errorSpy).toHaveBeenCalled();
+
+      await component['handleFormSubmit']();
+
+      expect(errorSpy).toHaveBeenCalledWith('There was an error saving your election cycle');
+    });
+
+    it('should use the plural error message when saving multiple cycles fails', async () => {
+      component.addItem();
+      component.addItem();
+
+      vi.mocked(mockElectionCycleService.multiSave!).mockRejectedValueOnce(new Error('Network Error'));
+
+      const errorSpy = vi.spyOn(messageService, 'error');
+
+      await component['handleFormSubmit']();
+
+      expect(errorSpy).toHaveBeenCalledWith('There was an error saving your election cycles');
     });
   });
 
-  describe('Update Operations', () => {
-    beforeEach(() => {
-      component.editingId.set('123');
-      component.model.set({
-        office: 'Senate',
-        electionType: 'General',
-        electionYear: 2026,
-        coverage: {
-          startDate: new Date('2025-01-01'),
-          endDate: new Date('2026-11-03'),
-        },
-      });
-    });
-
-    it('should call service.update and trigger a success notification on successful save', async () => {
+  describe('Delete Operations', () => {
+    it('should delete a cycle, reload the data, and display a success notification', async () => {
       const reloadSpy = vi.spyOn(component.electionCycleData, 'reload');
       const successSpy = vi.spyOn(messageService, 'success');
 
-      await component['update']();
+      await component.deleteItem(mockDataResponse.results[1]);
 
-      expect(mockElectionCycleService.update).toHaveBeenCalled();
-      expect(component.newItem()).toBeNull();
-      expect(reloadSpy).toHaveBeenCalled();
-      expect(successSpy).toHaveBeenCalled();
+      expect(mockElectionCycleService.delete).toHaveBeenCalledWith(mockDataResponse.results[1]);
+      expect(reloadSpy).toHaveBeenCalledOnce();
+      expect(successSpy).toHaveBeenCalledWith('Election cycle deleted');
     });
 
-    it('should display error message when service.update fails', async () => {
-      vi.spyOn(console, 'log').mockImplementation(() => {});
-      vi.mocked(mockElectionCycleService.update!).mockRejectedValueOnce(new Error('Network Error'));
+    it('should display an error notification when deletion fails', async () => {
+      vi.mocked(mockElectionCycleService.delete!).mockRejectedValueOnce(new Error('Network Error'));
+
       const errorSpy = vi.spyOn(messageService, 'error');
-      await component['update']();
-      expect(errorSpy).toHaveBeenCalled();
+
+      await component.deleteItem(mockDataResponse.results[1]);
+
+      expect(errorSpy).toHaveBeenCalledWith('There was an error deleting your new election cycle');
     });
   });
 });

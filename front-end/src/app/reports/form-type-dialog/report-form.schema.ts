@@ -10,6 +10,7 @@ import {
   required,
   hidden,
   schema,
+  maxLength,
 } from '@angular/forms/signals';
 import { ReportTypes } from 'app/shared/models';
 import { Type24_48 } from 'app/shared/models/reports/form-24.model';
@@ -21,7 +22,7 @@ import { from } from 'rxjs';
 export interface ReportFormData {
   type: ReportTypes | '';
   f24Type: Type24_48 | null;
-  name: string | null;
+  name: string;
 }
 
 export const reportFormSchema = (form24Service: Form24Service, excludeReportIds?: string) =>
@@ -44,6 +45,7 @@ export const reportFormSchema = (form24Service: Form24Service, excludeReportIds?
       message: requiredMessage,
       when: ({ valueOf }) => hasName(valueOf(schemaPath.type)),
     });
+    maxLength(schemaPath.name, 40, { message: 'This field cannot contain more than 40 alphanumeric characters.' });
 
     debounce(schemaPath.name, 500);
     metadata(schemaPath.name, PLACEHOLDER, () => 'Provide a custom report name');

@@ -1,9 +1,9 @@
 import { inject, Injectable } from '@angular/core';
 import { Coverage, ElectionCycle } from './election-cycle.model';
 import { TableListService } from 'app/shared/interfaces/table-list-service.interface';
-import { ListRestResponse } from 'app/shared/models';
 import { ApiService } from 'app/shared/services/api.service';
 import { DateUtils } from 'app/shared/utils/date.utils';
+import type { ListRestResponse } from 'app/shared/models/rest-api.model';
 
 export interface ElectionCycleCoverageLookupResponse {
   needsCycle: boolean;
@@ -40,16 +40,10 @@ export class ElectionCycleService implements TableListService<ElectionCycle> {
     return this.apiService.delete<null>(`${this.endpoint}${item.id}/`);
   }
 
-  async create(cycle: ElectionCycle): Promise<ElectionCycle> {
-    const payload = cycle.toJson();
-    const response = await this.apiService.post<Record<string, string>>(this.endpoint, payload);
-    return ElectionCycle.fromJson(response);
-  }
-
-  async update(cycle: ElectionCycle): Promise<ElectionCycle> {
-    const payload = cycle.toJson();
-    const response = await this.apiService.put<Record<string, string>>(`${this.endpoint}${cycle.id}/`, payload);
-    return ElectionCycle.fromJson(response);
+  async multiSave(cycles: ElectionCycle[]): Promise<ElectionCycle[]> {
+    const payload = cycles.map((cycle) => cycle.toJson());
+    const response = await this.apiService.post<Record<string, string>[]>(`${this.endpoint}multi-save/`, payload);
+    return response.map((r: Record<string, string>) => ElectionCycle.fromJson(r));
   }
 
   async findByCoverage(coverage: Coverage): Promise<ElectionCycleCoverageLookupResponse> {

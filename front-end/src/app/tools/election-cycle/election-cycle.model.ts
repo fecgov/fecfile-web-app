@@ -64,6 +64,6 @@ export class ElectionCycle extends BaseModel {
   // Creates empty ElectionCycle with dummy id in order to work with PrimeNG's
   // table row edit. It uses the ID as a row key to determine what row is being edited
   static createEmpty(): ElectionCycle {
-    return new ElectionCycle({ id: 'initial' });
+    return new ElectionCycle({ id: `temp-${crypto.randomUUID()}` });
   }
 }

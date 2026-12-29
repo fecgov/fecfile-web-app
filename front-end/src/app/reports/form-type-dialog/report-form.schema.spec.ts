@@ -35,7 +35,7 @@ describe('reportFormSchema', () => {
     const { reportForm } = createForm({
       type: '',
       f24Type: null,
-      name: null,
+      name: '',
     });
 
     expect(reportForm.type().invalid()).toBe(true);
@@ -46,7 +46,7 @@ describe('reportFormSchema', () => {
     const { reportForm } = createForm({
       type: ReportTypes.F3,
       f24Type: null,
-      name: null,
+      name: '',
     });
 
     expect(reportForm.f24Type().hidden()).toBe(true);
@@ -60,7 +60,7 @@ describe('reportFormSchema', () => {
     const { reportForm } = createForm({
       type: ReportTypes.F24,
       f24Type: null,
-      name: null,
+      name: '',
     });
 
     expect(reportForm.f24Type().hidden()).toBe(false);
@@ -78,7 +78,7 @@ describe('reportFormSchema', () => {
     const { reportForm } = createForm({
       type: ReportTypes.F6,
       f24Type: null,
-      name: null,
+      name: '',
     });
 
     expect(reportForm.f24Type().hidden()).toBe(true);
