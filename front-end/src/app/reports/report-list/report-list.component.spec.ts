@@ -2,7 +2,9 @@
 
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { Component, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ScannedActionsSubject } from '@ngrx/store';
 import { provideMockStore } from '@ngrx/store/testing';
 import { ApiService } from 'app/shared/services/api.service';
 import { testMockStore } from 'app/shared/utils/unit-test.utils';
@@ -11,8 +13,6 @@ import { Dialog, DialogModule } from 'primeng/dialog';
 import { ToolbarModule } from 'primeng/toolbar';
 import { FormTypeDialogComponent } from '../form-type-dialog/form-type-dialog.component';
 import { ReportListComponent } from './report-list.component';
-import { ScannedActionsSubject } from '@ngrx/store';
-import { Component, viewChild } from '@angular/core';
 
 @Component({
   imports: [ReportListComponent],
@@ -71,6 +71,8 @@ describe('ReportListComponent (with HostComponent)', () => {
     host.component().form1mList()?.totalItems.set(0);
     host.component().form24List()?.loading.set(false);
     host.component().form24List()?.totalItems.set(0);
+    host.component().form6List()?.loading.set(false);
+    host.component().form6List()?.totalItems.set(0);
 
     fixture.detectChanges();
 
@@ -86,6 +88,7 @@ describe('ReportListComponent (with HostComponent)', () => {
     vi.spyOn(component, 'form99List' as any).mockReturnValue(mockIdleList);
     vi.spyOn(component, 'form1mList' as any).mockReturnValue(mockIdleList);
     vi.spyOn(component, 'form24List' as any).mockReturnValue(mockIdleList);
+    vi.spyOn(component, 'form6List' as any).mockReturnValue(mockIdleList);
 
     expect(component.showEmptyState()).toBe(false);
   });
@@ -99,6 +102,7 @@ describe('ReportListComponent (with HostComponent)', () => {
     vi.spyOn(component, 'form99List' as any).mockReturnValue(mockEmpty);
     vi.spyOn(component, 'form1mList' as any).mockReturnValue(mockEmpty);
     vi.spyOn(component, 'form24List' as any).mockReturnValue(mockEmpty);
+    vi.spyOn(component, 'form6List' as any).mockReturnValue(mockEmpty);
 
     expect(component.showEmptyState()).toBe(false);
   });

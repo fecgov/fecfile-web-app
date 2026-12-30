@@ -22,21 +22,25 @@
       }
     </ng-template>
   </p-toolbar>
-  @if (!isForm24()) {
+  @if (isForm3Group()) {
     <app-transaction-receipts (reloadTables)="refreshTables()" />
   }
-
-  <app-transaction-disbursements
-    (requestReportSelection)="
-      openSecondaryReportSelectionDialog($event.transaction, $event.formType, $event.createMethod)
-    "
-    (reloadTables)="refreshTables()"
-  />
-  @if (!isForm24()) {
+  @if (isForm3Group() || isForm24()) {
+    <app-transaction-disbursements
+      (requestReportSelection)="
+        openSecondaryReportSelectionDialog($event.transaction, $event.formType, $event.createMethod)
+      "
+      (reloadTables)="refreshTables()"
+    />
+  }
+  @if (isForm3Group()) {
     <app-transaction-loans-and-debts (reloadTables)="refreshTables()" />
   }
+  @if (isForm6()) {
+    <app-transaction-contributions-and-loan-receipts (reloadTables)="refreshTables()" />
+  }
 </div>
-@if (!isForm24()) {
+@if (isForm3Group()) {
   <app-select-report-dialog />
 }
 <app-secondary-report-selection-dialog

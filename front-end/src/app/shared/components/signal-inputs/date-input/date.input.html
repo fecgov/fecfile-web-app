@@ -1,7 +1,7 @@
 <app-label [label]="label()" [inputId]="inputId()" [optional]="optional()" [labelStyleClass]="labelStyleClass()" />
 <p-datepicker
   #datepicker
-  [invalid]="touched() && invalid()"
+  [invalid]="(touched() || value() !== null) && invalid()"
   [attr.data-cy]="inputId()"
   [inputId]="inputId()"
   [showOnFocus]="false"
@@ -89,6 +89,6 @@
     ></div>
   </ng-template>
 </p-datepicker>
-@if (touched() && invalid()) {
+@if ((touched() || value() !== null) && invalid()) {
 <small class="p-error" role="alert">{{ errors()[0].message }}</small>
 }
