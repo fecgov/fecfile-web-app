@@ -1,15 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { inputBinding, signal } from '@angular/core';
 import { form, FieldTree } from '@angular/forms/signals';
-import { CandidateOfficeFormComponent } from './candidate-office-form.component';
+import {
+  buildCandidateSchema,
+  CandidateOfficeFormComponent,
+  CandidateOfficeModel,
+} from './candidate-office-form.component';
 import { CandidateOfficeTypes, CandidateOfficeTypeLabels } from 'app/shared/models';
 import { LabelUtils } from 'app/shared/utils/label.utils';
-
-interface CandidateOfficeModel {
-  candidate_office: CandidateOfficeTypes | null;
-  candidate_state: string | null;
-  candidate_district: string | null;
-}
 
 describe('CandidateOfficeFormComponent', () => {
   let fixture: ComponentFixture<CandidateOfficeFormComponent>;
@@ -60,6 +58,30 @@ describe('CandidateOfficeFormComponent', () => {
         LabelUtils.getPrimeOptions(LabelUtils.getStateCodeLabelsWithoutMilitary()),
       );
     });
+  });
+
+  it('disables populated inherited fields only on the child field tree', () => {
+    const options = {
+      defaultOffice: () => undefined,
+      presidentialScheduleE: () => false,
+    };
+    const parentFields = TestBed.runInInjectionContext(() => form(model, buildCandidateSchema(options)));
+    const childFields = TestBed.runInInjectionContext(() =>
+      form(
+        model,
+        buildCandidateSchema({
+          ...options,
+          inheritedFields: () => ['candidate_office', 'candidate_state', 'candidate_district'],
+        }),
+      ),
+    );
+
+    expect(parentFields.candidate_office().disabled()).toBe(false);
+    expect(parentFields.candidate_state().disabled()).toBe(false);
+    expect(parentFields.candidate_district().disabled()).toBe(false);
+    expect(childFields.candidate_office().disabled()).toBe(true);
+    expect(childFields.candidate_state().disabled()).toBe(true);
+    expect(childFields.candidate_district().disabled()).toBe(true);
   });
 
   describe('districtOptions', () => {

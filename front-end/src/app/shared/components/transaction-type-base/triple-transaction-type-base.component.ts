@@ -137,12 +137,12 @@ export abstract class TripleTransactionTypeBaseComponent
    */
   protected override updateContactData() {
     if (this.transaction && this.childTransaction && this.childTransaction_2) {
-      TransactionContactUtils.updateContactsWithForm(this.transaction, this.templateMap, this.form);
-      TransactionContactUtils.updateContactsWithForm(this.childTransaction, this.childTemplateMap, this.childForm);
+      super.updateContactData();
       TransactionContactUtils.updateContactsWithForm(
         this.childTransaction_2,
         this.childTemplateMap_2,
         this.childForm_2,
+        this.candidateOfficeModel(),
       );
     } else {
       this.store.dispatch(singleClickEnableAction());

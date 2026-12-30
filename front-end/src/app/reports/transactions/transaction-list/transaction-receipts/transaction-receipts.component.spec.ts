@@ -4,7 +4,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Store } from '@ngrx/store';
-import { provideMockStore } from '@ngrx/store/testing';
+import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { getTestIndividualReceipt, testMockStore } from 'app/shared/utils/unit-test.utils';
 import { Form3X } from 'app/shared/models/reports/form-3x.model';
 import { Confirmation, ConfirmationService, MessageService } from 'primeng/api';
@@ -23,6 +23,9 @@ import { selectActiveReport } from 'app/store/active-report.selectors';
 import { ReattRedesStore } from 'app/shared/utils/reatt-redes/reatt-redes.store';
 import { Form3XService } from 'app/shared/services/form-3x.service';
 import { Form3Service } from 'app/shared/services/form-3.service';
+import { Form3 } from 'app/shared/models/reports/form-3.model';
+import { IN_KIND_CONTRIBUTION_FROM_CANDIDATE } from 'app/shared/models/transaction-types/IN_KIND_CONTRIBUTION_FROM_CANDIDATE.model';
+import { CONTRIBUTION_FROM_CANDIDATE } from 'app/shared/models/transaction-types/CONTRIBUTION_FROM_CANDIDATE.model';
 
 describe('TransactionReceiptsComponent', () => {
   let fixture: ComponentFixture<TransactionReceiptsComponent>;
@@ -223,6 +226,29 @@ describe('TransactionReceiptsComponent', () => {
     expect(redesignateAction?.isAvailable(transaction)).toBe(false);
     component.report().report_type = ReportTypes.F3;
     expect(redesignateAction?.isAvailable(transaction)).toBe(true);
+  });
+
+  it('does not offer redesignation for an in-kind contribution from a candidate', () => {
+    const store = TestBed.inject(Store) as MockStore;
+    store.overrideSelector(
+      selectActiveReport,
+      Form3.fromJSON({ id: 'f3-test', report_type: ReportTypes.F3, form_type: ReportTypes.F3 }),
+    );
+    store.refreshState();
+
+    const redesignateAction = component.rowActions.find((ra) => ra.label === 'Redesignate');
+    const inKindRecord = {
+      transaction_type_identifier: ScheduleATransactionTypes.IN_KIND_CONTRIBUTION_FROM_CANDIDATE,
+      transactionType: new IN_KIND_CONTRIBUTION_FROM_CANDIDATE(),
+    } as unknown as TransactionListRecord;
+    const cashRecord = {
+      ...inKindRecord,
+      transaction_type_identifier: ScheduleATransactionTypes.CONTRIBUTION_FROM_CANDIDATE,
+      transactionType: new CONTRIBUTION_FROM_CANDIDATE(),
+    } as unknown as TransactionListRecord;
+
+    expect(redesignateAction?.isAvailable(inKindRecord)).toBe(false);
+    expect(redesignateAction?.isAvailable(cashRecord)).toBe(true);
   });
 
   it('test canClone', () => {
