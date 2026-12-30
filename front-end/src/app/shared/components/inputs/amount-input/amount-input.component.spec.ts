@@ -139,6 +139,13 @@ describe('AmountInputComponent', () => {
       component.onInputAmount();
       expect(updateInputMethodTrue).toHaveBeenCalled();
     });
+    it('should negate the full grouped amount, not stop at the thousands comma', () => {
+      const input = component.amountInput();
+      input.input.nativeElement.value = '$1,234';
+      const spy = vi.spyOn(input, 'updateInput');
+      component.onInputAmount();
+      expect(spy).toHaveBeenCalledWith(-1234, undefined, 'insert', undefined);
+    });
   });
 
   describe('loan repayment', () => {
