@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { selectActiveReport } from 'app/store/active-report.selectors';
 import { isForm3Group, Report, ReportTypes } from 'app/shared/models/reports/report.model';
+import { TransactionContributionsAndLoanReceiptsComponent } from './transaction-contributions-and-loan-receipts/transaction-contributions-and-loan-receipts.component';
 import { TransactionReceiptsComponent } from './transaction-receipts/transaction-receipts.component';
 import { TransactionDisbursementsComponent } from './transaction-disbursements/transaction-disbursements.component';
 import { TransactionLoansAndDebtsComponent } from './transaction-loans-and-debts/transaction-loans-and-debts.component';
@@ -23,6 +24,7 @@ import { TransactionListRecord } from 'app/shared/models/transaction-list-record
     PrimeTemplate,
     TableActionsButtonComponent,
     TransactionReceiptsComponent,
+    TransactionContributionsAndLoanReceiptsComponent,
     TransactionDisbursementsComponent,
     TransactionLoansAndDebtsComponent,
     SelectReportDialogComponent,
@@ -77,11 +79,14 @@ export class TransactionListComponent {
   ];
   transaction?: TransactionListRecord;
 
+  readonly contributionsAndLoanReceipts = viewChild.required(TransactionContributionsAndLoanReceiptsComponent);
   readonly receipts = viewChild.required(TransactionReceiptsComponent);
   readonly disbursements = viewChild.required(TransactionDisbursementsComponent);
   readonly loans = viewChild.required(TransactionLoansAndDebtsComponent);
 
+  readonly isForm6 = computed(() => this.report().report_type === ReportTypes.F6);
   readonly isForm24 = computed(() => this.report().report_type === ReportTypes.F24);
+  readonly isForm3Group = computed(() => isForm3Group(this.report().report_type));
 
   async createTransactions(transactionCategory: string, report: Report): Promise<void> {
     await this.router.navigateByUrl(`/reports/transactions/report/${report?.id}/select/${transactionCategory}`);
@@ -107,6 +112,8 @@ export class TransactionListComponent {
   }
 
   refreshTables() {
+    if (this.isForm6()) return Promise.all([this.contributionsAndLoanReceipts().refreshTable()]);
+    if (this.isForm24()) return Promise.all([this.disbursements().refreshTable()]);
     return Promise.all([
       this.receipts().refreshTable(),
       this.disbursements().refreshTable(),

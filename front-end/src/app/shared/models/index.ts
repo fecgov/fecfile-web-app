@@ -9,6 +9,7 @@ export * from './reports/form-3.model';
 export * from './reports/form-1m.model';
 export * from './reports/form-24.model';
 export * from './reports/form-3x.model';
+export * from './reports/form-6.model';
 export * from './reports/form-99.model';
 export * from './memo-text.model';
 export * from './reports/report.model';

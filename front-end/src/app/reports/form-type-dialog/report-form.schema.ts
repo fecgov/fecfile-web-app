@@ -1,20 +1,21 @@
 import { Signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import {
-  SchemaPathTree,
-  PathKind,
-  validateAsync,
   ChildFieldContext,
-  metadata,
   debounce,
-  required,
   hidden,
-  schema,
   maxLength,
+  metadata,
+  PathKind,
+  required,
+  schema,
+  SchemaPathTree,
+  validateAsync,
 } from '@angular/forms/signals';
 import { ReportTypes } from 'app/shared/models';
 import { Type24_48 } from 'app/shared/models/reports/form-24.model';
 import { Form24Service } from 'app/shared/services/form-24.service';
+import { Form6Service } from 'app/shared/services/form-6.service';
 import { ValidationCheckResponse } from 'app/shared/services/report.service';
 import { PLACEHOLDER, requiredMessage } from 'app/shared/utils/signal-schema.utils';
 import { from } from 'rxjs';
@@ -25,7 +26,7 @@ export interface ReportFormData {
   name: string;
 }
 
-export const reportFormSchema = (form24Service: Form24Service, excludeReportIds?: string) =>
+export const reportFormSchema = (form24Service: Form24Service, form6Service: Form6Service, excludeReportIds?: string) =>
   schema<ReportFormData>((schemaPath) => {
     required(schemaPath.type, { message: requiredMessage });
 
@@ -49,7 +50,7 @@ export const reportFormSchema = (form24Service: Form24Service, excludeReportIds?
 
     debounce(schemaPath.name, 500);
     metadata(schemaPath.name, PLACEHOLDER, () => 'Provide a custom report name');
-    validateName(schemaPath, form24Service, excludeReportIds);
+    validateName(schemaPath, form24Service, form6Service, excludeReportIds);
   });
 
 export const buildF24Name = (type: Type24_48, name: string) => `${type}-Hour: ${name}`;
@@ -60,13 +61,15 @@ const hasName = (type: ReportTypes | '') => requiresName.has(type);
 const validateName = (
   schemaPath: SchemaPathTree<ReportFormData, PathKind.Root>,
   form24Service: Form24Service,
+  form6Service: Form6Service,
   excludeReportIds?: string,
 ) => {
   const nameValidationCheck = (name: string, type: ReportTypes | ''): Promise<ValidationCheckResponse> => {
     if (type === ReportTypes.F24) {
       return form24Service.nameValidationCheck(name, excludeReportIds);
+    } else if (type === ReportTypes.F6) {
+      return form6Service.nameValidationCheck(`Form 6: ${name}`, excludeReportIds);
     } else {
-      // TODO implement Form 6 name validation check
       return Promise.resolve({ valid: true });
     }
   };

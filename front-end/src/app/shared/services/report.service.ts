@@ -3,6 +3,7 @@ import { Store } from '@ngrx/store';
 import { VersionData } from 'app/reports/shared/update-version-number/version-data';
 import { setActiveReportAction } from 'app/store/active-report.actions';
 import { TableListService } from '../interfaces/table-list-service.interface';
+import { Form6 } from '../models';
 import { CommitteeAccount } from '../models/committee-account.model';
 import { Form1M } from '../models/reports/form-1m.model';
 import { Form24 } from '../models/reports/form-24.model';
@@ -24,6 +25,7 @@ export function getReportFromJSON<T extends Report>(json: any): T {
   if (json.report_type === ReportTypes.F1M) return Form1M.fromJSON(json) as unknown as T;
   if (json.report_type === ReportTypes.F3X) return Form3X.fromJSON(json) as unknown as T;
   if (json.report_type === ReportTypes.F24) return Form24.fromJSON(json) as unknown as T;
+  if (json.report_type === ReportTypes.F6) return Form6.fromJSON(json) as unknown as T;
   if (json.report_type === ReportTypes.F99) return Form99.fromJSON(json) as unknown as T;
   throw new Error('FECfile+: Cannot get report from JSON');
 }
