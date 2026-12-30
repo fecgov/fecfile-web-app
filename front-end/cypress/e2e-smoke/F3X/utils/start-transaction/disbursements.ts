@@ -60,6 +60,22 @@ class Other {
 }
 
 class Refunds {
+  static RefundOfReceiptFromUnregisteredOrganization() {
+    PageUtils.clickLink('Refund of Receipt from Unregistered Organization');
+  }
+
+  static RefundOfReceiptFromUnregisteredOrganizationVoid() {
+    PageUtils.clickLink('Refund of Receipt from Unregistered Organization - Void');
+  }
+
+  static RefundOfTribalContribution() {
+    PageUtils.clickLink('Refund of Tribal Contribution');
+  }
+
+  static RefundOfTribalContributionVoid() {
+    PageUtils.clickLink('Refund of Tribal Contribution - Void');
+  }
+
   static RefundOfPacContribution() {
     PageUtils.clickLink('Refund of PAC Contribution');
   }

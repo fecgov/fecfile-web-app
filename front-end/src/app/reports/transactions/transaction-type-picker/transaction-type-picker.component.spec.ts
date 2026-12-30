@@ -83,10 +83,22 @@ describe('TransactionTypePickerComponent', () => {
       expect(groups[0]).toBe(Disbursement[0]);
 
       const refundTypes = component.transactionTypes().get(Disbursement[3]);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION_VOID);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION_VOID);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID);
+      expect(
+        component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION),
+      ).toBe(false);
+      expect(
+        component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION_VOID),
+      ).toBe(false);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION)).toBe(false);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION_VOID)).toBe(false);
       expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION)).toBe(false);
       expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID)).toBe(false);
       expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION)).toBe(false);
@@ -191,23 +203,39 @@ describe('TransactionTypePickerComponent', () => {
       expect(registeredFilerTypes?.length).toBe(4);
 
       const refundTypes = transTypes.get(Disbursement[3]);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION_VOID);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION_VOID);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID);
+      expect(
+        component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION),
+      ).toBe(false);
+      expect(
+        component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION_VOID),
+      ).toBe(false);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION)).toBe(false);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION_VOID)).toBe(false);
       expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION)).toBe(false);
       expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID)).toBe(false);
       expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION)).toBe(false);
       expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID)).toBe(false);
     });
 
-    it('should show Form 3 PAC and Party refunds regardless of PAC/PTY committee type', () => {
+    it('should show Form 3 Unregistered Organization and Tribal refunds regardless of PAC/PTY committee type', () => {
       const committeeStore = TestBed.inject(CommitteeStore);
       committeeStore.setCommittee(testPAC());
       routeParams$.next({ category: 'disbursement' });
       fixture.detectChanges();
 
       const refundTypes = component.transactionTypes().get(Disbursement[3]);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION_VOID);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION_VOID);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION);
