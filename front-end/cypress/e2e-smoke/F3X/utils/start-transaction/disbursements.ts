@@ -75,4 +75,20 @@ class Refunds {
   static RefundOfTribalContributionVoid() {
     PageUtils.clickLink('Refund of Tribal Contribution - Void');
   }
+
+  static RefundOfPacContribution() {
+    PageUtils.clickLink('Refund of PAC Contribution');
+  }
+
+  static RefundOfPacContributionVoid() {
+    PageUtils.clickLink('Refund of PAC Contribution - Void');
+  }
+
+  static RefundOfPartyContribution() {
+    PageUtils.clickLink('Refund of Party Contribution');
+  }
+
+  static RefundOfPartyContributionVoid() {
+    PageUtils.clickLink('Refund of Party Contribution - Void');
+  }
 }

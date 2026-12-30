@@ -87,6 +87,10 @@ describe('TransactionTypePickerComponent', () => {
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION_VOID);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION_VOID);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID);
       expect(
         component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION),
       ).toBe(false);
@@ -95,6 +99,10 @@ describe('TransactionTypePickerComponent', () => {
       ).toBe(false);
       expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION)).toBe(false);
       expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION_VOID)).toBe(false);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION)).toBe(false);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID)).toBe(false);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION)).toBe(false);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID)).toBe(false);
     });
 
     it('should change for loans and debts category', () => {
@@ -199,6 +207,10 @@ describe('TransactionTypePickerComponent', () => {
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION_VOID);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION_VOID);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID);
       expect(
         component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION),
       ).toBe(false);
@@ -207,6 +219,10 @@ describe('TransactionTypePickerComponent', () => {
       ).toBe(false);
       expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION)).toBe(false);
       expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION_VOID)).toBe(false);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION)).toBe(false);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID)).toBe(false);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION)).toBe(false);
+      expect(component.isTransactionDisabled(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID)).toBe(false);
     });
 
     it('should show Form 3 Unregistered Organization and Tribal refunds regardless of PAC/PTY committee type', () => {
@@ -220,6 +236,20 @@ describe('TransactionTypePickerComponent', () => {
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION_VOID);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION);
       expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_TRIBAL_CONTRIBUTION_VOID);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PAC_CONTRIBUTION_VOID);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION);
+      expect(refundTypes).toContain(ScheduleBTransactionTypes.REFUND_PARTY_CONTRIBUTION_VOID);
+    });
+
+    it('offers in-kind contributions from candidates on Form 3', () => {
+      routeParams$.next({ category: 'receipt' });
+
+      const individualFilerTypes = component.transactionTypes().get(Receipt[0]) ?? [];
+      expect(individualFilerTypes).toContain(ScheduleATransactionTypes.IN_KIND_CONTRIBUTION_FROM_CANDIDATE);
+      expect(component.transactionTypes().get(Receipt[1]) ?? []).not.toContain(
+        ScheduleATransactionTypes.IN_KIND_CONTRIBUTION_FROM_CANDIDATE,
+      );
     });
   });
 });
