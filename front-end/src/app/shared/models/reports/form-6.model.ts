@@ -38,7 +38,13 @@ export class Form6 extends Report {
   }
 
   getMenuItems(sidebarSection: ReportSidebarSection, isEditable: boolean): MenuItem[] {
-    const transactionItems: MenuItem[] = [];
+    const transactionItems: MenuItem[] = [
+      MenuInfo.manageTransactions(this),
+      {
+        label: 'Add a contribution or loan receipt',
+        routerLink: `/reports/f6/report/${this.id}/transactions/select/contributions-or-loans`,
+      },
+    ];
 
     const menuItems = [
       MenuInfo.enterTransaction(sidebarSection, isEditable, transactionItems),
