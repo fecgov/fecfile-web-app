@@ -4,17 +4,19 @@ import { form } from '@angular/forms/signals';
 import { ReportTypes } from 'app/shared/models';
 import { Type24_48 } from 'app/shared/models/reports/form-24.model';
 import { Form24Service } from 'app/shared/services/form-24.service';
-import { ReportFormData, reportFormSchema, buildF24Name } from './report-form.schema';
+import { Form6Service } from 'app/shared/services/form-6.service';
+import { buildF24Name, ReportFormData, reportFormSchema } from './report-form.schema';
 
 describe('reportFormSchema', () => {
   let form24Service: Form24Service;
+  let form6Service: Form6Service;
   let nameValidationCheck: ReturnType<typeof vi.fn>;
 
   const createForm = (model: ReportFormData, excludeReportIds?: string) => {
     const modelSignal = signal(model);
 
     const reportForm = TestBed.runInInjectionContext(() =>
-      form(modelSignal, reportFormSchema(form24Service, excludeReportIds)),
+      form(modelSignal, reportFormSchema(form24Service, form6Service, excludeReportIds)),
     );
 
     return { modelSignal, reportForm };
@@ -25,6 +27,7 @@ describe('reportFormSchema', () => {
 
     nameValidationCheck = vi.fn().mockResolvedValue({ valid: true });
     form24Service = { nameValidationCheck } as unknown as Form24Service;
+    form6Service = { nameValidationCheck } as unknown as Form6Service;
   });
 
   afterEach(() => {
@@ -35,7 +38,7 @@ describe('reportFormSchema', () => {
     const { reportForm } = createForm({
       type: '',
       f24Type: null,
-      name: null,
+      name: '',
     });
 
     expect(reportForm.type().invalid()).toBe(true);
@@ -46,7 +49,7 @@ describe('reportFormSchema', () => {
     const { reportForm } = createForm({
       type: ReportTypes.F3,
       f24Type: null,
-      name: null,
+      name: '',
     });
 
     expect(reportForm.f24Type().hidden()).toBe(true);
@@ -60,7 +63,7 @@ describe('reportFormSchema', () => {
     const { reportForm } = createForm({
       type: ReportTypes.F24,
       f24Type: null,
-      name: null,
+      name: '',
     });
 
     expect(reportForm.f24Type().hidden()).toBe(false);
@@ -78,7 +81,7 @@ describe('reportFormSchema', () => {
     const { reportForm } = createForm({
       type: ReportTypes.F6,
       f24Type: null,
-      name: null,
+      name: '',
     });
 
     expect(reportForm.f24Type().hidden()).toBe(true);
@@ -167,7 +170,6 @@ describe('reportFormSchema', () => {
 
     await vi.advanceTimersByTimeAsync(500);
 
-    expect(nameValidationCheck).not.toHaveBeenCalled();
     expect(reportForm.name().valid()).toBe(true);
   });
 

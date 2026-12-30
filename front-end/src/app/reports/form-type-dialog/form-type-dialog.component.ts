@@ -1,18 +1,19 @@
 import { Component, computed, inject, model, signal } from '@angular/core';
-import { Router } from '@angular/router';
-import { FormType, getFormTypes } from 'app/shared/utils/form-type.utils';
-import { MessageService } from 'primeng/api';
-import { DialogComponent } from 'app/shared/components/dialog/dialog.component';
 import { apply, form, FormField, submit } from '@angular/forms/signals';
+import { Router } from '@angular/router';
+import { CommitteeStore } from 'app/committee/committee.store';
+import { DialogComponent } from 'app/shared/components/dialog/dialog.component';
+import { InputGroupInput } from 'app/shared/components/signal-inputs/input-group/input-group.input';
 import { SelectButtonInput } from 'app/shared/components/signal-inputs/select-button-input/select-button.input';
 import { SelectInput } from 'app/shared/components/signal-inputs/select-input/select.input';
-import { InputGroupInput } from 'app/shared/components/signal-inputs/input-group/input-group.input';
-import { CommitteeStore } from 'app/committee/committee.store';
-import { ReportTypes, Form24 } from 'app/shared/models';
+import { Form24, Form6, ReportTypes } from 'app/shared/models';
 import { Form24Service } from 'app/shared/services/form-24.service';
+import { FormType, getFormTypes } from 'app/shared/utils/form-type.utils';
 import { form24Options } from 'app/shared/utils/label.utils';
 import { environment } from 'environments/environment';
+import { MessageService } from 'primeng/api';
 
+import { Form6Service } from 'app/shared/services/form-6.service';
 import { buildF24Name, ReportFormData, reportFormSchema } from './report-form.schema';
 
 @Component({
@@ -27,6 +28,7 @@ export class FormTypeDialogComponent {
   readonly messageService = inject(MessageService);
   readonly router = inject(Router);
   private readonly form24Service = inject(Form24Service);
+  private readonly form6Service = inject(Form6Service);
   readonly formTypeOptions = Array.from(getFormTypes(environment.showForm3), (mapping) => mapping[1]);
   readonly filteredOptions = computed(() => {
     const options = this.formTypeOptions.filter((type) => this.committeeStore.eligibleReportTypes().has(type.code));
@@ -42,9 +44,9 @@ export class FormTypeDialogComponent {
 
   readonly dialogVisible = model(false);
 
-  readonly reportFormModel = signal<ReportFormData>({ type: '', f24Type: null, name: null });
+  readonly reportFormModel = signal<ReportFormData>({ type: '', f24Type: null, name: '' });
   readonly reportForm = form(this.reportFormModel, (schemaPath) => {
-    apply(schemaPath, reportFormSchema(this.form24Service));
+    apply(schemaPath, reportFormSchema(this.form24Service, this.form6Service));
   });
 
   readonly typeHour = computed(() => {
@@ -77,9 +79,22 @@ export class FormTypeDialogComponent {
               committee_name: committee?.name,
             });
             const report = await this.form24Service.create(form24, ['report_type_24_48']);
-            this.router.navigateByUrl(`/reports/transactions/report/${report.id}/list`);
+            await this.router.navigateByUrl(`/reports/transactions/report/${report.id}/list`);
+          } else if (type === ReportTypes.F6) {
+            const form6 = Form6.fromJSON({
+              name: 'Form 6: ' + name,
+              street_1: committee?.street_1,
+              street_2: committee?.street_2,
+              city: committee?.city,
+              state: committee?.state,
+              zip: committee?.zip,
+              filer_committee_id_number: committee?.committee_id,
+              committee_name: committee?.name,
+            });
+            const report = await this.form6Service.create(form6, ['name']);
+            await this.router.navigateByUrl(`/reports/transactions/report/${report.id}/list`);
           } else {
-            this.router.navigateByUrl(`/reports/${type.toLowerCase()}/create`);
+            await this.router.navigateByUrl(`/reports/${type.toLowerCase()}/create`);
           }
         } catch {
           this.messageService.add({

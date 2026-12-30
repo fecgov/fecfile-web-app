@@ -50,6 +50,25 @@ p {
     border-bottom-left-radius: 0;
   }
 
+  #form-3-errors {
+    background-color: var(--surface-ground);
+    border-left: 4px solid var(--error);
+    padding: 0 0 20px 60px;
+    margin-bottom: 20px;
+    & h2 {
+      padding-block: 20px;
+    }
+    & ul {
+      margin: 20px 0 0 20px;
+    }
+    & li:not(:first-child) {
+      margin-top: 16px;
+    }
+    & p {
+      max-width: 448px;
+    }
+  }
+
   .p-accordionheader {
     --p-accordion-header-last-bottom-border-radius: 0;
     --p-accordion-header-first-top-border-radius: 0;

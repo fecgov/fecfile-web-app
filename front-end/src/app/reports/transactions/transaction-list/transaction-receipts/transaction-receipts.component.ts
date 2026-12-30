@@ -22,7 +22,8 @@ import { TransactionListRecord } from 'app/shared/models/transaction-list-record
 export class TransactionReceiptsComponent extends TransactionListTableBaseComponent {
   override readonly itemService = inject(TransactionSchAService);
   readonly scheduleTransactionTypeLabels: LabelList = ScheduleATransactionTypeLabels;
-  override readonly caption =
+  readonly tableTitle: string = 'Receipts';
+  override readonly caption: string =
     'Data table of all reports created by the committee broken down by Line, Type, Name, Date, Memo, Amount, Aggregate, Transaction ID, Associated with, and Actions.';
 
   readonly typeBodyTpl = viewChild.required<TemplateRef<TableBodyContext<TransactionListRecord>>>('typeBody');
@@ -41,13 +42,7 @@ export class TransactionReceiptsComponent extends TransactionListTableBaseCompon
       pipes: ['memoCode'],
     },
     this.buildAmountColumn(),
-    {
-      field: this.report().isF3 ? 'entity_election_cycle_to_date' : 'aggregate',
-      header: 'Aggregate',
-      sortable: true,
-      cssClass: 'aggregate-column',
-      pipes: ['currency'],
-    },
+    ...this.aggregateColumns(),
     this.buildTransactionIdColumn(),
     this.buildAssociatedWithColumn(),
     {
@@ -57,4 +52,16 @@ export class TransactionReceiptsComponent extends TransactionListTableBaseCompon
       bodyTpl: this.actionsBodyTpl(),
     },
   ]);
+
+  protected aggregateColumns(): ColumnDefinition<TransactionListRecord>[] {
+    return [
+      {
+        field: this.report().isF3 ? 'entity_election_cycle_to_date' : 'aggregate',
+        header: 'Aggregate',
+        sortable: true,
+        cssClass: 'aggregate-column',
+        pipes: ['currency'],
+      },
+    ];
+  }
 }

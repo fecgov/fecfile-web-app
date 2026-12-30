@@ -81,7 +81,7 @@ export function validateDateOverlap(
   url: string,
   cookieService: CookieService,
   options?: {
-    excludeId?: string;
+    excludeIds?: string;
     message?: string;
     mapResponseToErrors?: (
       response: DateOverlapResponse,
@@ -112,7 +112,7 @@ export function validateDateOverlap(
         const startStr = DateUtils.convertDateToFecFormat(start);
         const endStr = DateUtils.convertDateToFecFormat(end);
         const params: QueryParams = { start_date: startStr, end_date: endStr };
-        if (options?.excludeId && options.excludeId !== 'initial') params['exclude_id'] = options.excludeId;
+        if (options?.excludeIds) params['exclude_ids'] = options.excludeIds;
 
         return {
           url,

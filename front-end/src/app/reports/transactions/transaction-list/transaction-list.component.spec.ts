@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter, Router } from '@angular/router';
 import { of } from 'rxjs';
-import { provideMockStore } from '@ngrx/store/testing';
+import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { Form3X } from 'app/shared/models/reports/form-3x.model';
 import { SchATransaction } from 'app/shared/models/scha-transaction.model';
 import { TransactionService } from 'app/shared/services/transaction.service';
@@ -16,6 +16,8 @@ import { ReportStatus, ReportTypes } from 'app/shared/models/reports/report.mode
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { MemoCodePipe } from 'app/shared/pipes/memo-code.pipe';
+import { Form6 } from 'app/shared/models/reports/form-6.model';
+import { selectActiveReport } from 'app/store/active-report.selectors';
 import { Form24 } from 'app/shared/models';
 import { TransactionListRecord } from 'app/shared/models/transaction-list-record.model';
 import { ScheduleATransactionTypes } from 'app/shared/models/scha-transaction.model';
@@ -137,6 +139,19 @@ describe('TransactionListComponent', () => {
     expect(component.tableActions[1].isEnabled(f3x_params)).toEqual(true);
     expect(component.tableActions[2].isEnabled(f3x_params)).toEqual(true);
     expect(component.tableActions[3].isEnabled(f3x_params)).toEqual(false);
+  });
+
+  it('should show and refresh the Form 6 contributions or loan receipts table without an aggregate column', async () => {
+    const store = TestBed.inject(MockStore);
+    store.overrideSelector(selectActiveReport, Form6.fromJSON({ id: '999' }));
+    store.refreshState();
+    fixture.detectChanges();
+
+    const table = component.contributionsAndLoanReceipts();
+    expect(table.columns().map((column) => column.header)).not.toContain('Aggregate');
+    const refresh = vi.spyOn(table, 'refreshTable').mockResolvedValue(undefined);
+    await component.refreshTables();
+    expect(refresh).toHaveBeenCalledOnce();
   });
 
   it('should call refreshTable on receipts, disbursements, and loans', async () => {
