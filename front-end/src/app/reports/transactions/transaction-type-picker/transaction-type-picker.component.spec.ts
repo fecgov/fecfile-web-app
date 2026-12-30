@@ -179,5 +179,15 @@ describe('TransactionTypePickerComponent', () => {
       const registeredFilerTypes = transTypes.get(Disbursement[1]);
       expect(registeredFilerTypes?.length).toBe(4);
     });
+
+    it('offers in-kind contributions from candidates on Form 3', () => {
+      routeParams$.next({ category: 'receipt' });
+
+      const individualFilerTypes = component.transactionTypes().get(Receipt[0]) ?? [];
+      expect(individualFilerTypes).toContain(ScheduleATransactionTypes.IN_KIND_CONTRIBUTION_FROM_CANDIDATE);
+      expect(component.transactionTypes().get(Receipt[1]) ?? []).not.toContain(
+        ScheduleATransactionTypes.IN_KIND_CONTRIBUTION_FROM_CANDIDATE,
+      );
+    });
   });
 });
