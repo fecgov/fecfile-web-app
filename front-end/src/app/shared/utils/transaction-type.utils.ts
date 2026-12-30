@@ -133,6 +133,8 @@ import { IN_KIND_CONTRIBUTION_TO_CANDIDATE } from '../models/transaction-types/I
 import { IN_KIND_CONTRIBUTION_TO_OTHER_COMMITTEE } from '../models/transaction-types/IN_KIND_CONTRIBUTION_TO_OTHER_COMMITTEE.model';
 import { IN_KIND_OUT } from '../models/transaction-types/IN_KIND_OUT.model';
 import { IN_KIND_OUT_FROM_UNREGISTERED_ORGANIZATION } from '../models/transaction-types/IN_KIND_OUT_FROM_UNREGISTERED_ORGANIZATION.model';
+import { IN_KIND_CONTRIBUTION_FROM_CANDIDATE } from '../models/transaction-types/IN_KIND_CONTRIBUTION_FROM_CANDIDATE.model';
+import { IN_KIND_OUT_CONTRIBUTION_FROM_CANDIDATE } from '../models/transaction-types/IN_KIND_OUT_CONTRIBUTION_FROM_CANDIDATE.model';
 import { IN_KIND_TRANSFER_FEA_OUT } from '../models/transaction-types/IN_KIND_TRANSFER_FEA_OUT.model';
 import { IN_KIND_TRANSFER_OUT } from '../models/transaction-types/IN_KIND_TRANSFER_OUT.model';
 import { LOAN_MADE } from '../models/transaction-types/LOAN_MADE.model';
@@ -226,9 +228,11 @@ const transactionTypeClasses: any = { // eslint-disable-line @typescript-eslint/
   EARMARK_RECEIPT,
   EARMARK_MEMO,
   IN_KIND_RECEIPT,
+  IN_KIND_CONTRIBUTION_FROM_CANDIDATE,
   IN_KIND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION,
   IN_KIND_OUT,
   IN_KIND_OUT_FROM_UNREGISTERED_ORGANIZATION,
+  IN_KIND_OUT_CONTRIBUTION_FROM_CANDIDATE,
   INDIVIDUAL_JF_TRANSFER_MEMO,
   INDIVIDUAL_NATIONAL_PARTY_CONVENTION_JF_TRANSFER_MEMO,
   INDIVIDUAL_RECEIPT,
